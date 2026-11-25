@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.git
+.github
+.claude
+.env*
+*.log
+test-results
+playwright-report
+tests
+docs
+PORTFOLIO_PROMPT.md
+Dockerfile
+docker-compose.yml

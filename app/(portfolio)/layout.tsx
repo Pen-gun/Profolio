@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { PersonJsonLd } from "@/components/person-json-ld";
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export default function PortfolioLayout({ children }: { children: React.ReactNod
       <Navbar />
       <main id="main">{children}</main>
       <Footer />
+      <PersonJsonLd />
     </>
   );
 }
