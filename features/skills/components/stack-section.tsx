@@ -1,0 +1,58 @@
+import Link from "next/link";
+
+import { cn } from "@/lib/utils";
+import { SectionHeading } from "@/components/section-heading";
+import { StatusDot } from "@/components/status-dot";
+import { skills } from "../data/skills";
+
+export function StackSection() {
+  return (
+    <section id="stack" aria-labelledby="stack-title" className="border-t border-border bg-surface/60">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+        <SectionHeading
+          id="stack"
+          title="What I run, and what I'm learning"
+          intro="No skill bars or percentages. Each tool is either something I run in production today, or something I'm learning right now."
+        />
+
+        <dl className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Legend">
+          <div className="flex items-center gap-2">
+            <dt><StatusDot status="running" /></dt>
+            <dd>In production</dd>
+          </div>
+          <div className="flex items-center gap-2">
+            <dt><StatusDot status="learning" /></dt>
+            <dd>Learning now</dd>
+          </div>
+        </dl>
+
+        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.map((group) => (
+            <div key={group.area}>
+              <h3 className="border-b border-border pb-2 font-sans text-base font-semibold tracking-normal">{group.area}</h3>
+              <ul className="mt-3 space-y-1.5">
+                {group.tools.map((tool) => (
+                  <li key={tool.name} className="flex items-center gap-2.5">
+                    <StatusDot status={tool.status === "production" ? "running" : "learning"} />
+                    <span className={cn(tool.status === "learning" && "text-muted-foreground")}>
+                      {tool.name}
+                      <span className="sr-only">{tool.status === "production" ? " (in production)" : " (learning)"}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-16 max-w-2xl text-lg">
+          The tools I&apos;m learning are where I&apos;m heading next.{" "}
+          <Link href="#contact" className="text-accent underline underline-offset-4">
+            Here&apos;s what I&apos;m looking for
+          </Link>
+          .
+        </p>
+      </div>
+    </section>
+  );
+}
