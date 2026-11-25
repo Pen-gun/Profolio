@@ -1,0 +1,30 @@
+/**
+ * Single source of truth for identity, links and navigation.
+ * Edit this file first when anything about you changes.
+ */
+export const site = {
+  name: "Paras Limbu",
+  role: "DevOps & DevSecOps engineer",
+  location: "Lalitpur, Nepal",
+  url: "https://profolio-neon-nine.vercel.app",
+  description:
+    "DevOps and DevSecOps engineer in Lalitpur, Nepal. I build CI/CD pipelines, run a production homelab, and harden the apps I ship.",
+  email: "paraslimbu7115@gmail.com",
+  /** Put your PDF in /public and set the path, e.g. "/Paras_Limbu_Resume.pdf". Hidden while null. */
+  resumeUrl: null as string | null,
+  links: {
+    github: "https://github.com/Pen-gun",
+    gitlab: "https://gitlab.com/pen-gun",
+    linkedin: "https://www.linkedin.com/in/paras-limbu-8bb433289",
+  },
+} as const;
+
+export type NavItem = { label: string; href: string };
+
+export const navItems: NavItem[] = [
+  { label: "Homelab", href: "/#homelab" },
+  { label: "Pipeline", href: "/#pipeline" },
+  { label: "Work", href: "/#work" },
+  { label: "Stack", href: "/#stack" },
+  { label: "Contact", href: "/#contact" },
+];

@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Palette
+ *  glacier      #EEF2F5  page background (light)
+ *  ink          #16203A  text + structure
+ *  rhododendron #C8254E  the one accent: links, focus, selected path
+ *  running      #1F9D6B  status only: in production / passed
+ *  learning     #C98A0B  status only: learning / queued
+ */
+:root {
+  --background: #eef2f5;
+  --foreground: #16203a;
+  --surface: #ffffff;
+  --surface-2: #e2e8ee;
+  --muted-foreground: #4f5b73;
+  --border: #c9d2dc;
+  --accent: #c8254e;
+  --accent-foreground: #ffffff;
+  --accent-soft: #f6dde4;
+  --running: #1f9d6b;
+  --learning: #a87206;
+  --queued: #7d879b;
+  --terminal: #16203a;
+  --terminal-foreground: #dfe6f0;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #0f1628;
+  --foreground: #e4e9f2;
+  --surface: #172036;
+  --surface-2: #1f2a44;
+  --muted-foreground: #9aa6bd;
+  --border: #2b3854;
+  --accent: #f0587c;
+  --accent-foreground: #16203a;
+  --accent-soft: #3a1d2d;
+  --running: #3ccf95;
+  --learning: #f0b43c;
+  --queued: #7d879b;
+  --terminal: #0a1020;
+  --terminal-foreground: #dfe6f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-running: var(--running);
+  --color-learning: var(--learning);
+  --color-queued: var(--queued);
+  --color-terminal: var(--terminal);
+  --color-terminal-foreground: var(--terminal-foreground);
+  --color-ring: var(--accent);
+
+  --font-sans: var(--font-plex-sans);
+  --font-display: var(--font-bricolage);
+  --font-mono: var(--font-plex-mono);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
