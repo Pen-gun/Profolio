@@ -5,15 +5,16 @@ import { FaGithub } from "react-icons/fa6";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/code-block";
+import { HashLink } from "@/components/hash-link";
 import { StatusDot } from "@/components/status-dot";
 import { categoryLabel, getNextProject } from "../data/projects";
 import type { Project } from "../types";
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-3 border-t border-border py-10 md:grid-cols-[12rem_1fr] md:gap-10">
+    <section className="grid grid-cols-1 gap-3 border-t border-border py-10 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10">
       <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="max-w-2xl">{children}</div>
+      <div className="min-w-0 max-w-2xl">{children}</div>
     </section>
   );
 }
@@ -33,10 +34,10 @@ export function CaseStudy({ project }: { project: Project }) {
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+      <HashLink href="/#work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" aria-hidden />
         All work
-      </Link>
+      </HashLink>
 
       <header className="mt-8 mb-12 max-w-3xl">
         <p className="text-sm text-muted-foreground">{categoryLabel[project.category]}</p>
@@ -53,7 +54,7 @@ export function CaseStudy({ project }: { project: Project }) {
           )}
           {project.seeAlso && (
             <Button asChild variant="outline">
-              <Link href={project.seeAlso.href}>{project.seeAlso.label}</Link>
+              <HashLink href={project.seeAlso.href}>{project.seeAlso.label}</HashLink>
             </Button>
           )}
           {project.runningAt && (

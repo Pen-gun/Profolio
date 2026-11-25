@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HashLink } from "@/components/hash-link";
 import { MenuIcon } from "lucide-react";
 
 import { navItems } from "@/lib/site";
@@ -21,9 +21,9 @@ export function MobileNav() {
           {navItems.map((item) => (
             <li key={item.href}>
               <SheetClose asChild>
-                <Link href={item.href} className="block rounded-md px-3 py-3 text-lg hover:bg-surface-2">
+                <HashLink href={item.href} className="block rounded-md px-3 py-3 text-lg hover:bg-surface-2">
                   {item.label}
-                </Link>
+                </HashLink>
               </SheetClose>
             </li>
           ))}

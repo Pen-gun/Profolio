@@ -56,7 +56,7 @@ read-only filesystem, all Linux capabilities dropped and `no-new-privileges`.
 
 ## CI/CD (`.github/workflows/ci.yml`)
 
-1. **verify**: lint, tests, build.
+1. **verify**: lint, unit tests, build, then Playwright smoke, integration, accessibility and responsive tests (screenshots uploaded as an artifact).
 2. **image** (on `main`): build, scan with Trivy (fails on fixable critical CVEs), push `:<sha>` and `:latest` to GHCR.
 3. **deploy** (when the repo variable `DEPLOY_ENABLED=true`): join the tailnet, SSH in with a pinned host key,
    `docker compose pull && up -d`, then poll the container until it reports healthy, or fail with logs.
@@ -67,3 +67,19 @@ Deploy secrets: `TAILSCALE_AUTHKEY`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `REMO
 
 Set in `next.config.ts` for every route: CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`,
 `Referrer-Policy`, `Permissions-Policy`, COOP, and no `X-Powered-By`.
+
+## Tests
+
+```bash
+pnpm test        # Vitest: data integrity (slugs, links, evidence, pipeline order)
+pnpm build
+pnpm test:e2e    # Playwright against the production build
+```
+
+| Suite | File | What it proves |
+| --- | --- | --- |
+| Unit | `tests/unit/data.test.ts` | Content is valid: unique slugs, https links, no empty copy, sensitive services never public |
+| Smoke | `tests/e2e/smoke.spec.ts` | Every route renders with zero console/CSP errors; health, sitemap, robots, 404, security headers |
+| Integration | `tests/e2e/integration.spec.ts` | Container console (mouse and keyboard), nav, story hand-offs, tabs, case study → next, theme persistence, copy email, mobile menu |
+| Accessibility | `tests/e2e/a11y.spec.ts` | axe WCAG 2.1 AA in light and dark: no serious or critical violations |
+| Responsive | `tests/e2e/responsive.spec.ts` | 360 / 390 / 768 / 1024 / 1440 px: no horizontal overflow, correct nav, 40px tap targets, full-page screenshots |

@@ -7,9 +7,9 @@
  * Palette
  *  glacier      #EEF2F5  page background (light)
  *  ink          #16203A  text + structure
- *  rhododendron #C8254E  the one accent: links, focus, selected path
- *  running      #1F9D6B  status only: in production / passed
- *  learning     #C98A0B  status only: learning / queued
+ *  rhododendron #B01F47  the one accent: links, focus, selected path
+ *  running      #0F6E48  status only: in production / passed
+ *  learning     #8A5D00  status only: learning / queued
  */
 :root {
   --background: #eef2f5;
@@ -18,11 +18,11 @@
   --surface-2: #e2e8ee;
   --muted-foreground: #4f5b73;
   --border: #c9d2dc;
-  --accent: #c8254e;
+  --accent: #b01f47;
   --accent-foreground: #ffffff;
-  --accent-soft: #f6dde4;
-  --running: #1f9d6b;
-  --learning: #a87206;
+  --accent-soft: #fbecf0;
+  --running: #0f6e48;
+  --learning: #8a5d00;
   --queued: #7d879b;
   --terminal: #16203a;
   --terminal-foreground: #dfe6f0;
