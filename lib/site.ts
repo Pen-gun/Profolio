@@ -10,6 +10,7 @@ export const site = {
   description:
     "DevOps and DevSecOps engineer in Lalitpur, Nepal. I build CI/CD pipelines, run a production homelab, and harden the apps I ship.",
   email: "paraslimbu7115@gmail.com",
+  availability: "Available now for DevOps and DevSecOps roles: remote, or on-site in the Kathmandu Valley.",
   /** Put your PDF in /public and set the path, e.g. "/Paras_Limbu_Resume.pdf". Hidden while null. */
   resumeUrl: null as string | null,
   links: {
@@ -26,5 +27,4 @@ export const navItems: NavItem[] = [
   { label: "Pipeline", href: "/#pipeline" },
   { label: "Work", href: "/#work" },
   { label: "Stack", href: "/#stack" },
-  { label: "Contact", href: "/#contact" },
 ];

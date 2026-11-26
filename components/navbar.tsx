@@ -3,6 +3,7 @@ import { HashLink } from "@/components/hash-link";
 import { navItems, site } from "@/lib/site";
 import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
 
 export function Navbar() {
   return (
@@ -25,6 +26,10 @@ export function Navbar() {
             ))}
           </ul>
           <ThemeToggle />
+          {/* The one action, on every page and every width */}
+          <Button asChild variant="accent" size="sm" className="ml-1 h-10 px-4">
+            <HashLink href="/#contact">Hire me</HashLink>
+          </Button>
           <MobileNav />
         </div>
       </nav>
