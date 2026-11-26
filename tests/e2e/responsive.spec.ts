@@ -36,6 +36,7 @@ for (const width of widths) {
       await page.goto("/");
       const desktopLinks = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Pipeline" });
       const menuButton = page.getByRole("button", { name: "Open menu" });
+      await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Hire me" })).toBeVisible();
       if (width >= 768) {
         await expect(desktopLinks).toBeVisible();
         await expect(menuButton).toBeHidden();

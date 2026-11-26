@@ -16,8 +16,8 @@ test.describe("smoke", () => {
     const res = await page.goto("/");
     expect(res?.status()).toBe(200);
     await expect(page).toHaveTitle(/Paras Limbu/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Eight containers. Zero open ports.");
-    for (const id of ["homelab", "pipeline", "work", "stack", "contact"]) {
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Your team ships fast\.\s*Who's checking what it ships\?/);
+    for (const id of ["top", "value", "homelab", "pipeline", "work", "stack", "questions", "contact"]) {
       await expect(page.locator(`section#${id}`)).toBeAttached();
     }
     await page.waitForLoadState("networkidle");

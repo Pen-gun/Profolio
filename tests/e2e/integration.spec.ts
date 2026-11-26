@@ -1,10 +1,42 @@
 import { expect, test } from "@playwright/test";
 
+import { proofStats } from "../../features/hero/data/hero";
 import { projects } from "../../features/projects/data/projects";
+
+test.describe("hero pitch", () => {
+  test("leads with the reader's pain, availability and one primary action", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("section#top");
+    await expect(hero).toContainText("Available now for DevOps and DevSecOps roles");
+    await expect(hero.getByRole("link", { name: "Hire me" })).toHaveAttribute("href", "/#contact");
+    await expect(hero.getByRole("link", { name: "See the proof" })).toHaveAttribute("href", "/#homelab");
+  });
+
+  test("every proof number takes you to its evidence", async ({ page }) => {
+    for (const stat of proofStats) {
+      await page.goto("/");
+      await page.locator('dl[aria-label="Proof"]').getByRole("link", { name: new RegExp(stat.label) }).click();
+      if (stat.href.startsWith("/#")) {
+        const id = stat.href.slice(2);
+        await expect(page).toHaveURL(new RegExp(`#${id}$`));
+        await expect(page.locator(`#${id}-title`)).toBeInViewport();
+      } else {
+        await expect(page).toHaveURL(stat.href);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      }
+    }
+  });
+
+  test("navbar 'Hire me' jumps to the contact section", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Hire me" }).click();
+    await expect(page.locator("#contact-title")).toBeInViewport();
+  });
+});
 
 test.describe("homelab console", () => {
   test("boots all containers, then shows details for the one I pick", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#homelab");
     await expect(page.getByText("# 8 containers up")).toBeVisible({ timeout: 5000 });
 
     const detail = page.getByTestId("container-detail");
@@ -18,7 +50,7 @@ test.describe("homelab console", () => {
   });
 
   test("works from the keyboard", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#homelab");
     await page.getByRole("button", { name: /nginx/ }).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("container-detail").getByRole("heading")).toHaveText("nginx");
@@ -29,7 +61,7 @@ test.describe("navigation and story flow", () => {
   test("nav links jump to each section", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
-    for (const [label, id] of [["Pipeline", "pipeline"], ["Work", "work"], ["Stack", "stack"], ["Contact", "contact"]]) {
+    for (const [label, id] of [["Homelab", "homelab"], ["Pipeline", "pipeline"], ["Work", "work"], ["Stack", "stack"]]) {
       await nav.getByRole("link", { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`#${id}-title`)).toBeInViewport();
@@ -38,14 +70,32 @@ test.describe("navigation and story flow", () => {
 
   test("each section hands off to the next", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Read how I got here" }).click();
-    await expect(page.locator("#pipeline-title")).toBeInViewport();
+    await page.locator("section#top").getByRole("link", { name: "See the proof" }).click();
+    await expect(page.locator("#homelab-title")).toBeInViewport();
     await page.getByRole("link", { name: "See the work" }).click();
     await expect(page.locator("#work-title")).toBeInViewport();
     await page.getByRole("link", { name: "See the stack" }).click();
     await expect(page.locator("#stack-title")).toBeInViewport();
-    await page.getByRole("link", { name: "Here's what I'm looking for" }).click();
-    await expect(page.locator("#contact-title")).toBeInViewport();
+    await page.getByRole("link", { name: "here are the questions you're probably asking" }).click();
+    await expect(page.locator("#questions-title")).toBeInViewport();
+  });
+
+  test("what-you-get reasons link to proof", async ({ page }) => {
+    await page.goto("/#value");
+    await page.getByRole("link", { name: "See the pipeline" }).click();
+    await expect(page).toHaveURL("/projects/cicd-homelab-deploy");
+  });
+
+  test("objections open and close", async ({ page }) => {
+    await page.goto("/#questions");
+    const section = page.locator("section#questions");
+    const first = section.locator("details").first();
+    const second = section.locator("details").nth(1);
+    await expect(first).toHaveAttribute("open", "");
+    await expect(second).not.toHaveAttribute("open", "");
+    await second.locator("summary").click();
+    await expect(second).toHaveAttribute("open", "");
+    await expect(second).toContainText("Not yet, and I won't pretend otherwise.");
   });
 
   test("project tabs switch between DevOps and full-stack work", async ({ page }) => {
@@ -57,12 +107,14 @@ test.describe("navigation and story flow", () => {
     await expect(page.getByRole("link", { name: devops[0].title })).toBeHidden();
   });
 
-  test("opening a case study and following 'next' keeps the story going", async ({ page }) => {
+  test("a case study leads with the outcome, asks for the hire, then moves on", async ({ page }) => {
     await page.goto("/#work");
     await page.getByRole("link", { name: projects[0].title }).click();
     await expect(page).toHaveURL(`/projects/${projects[0].slug}`);
+    await expect(page.getByText(projects[0].outcome)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Security decisions" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "From the repo" })).toBeVisible();
+
+    await expect(page.getByRole("complementary", { name: "Hire me" }).getByRole("link", { name: "Hire me" })).toHaveAttribute("href", "/#contact");
 
     await page.getByRole("navigation", { name: "Next case study" }).getByRole("link").click();
     await expect(page).toHaveURL(`/projects/${projects[1].slug}`);
@@ -82,6 +134,12 @@ test.describe("theme and contact", () => {
     await expect(html).toHaveClass(/dark/);
     await page.reload();
     await expect(html).toHaveClass(/dark/);
+  });
+
+  test("email button opens a pre-filled message", async ({ page }) => {
+    await page.goto("/#contact");
+    const href = await page.locator("section#contact").getByRole("link", { name: "Email me" }).getAttribute("href");
+    expect(href).toMatch(/^mailto:[^?]+@[^?]+\?subject=DevOps/);
   });
 
   test("copy email puts the address on the clipboard and confirms it", async ({ page, context }) => {

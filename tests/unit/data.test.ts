@@ -5,6 +5,8 @@ import { containers } from "@/features/homelab/data/containers";
 import { stages } from "@/features/journey/data/stages";
 import { getNextProject, getProject, projects } from "@/features/projects/data/projects";
 import { skills } from "@/features/skills/data/skills";
+import { proofStats } from "@/features/hero/data/hero";
+import { objections, reasons } from "@/features/pitch/data/pitch";
 
 const unique = <T,>(xs: T[]) => new Set(xs).size === xs.length;
 
@@ -99,6 +101,40 @@ describe("projects", () => {
     expect(getProject("does-not-exist")).toBeUndefined();
     expect(getNextProject(projects[0].slug)).toBe(projects[1]);
     expect(getNextProject(projects.at(-1)!.slug)).toBe(projects[0]);
+  });
+});
+
+describe("pitch and proof links", () => {
+  const anchors = ["top", "value", "homelab", "pipeline", "work", "stack", "questions", "contact"];
+  const isValidHref = (href: string) => {
+    if (href.startsWith("/#")) return anchors.includes(href.slice(2));
+    const m = href.match(/^\/projects\/([a-z0-9-]+)$/);
+    return Boolean(m && getProject(m[1]));
+  };
+
+  it("links every proof number to real evidence", () => {
+    for (const s of proofStats) expect(isValidHref(s.href), `${s.value} -> ${s.href}`).toBe(true);
+  });
+
+  it("links every 'what you get' reason to real evidence", () => {
+    for (const r of reasons) expect(isValidHref(r.proof.href), r.proof.href).toBe(true);
+  });
+
+  it("keeps the 4-flaws claim in sync with the harden stage", () => {
+    const flaws = proofStats.find((s) => s.label.includes("security flaws"));
+    const harden = stages.find((s) => s.job === "harden");
+    expect(Number(flaws?.value)).toBe(harden?.did.length);
+  });
+
+  it("answers every objection with substance", () => {
+    for (const o of objections) {
+      expect(o.question.endsWith("?")).toBe(true);
+      expect(o.answer.length).toBeGreaterThan(80);
+    }
+  });
+
+  it("gives every project an outcome", () => {
+    for (const p of projects) expect(p.outcome.trim().length, p.slug).toBeGreaterThan(20);
   });
 });
 
