@@ -9,8 +9,8 @@ export function WorkSection() {
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           id="work"
-          title="The evidence"
-          intro="Each case study covers the problem, what I built, the security decisions behind it, real excerpts from the repo, and what I'd fix next."
+          title="Systems I built, shipped, then audited myself."
+          intro="Every case study starts with the result, then shows the security decisions, real excerpts from the repo, and what I would flag if it were your pull request."
         />
         <ProjectList />
         <p className="mt-16 max-w-2xl text-lg">

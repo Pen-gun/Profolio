@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/code-block";
 import { HashLink } from "@/components/hash-link";
+import { LeadText } from "@/components/lead-text";
 import { StatusDot } from "@/components/status-dot";
 import { categoryLabel, getNextProject } from "../data/projects";
 import type { Project } from "../types";
@@ -23,7 +24,9 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-2 pl-5 marker:text-muted-foreground">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <LeadText text={item} />
+        </li>
       ))}
     </ul>
   );
@@ -42,7 +45,12 @@ export function CaseStudy({ project }: { project: Project }) {
       <header className="mt-8 mb-12 max-w-3xl">
         <p className="text-sm text-muted-foreground">{categoryLabel[project.category]}</p>
         <h1 className="mt-2 text-4xl leading-tight font-bold sm:text-5xl">{project.title}</h1>
-        <p className="mt-5 text-lg">{project.summary}</p>
+        {/* Outcome before method: the eye lands on the result first */}
+        <p className="mt-8 border-l-4 border-foreground pl-5 font-display text-2xl leading-snug font-semibold sm:text-3xl">
+          <span className="sr-only">Outcome: </span>
+          {project.outcome}
+        </p>
+        <p className="mt-6 text-lg text-muted-foreground">{project.summary}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {project.repo && (
             <Button asChild variant="outline">

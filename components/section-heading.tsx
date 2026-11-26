@@ -9,11 +9,11 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ id, title, intro, className }: SectionHeadingProps) {
   return (
-    <header className={cn("mb-10 max-w-2xl", className)}>
-      <h2 id={`${id}-title`} className="text-3xl font-semibold sm:text-4xl">
+    <header className={cn("mb-12 max-w-3xl", className)}>
+      <h2 id={`${id}-title`} className="text-4xl leading-[1.08] font-bold sm:text-5xl">
         {title}
       </h2>
-      {intro && <p className="mt-3 text-muted-foreground">{intro}</p>}
+      {intro && <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
     </header>
   );
 }

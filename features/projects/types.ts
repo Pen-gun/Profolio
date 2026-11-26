@@ -13,6 +13,8 @@ export type Project = {
   category: ProjectCategory;
   /** One line for the list view */
   summary: string;
+  /** The result, in the reader's terms. Shown first: outcome before method. */
+  outcome: string;
   /** Where it runs today, if anywhere */
   runningAt?: string;
   problem: string;

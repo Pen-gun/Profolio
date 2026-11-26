@@ -1,6 +1,7 @@
 import { CircleCheckIcon, CircleDashedIcon, LoaderCircleIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { LeadText } from "@/components/lead-text";
 import type { PipelineStage as Stage, StageStatus } from "../types";
 
 const statusMeta: Record<StageStatus, { label: string; icon: React.ElementType; tone: string }> = {
@@ -52,10 +53,12 @@ export function PipelineStage({ stage, index, isLast }: PipelineStageProps) {
         </p>
         <ul className="mt-4 max-w-2xl list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
           {stage.did.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="text-muted-foreground">
+              <LeadText text={item} />
+            </li>
           ))}
         </ul>
-        <blockquote className="mt-5 max-w-2xl border-l-2 border-accent pl-4 font-display text-lg leading-snug">
+        <blockquote className="mt-5 max-w-2xl border-l-2 border-foreground pl-4 font-display text-lg leading-snug">
           {stage.lesson}
         </blockquote>
       </article>

@@ -10,8 +10,8 @@ export function Journey() {
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           id="pipeline"
-          title="How a frontend intern ended up running production at home"
-          intro="I didn't start in infrastructure. I started by building screens, and every job pushed me one layer further down the stack. I think of it as a pipeline: each stage had to pass before the next one could run."
+          title="I know what your developers need, because I was one."
+          intro="I started by building screens. Every job pushed me one layer further down the stack, so I build pipelines developers actually want to use. Here's the path, as a pipeline: each stage had to pass before the next one ran."
         />
         <ol aria-label="Career pipeline">
           {stages.map((stage, i) => (
