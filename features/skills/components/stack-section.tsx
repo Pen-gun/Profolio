@@ -46,9 +46,9 @@ export function StackSection() {
         </div>
 
         <p className="mt-16 max-w-2xl text-lg">
-          The tools I&apos;m learning are where I&apos;m heading next.{" "}
-          <Link href="#contact" className="text-accent underline underline-offset-4">
-            Here&apos;s what I&apos;m looking for
+          The tools I&apos;m learning are where I&apos;m heading next. Before you decide,{" "}
+          <Link href="#questions" className="text-accent underline underline-offset-4">
+            here are the questions you&apos;re probably asking
           </Link>
           .
         </p>

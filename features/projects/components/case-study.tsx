@@ -110,7 +110,17 @@ export function CaseStudy({ project }: { project: Project }) {
         </ul>
       </Block>
 
-      <nav aria-label="Next case study" className="mt-6 border-t border-border pt-10">
+      {/* Ask at the moment of highest interest: right after the proof */}
+      <aside aria-label="Hire me" className="mt-6 flex flex-col gap-5 rounded-xl bg-terminal p-8 text-terminal-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <p className="max-w-xl font-display text-2xl leading-snug font-semibold sm:text-3xl">
+          Want this kind of pipeline on your team?
+        </p>
+        <Button asChild size="lg" variant="accent" className="h-14 shrink-0 px-8 text-base">
+          <HashLink href="/#contact">Hire me</HashLink>
+        </Button>
+      </aside>
+
+      <nav aria-label="Next case study" className="mt-10 border-t border-border pt-10">
         <p className="text-sm text-muted-foreground">Next case study</p>
         <Link href={`/projects/${next.slug}`} className="mt-1 inline-block font-display text-2xl font-semibold hover:text-accent sm:text-3xl">
           {next.title}
