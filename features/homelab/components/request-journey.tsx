@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { privateServices, requestPath } from "../data/request-path";
@@ -45,42 +45,50 @@ export function RequestJourney() {
   );
 }
 
+/** Smooths notched mouse wheels (~100px jumps) into continuous motion. */
+const SPRING = { stiffness: 170, damping: 32, mass: 0.6, restDelta: 0.0005 };
+const STEPS = requestPath.length;
+
 function PinnedScene() {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState(0);
+  const [at, setAt] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const progress = useSpring(scrollYProgress, SPRING);
 
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setPhase(Math.min(requestPath.length - 1, Math.max(0, Math.floor(p * requestPath.length))));
-  });
+  // Continuous position along the line, in hops: reaches hop i in the middle of step i
+  const pos = useTransform(progress, [0.5 / STEPS, (lastHop + 0.5) / STEPS], [0, lastHop]);
+  const fill = useTransform(pos, (v) => v / lastHop);
+  const dotY = useTransform(pos, (v) => `${(v / lastHop) * 100}%`);
+  const dotOpacity = useTransform(progress, [(STEPS - 1) / STEPS, (STEPS - 0.5) / STEPS], [1, 0.35]);
+
+  useMotionValueEvent(progress, "change", (p) => setPhase(Math.min(STEPS - 1, Math.max(0, Math.floor(p * STEPS)))));
+  useMotionValueEvent(pos, "change", (v) => setAt(Math.min(lastHop, Math.round(v))));
 
   const step = requestPath[phase];
-  const at = Math.min(phase, lastHop);
   const aside = step.kind === "aside";
 
   return (
-    <div ref={ref} aria-hidden className="relative hidden lg:block" style={{ height: `${requestPath.length * 48}vh` }}>
+    <div ref={ref} aria-hidden className="relative hidden lg:block" style={{ height: `${STEPS * 48}vh` }}>
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
         <div className="grid w-full grid-cols-[1fr_minmax(0,23rem)_12rem] items-center gap-12">
           {/* Caption: one hop at a time, in the narrator's voice */}
           <div className="max-w-md">
             <p className="kicker">
-              hop {String(phase + 1).padStart(2, "0")} / {String(requestPath.length).padStart(2, "0")}
+              hop {String(phase + 1).padStart(2, "0")} / {String(STEPS).padStart(2, "0")}
             </p>
             {/* Keyed, enter-only: a fast scroll across several hops can never leave it blank */}
             <motion.p
               key={phase}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="narrator mt-4 min-h-[9rem] text-[1.7rem] leading-snug"
             >
               {step.caption}
             </motion.p>
-            <div className="mt-8 flex gap-1.5">
-              {requestPath.map((s, i) => (
-                <span key={s.caption} className={cn("h-0.5 w-6 transition-colors duration-300", i <= phase ? "bg-accent" : "bg-border")} />
-              ))}
+            <div className="mt-8 h-0.5 w-48 bg-border">
+              <motion.div className="h-full origin-left bg-accent will-change-transform" style={{ scaleX: progress }} />
             </div>
           </div>
 
@@ -88,9 +96,9 @@ function PinnedScene() {
           <div className="relative h-[27rem]">
             <span className="kicker absolute -top-8 right-0">internet</span>
             <span className="absolute top-0 bottom-0 left-[0.6875rem] w-px bg-border" />
-            <span
-              className="absolute top-0 left-[0.625rem] w-0.5 bg-accent transition-[height] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
-              style={{ height: `${(at / lastHop) * 100}%` }}
+            <motion.span
+              className="absolute top-0 bottom-0 left-[0.625rem] w-0.5 origin-top bg-accent will-change-transform"
+              style={{ scaleY: fill }}
             />
             {hops.map((hop, i) => {
               const top = `${(i / lastHop) * 100}%`;
@@ -98,9 +106,9 @@ function PinnedScene() {
               const current = i === at && !aside;
               if (hop.kind === "wall") {
                 return (
-                  <div key={hop.node} className="absolute inset-x-0 -translate-y-1/2" style={{ top }}>
+                  <div key={hop.node} className="absolute inset-x-0" style={{ top }}>
                     <div className={cn("border-t-2 border-dashed transition-colors duration-300", current ? "border-accent" : "border-border")} />
-                    <p className={cn("mt-1.5 pl-9 font-mono text-xs transition-colors", current ? "text-accent" : "text-muted-foreground")}>{hop.node}</p>
+                    <p className={cn("mt-1.5 pl-9 font-mono text-xs transition-colors duration-300", current ? "text-accent" : "text-muted-foreground")}>{hop.node}</p>
                     <span className="kicker absolute top-6 right-0">home</span>
                   </div>
                 );
@@ -124,11 +132,13 @@ function PinnedScene() {
                 </div>
               );
             })}
-            {/* The request itself */}
-            <span
-              className="absolute left-[0.6875rem] z-20 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_5px_var(--accent-soft)] transition-[top,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
-              style={{ top: `${(at / lastHop) * 100}%`, opacity: aside ? 0.35 : 1 }}
-            />
+            {/* The request itself: a full-height track moved by its own height, dot pinned to its top */}
+            <motion.div className="pointer-events-none absolute inset-y-0 left-[0.6875rem] z-20 will-change-transform" style={{ y: dotY }}>
+              <motion.span
+                className="absolute top-0 left-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_5px_var(--accent-soft)]"
+                style={{ opacity: dotOpacity }}
+              />
+            </motion.div>
           </div>
 
           {/* What stays off the path */}

@@ -6,6 +6,11 @@ type StrataProps = {
   active?: number;
   /** Compact bands for the prologue map */
   size?: "sm" | "md";
+  /**
+   * A parent draws the highlight as one band that slides behind the layers
+   * (see DescentGauge), so the layers themselves only change text colour.
+   */
+  marker?: boolean;
   className?: string;
 };
 
@@ -14,7 +19,7 @@ type StrataProps = {
  * the current one carries the accent, the unreached one is dashed.
  * Pure markup, so it renders on the server and the descent drives it from the client.
  */
-export function Strata({ active = -1, size = "md", className }: StrataProps) {
+export function Strata({ active = -1, size = "md", marker = false, className }: StrataProps) {
   return (
     <ol aria-label="Layers of the stack, top to bottom" className={cn("relative", className)}>
       {layers.map((layer, i) => {
@@ -26,22 +31,19 @@ export function Strata({ active = -1, size = "md", className }: StrataProps) {
             key={layer.id}
             aria-current={isActive ? "step" : undefined}
             className={cn(
-              "relative grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-t px-3 transition-[background-color,color,opacity] duration-500",
-              size === "sm" ? "py-2" : "py-3.5",
+              "relative grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-t px-3 transition-colors duration-300",
+              // Fixed height so a sliding marker can line up with any band
+              size === "sm" ? "py-2" : "h-[3.25rem]",
               !layer.reached && "border-dashed",
-              isActive && "bg-accent-soft",
-              passed && "bg-surface-2/70",
+              !marker && isActive && "bg-accent-soft",
+              !marker && passed && "bg-surface-2/70",
               ahead && "text-muted-foreground",
               !layer.reached && !isActive && "text-muted-foreground"
             )}
           >
-            {/* The accent edge travels down with the story */}
-            <span
-              aria-hidden
-              className={cn("absolute inset-y-0 left-0 w-[3px] bg-accent transition-transform duration-500 origin-top", isActive ? "scale-y-100" : "scale-y-0")}
-            />
+            {!marker && isActive && <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-accent" />}
             <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-            <span className={cn("font-display font-semibold", size === "sm" ? "text-base" : "text-lg", isActive && "text-accent")}>
+            <span className={cn("truncate font-display font-semibold", size === "sm" ? "text-base" : "text-lg", isActive && "text-accent")}>
               {layer.name}
               {!layer.reached && <span className="ml-2 font-mono text-xs font-normal text-muted-foreground">not yet</span>}
             </span>

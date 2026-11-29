@@ -42,7 +42,7 @@ test.describe("homelab console", () => {
     await expect(page.getByText("# 8 containers up")).toBeVisible({ timeout: 5000 });
 
     const detail = page.getByTestId("container-detail");
-    await expect(detail.getByRole("heading")).toHaveText("jl-autopart");
+    await expect(detail.getByRole("heading")).toHaveText("project-management");
 
     await page.getByRole("button", { name: /vaultwarden/ }).click();
     await expect(detail.getByRole("heading")).toHaveText("vaultwarden");

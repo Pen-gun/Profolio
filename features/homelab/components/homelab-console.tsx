@@ -17,7 +17,7 @@ const BOOT_STEP_MS = 170;
 export function HomelabConsole() {
   const reduceMotion = useReducedMotion();
   const [booted, setBooted] = useState(0);
-  const [selected, setSelected] = useState("jl-autopart");
+  const [selected, setSelected] = useState("project-management");
 
   useEffect(() => {
     const id = window.setInterval(

@@ -1,7 +1,7 @@
 /**
- * One request to JL Autoparts, told hop by hop. The pinned scene shows one step per
+ * One request to my project management app, told hop by hop. The pinned scene shows one step per
  * stretch of scroll. Facts match data/containers.ts: no inbound ports, outbound tunnel,
- * Nginx routing, static site, private services off the public path.
+ * Nginx routing, images built in CI, private services off the public path.
  */
 export type PathStep = {
   /** Shown on the diagram. Absent for the closing step, which isn't a hop. */
@@ -14,7 +14,7 @@ export const requestPath: PathStep[] = [
   {
     node: "Visitor",
     kind: "node",
-    caption: "Someone opens the JL Autoparts site, for a parts shop in Satdobato.",
+    caption: "Someone opens my project management app: a Jira-style tool with workspaces, projects and tasks.",
   },
   {
     node: "Cloudflare edge",
@@ -37,13 +37,13 @@ export const requestPath: PathStep[] = [
     caption: "Nginx reads the domain and hands the request to the right container. No app listens on the host directly.",
   },
   {
-    node: "jl-autopart :5000",
+    node: "project-management :3000",
     kind: "node",
-    caption: "The shop's site answers. It's static files in an Nginx container: no server code, no database, very little to attack.",
+    caption: "The app answers: Next.js and Prisma, in an image my GitHub Actions pipeline built and pushed to GHCR. The server never builds code. It only runs the version it's handed.",
   },
   {
     kind: "aside",
-    caption: "Some things never go this way at all. The password vault and the log viewer only answer my own devices over Tailscale. The database only talks to the containers next to it.",
+    caption: "The database behind it never sees this path. Postgres only talks to containers on the same internal network, and the password vault and log viewer only answer my own devices over Tailscale.",
   },
 ];
 

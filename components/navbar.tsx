@@ -8,7 +8,7 @@ import { LayerIndicator, StoryProgressLine } from "@/features/story/components/s
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <HashLink href="/" className="shrink-0 font-display text-lg font-semibold tracking-tight">
