@@ -31,7 +31,7 @@ export function Strata({ active = -1, size = "md", className }: StrataProps) {
               !layer.reached && "border-dashed",
               isActive && "bg-accent-soft",
               passed && "bg-surface-2/70",
-              ahead && "opacity-55",
+              ahead && "text-muted-foreground",
               !layer.reached && !isActive && "text-muted-foreground"
             )}
           >

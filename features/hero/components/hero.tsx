@@ -17,13 +17,15 @@ import { ProofBar } from "./proof-bar";
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="mx-auto max-w-6xl px-4 sm:px-6">
-      <div className="grid gap-12 pt-12 pb-16 sm:pt-20 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-16 lg:pb-24">
+      <div className="pt-12 sm:pt-20">
+        <p className="kicker">{hero.kicker}</p>
+        <div className="mt-6 max-w-5xl">
+          <HeroHeadline before={hero.headline[0]} after={hero.headline[1]} />
+        </div>
+      </div>
+      <div className="grid gap-12 pt-8 pb-16 lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-16 lg:pt-12 lg:pb-24">
         <div>
-          <p className="kicker">{hero.kicker}</p>
-          <div className="mt-6">
-            <HeroHeadline before={hero.headline[0]} after={hero.headline[1]} />
-          </div>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed sm:text-xl">{hero.lead}</p>
+          <p className="max-w-xl text-lg leading-relaxed sm:text-xl">{hero.lead}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base">

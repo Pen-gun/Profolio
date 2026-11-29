@@ -14,7 +14,7 @@ export function HeroHeadline({ before, after }: { before: string; after: string 
   const fade = useTransform(scrollYProgress, [0, 1], [1, 0.28]);
 
   return (
-    <h1 ref={ref} id="hero-title" className="text-[2.6rem] leading-[1.02] font-bold sm:text-6xl lg:text-[4.75rem]">
+    <h1 ref={ref} id="hero-title" className="text-[2.6rem] leading-[1.02] font-bold sm:text-6xl lg:text-[5rem]">
       <motion.span className="block text-muted-foreground" style={reduce ? undefined : { opacity: fade }}>
         {before}
       </motion.span>

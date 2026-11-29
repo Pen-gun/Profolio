@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 
 import { cn } from "@/lib/utils";
 import { privateServices, requestPath } from "../data/request-path";
@@ -67,18 +67,16 @@ function PinnedScene() {
             <p className="kicker">
               hop {String(phase + 1).padStart(2, "0")} / {String(requestPath.length).padStart(2, "0")}
             </p>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.p
-                key={phase}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="narrator mt-4 text-[1.7rem] leading-snug"
-              >
-                {step.caption}
-              </motion.p>
-            </AnimatePresence>
+            {/* Keyed, enter-only: a fast scroll across several hops can never leave it blank */}
+            <motion.p
+              key={phase}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="narrator mt-4 min-h-[9rem] text-[1.7rem] leading-snug"
+            >
+              {step.caption}
+            </motion.p>
             <div className="mt-8 flex gap-1.5">
               {requestPath.map((s, i) => (
                 <span key={s.caption} className={cn("h-0.5 w-6 transition-colors duration-300", i <= phase ? "bg-accent" : "bg-border")} />
@@ -90,11 +88,9 @@ function PinnedScene() {
           <div className="relative h-[27rem]">
             <span className="kicker absolute -top-8 right-0">internet</span>
             <span className="absolute top-0 bottom-0 left-[0.6875rem] w-px bg-border" />
-            <motion.span
-              className="absolute left-[0.6875rem] w-px origin-top bg-accent"
-              style={{ top: 0 }}
-              animate={{ height: `${(at / lastHop) * 100}%` }}
-              transition={{ type: "spring", stiffness: 140, damping: 22 }}
+            <span
+              className="absolute top-0 left-[0.625rem] w-0.5 bg-accent transition-[height] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+              style={{ height: `${(at / lastHop) * 100}%` }}
             />
             {hops.map((hop, i) => {
               const top = `${(i / lastHop) * 100}%`;
@@ -129,10 +125,9 @@ function PinnedScene() {
               );
             })}
             {/* The request itself */}
-            <motion.span
-              className="absolute left-[0.6875rem] z-20 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_5px_var(--accent-soft)]"
-              animate={{ top: `${(at / lastHop) * 100}%`, opacity: aside ? 0.35 : 1 }}
-              transition={{ type: "spring", stiffness: 140, damping: 22 }}
+            <span
+              className="absolute left-[0.6875rem] z-20 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_5px_var(--accent-soft)] transition-[top,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+              style={{ top: `${(at / lastHop) * 100}%`, opacity: aside ? 0.35 : 1 }}
             />
           </div>
 

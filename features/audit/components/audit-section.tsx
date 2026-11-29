@@ -33,7 +33,7 @@ export function AuditSection() {
           </Link>
         </div>
 
-        <figure className="overflow-hidden rounded-xl bg-terminal text-terminal-foreground shadow-[0_24px_60px_-36px_rgb(22_32_58/0.55)]">
+        <figure className="self-start overflow-hidden rounded-xl bg-terminal text-terminal-foreground shadow-[0_24px_60px_-36px_rgb(22_32_58/0.55)]">
           <figcaption className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3 font-mono text-xs text-terminal-foreground/70">
             <span className="truncate">{audit.panelTitle}</span>
             <span className="shrink-0">

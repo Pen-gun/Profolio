@@ -1,7 +1,10 @@
 # Paras Limbu: DevOps & DevSecOps portfolio
 
-A storytelling portfolio: the homelab I run today, how I got here (told as a CI pipeline),
-case studies with real config excerpts, the tools I use, and what I'm looking for next.
+A scroll-driven story: "I used to build screens. Now I run the server they live on."
+The page descends through the stack one layer per chapter (screen, API, container, server,
+network, security), peaks with a pinned walk of one request through my homelab, turns on an audit
+of my own app, and ends on the layer I haven't reached yet. See `docs/STORY_PLAN.md` for the arc,
+the psychology behind each beat, the motion rules and the anti-AI-feel checklist.
 
 Live: https://profolio-neon-nine.vercel.app/
 
@@ -22,15 +25,20 @@ app/
 components/               shared pieces: navbar, mobile-nav, footer, code-block, status-dot
 components/ui/            primitives: button, badge, sheet, tabs, sonner
 features/
-  homelab/                hero + interactive container map   (data/containers.ts)
-  journey/                career as a CI pipeline             (data/stages.ts)
+  story/                  the stack layers, strata diagram, progress line, nav indicator (data/layers.ts)
+  hero/                   prologue + the 20-second version   (data/hero.ts)
+  journey/                chapters 1-3, the descent          (data/stages.ts, data/descent.ts)
+  homelab/                chapter 4: pinned request path + container console (data/request-path.ts, data/containers.ts)
+  audit/                  chapter 5: findings and fixes as a diff (data/audit.ts)
+  pitch/                  interlude + fair questions         (data/pitch.ts)
   projects/               work list + case studies            (data/projects.ts)
   skills/                 stack, in production vs. learning   (data/skills.ts)
-  contact/                what's next, contact, education     (data/education.ts)
+  contact/                chapter 6: the open ending + contact (data/ending.ts, data/education.ts)
 hooks/                    cross-feature hooks (use-copy-to-clipboard)
 lib/site.ts               name, links, email, resume path, nav: edit this first
 tests/                    unit/ (Vitest) and e2e/ (Playwright)
 docs/BUILD_PLAN.md        how the site was built, stage by stage
+docs/STORY_PLAN.md        the storytelling pass: arc, psychology, motion, checklist
 ```
 
 **To change content, edit the `data/` file of a feature.** Components never hold copy.

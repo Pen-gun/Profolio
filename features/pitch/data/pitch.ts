@@ -10,12 +10,12 @@ export type Reason = {
 export const reasons: Reason[] = [
   {
     pain: "Releases wait on one person with SSH access.",
-    gain: "Push-to-production pipelines. Commit, build, scan, deploy and verify, with no checklist and no one on call to run it.",
+    gain: "Push-to-production pipelines. A commit gets built, scanned, deployed and checked without anyone running a checklist.",
     proof: { label: "See the pipeline", href: "/projects/cicd-homelab-deploy" },
   },
   {
     pain: "Security gets checked at the end, if at all.",
-    gain: "Security built into the path. Secrets stay out of repos, private services stay off the internet, and code gets audited before an attacker does it for you.",
+    gain: "Security built into the path. Secrets stay out of repos, private services stay off the internet, and I review the code before someone less friendly does.",
     proof: { label: "See what my audit found", href: "/#audit" },
   },
   {
@@ -42,7 +42,7 @@ export const objections: Objection[] = [
   {
     question: "You came from full-stack. Are you really DevOps?",
     answer:
-      "That's the advantage. I've been the developer waiting on a slow pipeline and a manual deploy. I build infrastructure developers actually want to use, because I know what they need from it.",
+      "Honestly, it helps. I've been the developer stuck waiting on a slow pipeline and a manual deploy, so I know what people want from the infrastructure I build: fast feedback, and nothing to babysit.",
   },
   {
     question: "Can you work with a remote team?",

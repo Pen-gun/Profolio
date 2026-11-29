@@ -5,7 +5,7 @@ import type { PipelineStage } from "../types";
 /** One job, one layer. The nav and the strata read `data-story` to know where you are. */
 export function DescentStep({ stage, index }: { stage: PipelineStage; index: number }) {
   return (
-    <article data-story={layerLabel(stage.layer)} data-layer={stage.layer} className="lg:flex lg:min-h-[72vh] lg:items-center">
+    <article data-story={layerLabel(stage.layer)} data-layer={stage.layer} className="lg:flex lg:min-h-[62vh] lg:items-center">
       <div className="max-w-2xl">
         <p className="kicker">
           <span className="text-foreground">{String(index + 1).padStart(2, "0")}</span> {stage.job}

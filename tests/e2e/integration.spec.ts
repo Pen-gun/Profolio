@@ -2,14 +2,16 @@ import { expect, test } from "@playwright/test";
 
 import { proofStats } from "../../features/hero/data/hero";
 import { projects } from "../../features/projects/data/projects";
+import { findings } from "../../features/audit/data/audit";
+import { requestPath } from "../../features/homelab/data/request-path";
 
-test.describe("hero pitch", () => {
-  test("leads with the reader's pain, availability and one primary action", async ({ page }) => {
+test.describe("prologue", () => {
+  test("shows availability, one primary action, and a door into the story", async ({ page }) => {
     await page.goto("/");
     const hero = page.locator("section#top");
     await expect(hero).toContainText("Available now for DevOps and DevSecOps roles");
     await expect(hero.getByRole("link", { name: "Hire me" })).toHaveAttribute("href", "/#contact");
-    await expect(hero.getByRole("link", { name: "See the proof" })).toHaveAttribute("href", "/#homelab");
+    await expect(hero.getByRole("link", { name: "Read how I got here" })).toHaveAttribute("href", "/#pipeline");
   });
 
   test("every proof number takes you to its evidence", async ({ page }) => {
@@ -61,7 +63,7 @@ test.describe("navigation and story flow", () => {
   test("nav links jump to each section", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
-    for (const [label, id] of [["Homelab", "homelab"], ["Pipeline", "pipeline"], ["Work", "work"], ["Stack", "stack"]]) {
+    for (const [label, id] of [["Story", "pipeline"], ["Homelab", "homelab"], ["Audit", "audit"], ["Work", "work"], ["Stack", "stack"]]) {
       await nav.getByRole("link", { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`#${id}-title`)).toBeInViewport();
@@ -70,9 +72,11 @@ test.describe("navigation and story flow", () => {
 
   test("each section hands off to the next", async ({ page }) => {
     await page.goto("/");
-    await page.locator("section#top").getByRole("link", { name: "See the proof" }).click();
+    await page.locator("section#top").getByRole("link", { name: "Read how I got here" }).click();
+    await expect(page.locator("#pipeline-title")).toBeInViewport();
+    await page.getByRole("link", { name: "Go down to the server" }).click();
     await expect(page.locator("#homelab-title")).toBeInViewport();
-    await page.getByRole("link", { name: "See the work" }).click();
+    await page.getByRole("link", { name: "See the receipts" }).click();
     await expect(page.locator("#work-title")).toBeInViewport();
     await page.getByRole("link", { name: "See the stack" }).click();
     await expect(page.locator("#stack-title")).toBeInViewport();
@@ -121,6 +125,53 @@ test.describe("navigation and story flow", () => {
 
     await page.getByRole("link", { name: "All work" }).click();
     await expect(page).toHaveURL(/\/#work$/);
+  });
+});
+
+test.describe("story mechanics", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("the nav shows which layer of the stack you're reading", async ({ page }) => {
+    await page.goto("/#audit");
+    await expect(page.getByRole("navigation", { name: "Main" }).getByText("Layer 6 · Security")).toBeVisible();
+    await page.goto("/#work");
+    await expect(page.getByRole("navigation", { name: "Main" }).getByText("Receipts")).toBeVisible();
+  });
+
+  test("the strata gauge follows the job in view", async ({ page }) => {
+    await page.goto("/#pipeline");
+    const current = page.locator("section#pipeline [aria-current=step]");
+    await page.locator('section#pipeline article[data-layer="screen"]').scrollIntoViewIfNeeded();
+    await page.locator('section#pipeline article[data-layer="server"]').evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(current).toContainText("Server");
+  });
+
+  test("scrolling walks the request through the homelab", async ({ page }) => {
+    await page.goto("/#homelab");
+    const scene = page.locator("#homelab div[aria-hidden=true].relative").first();
+    await expect(scene).toBeVisible();
+    const { top, height } = await scene.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { top: r.top + window.scrollY, height: r.height };
+    });
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + height - 900 - 10);
+    await expect(scene.getByText(requestPath.at(-1)!.caption)).toBeVisible();
+  });
+
+  test("with reduced motion the request path is a plain, readable list", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#homelab");
+    const list = page.getByRole("list", { name: "How a request reaches my homelab" });
+    await expect(list).toBeVisible();
+    await expect(list.getByRole("listitem")).toHaveCount(requestPath.length);
+  });
+
+  test("the audit shows every finding with its fix", async ({ page }) => {
+    await page.goto("/#audit");
+    const items = page.getByRole("list", { name: "Findings and fixes" }).getByRole("listitem");
+    await expect(items).toHaveCount(findings.length);
+    await expect(items.first()).toContainText(findings[0].before);
+    await expect(items.first()).toContainText(findings[0].after);
   });
 });
 

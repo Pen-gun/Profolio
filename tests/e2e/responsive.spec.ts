@@ -34,7 +34,7 @@ for (const width of widths) {
 
     test("shows the right navigation for this width", async ({ page }) => {
       await page.goto("/");
-      const desktopLinks = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Pipeline" });
+      const desktopLinks = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Story" });
       const menuButton = page.getByRole("button", { name: "Open menu" });
       await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Hire me" })).toBeVisible();
       if (width >= 768) {

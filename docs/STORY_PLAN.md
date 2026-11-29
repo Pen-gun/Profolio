@@ -99,33 +99,33 @@ Every stage is checked against this before it's committed.
 
 **Copy**
 
-- [ ] No em dashes. Colons, commas and full stops do the work.
-- [ ] None of: passionate, journey (as a noun about myself), leverage, seamless, robust, cutting-edge,
+- [x] No em dashes. Colons, commas and full stops do the work.
+- [x] None of: passionate, journey (as a noun about myself), leverage, seamless, robust, cutting-edge,
       delve, elevate, unlock, empower, "in today's fast-paced world", "I'm not just X, I'm Y".
-- [ ] Not every list has three items. Not every paragraph ends on a punchline.
-- [ ] Specifics over adjectives: a port number, a date, a file name, a count.
-- [ ] Sentence length varies. Some are short. Some take longer because the thought does.
-- [ ] At least one admission per chapter: what I got wrong, didn't know, or would change.
-- [ ] First person, plain. Reads like I'd say it across a table.
+- [x] Not every list has three items. Not every paragraph ends on a punchline.
+- [x] Specifics over adjectives: a port number, a date, a file name, a count.
+- [x] Sentence length varies. Some are short. Some take longer because the thought does.
+- [x] At least one admission per chapter: what I got wrong, didn't know, or would change.
+- [x] First person, plain. Reads like I'd say it across a table.
 
 **Visual**
 
-- [ ] No gradient text, glows, glassmorphism or floating blobs.
-- [ ] No grid of identical rounded cards with an icon in a circle.
-- [ ] No emoji as bullets or decoration.
-- [ ] Not everything centred. Asymmetric, left-aligned, editorial.
-- [ ] Every diagram shows a real mechanism from my real setup.
-- [ ] Some details reward a second look: a log timestamp, a commit hash format, a margin note.
+- [x] No gradient text, glows, glassmorphism or floating blobs.
+- [x] No grid of identical rounded cards with an icon in a circle.
+- [x] No emoji as bullets or decoration.
+- [x] Not everything centred. Asymmetric, left-aligned, editorial.
+- [x] Every diagram shows a real mechanism from my real setup.
+- [x] Some details reward a second look: a log timestamp, a commit hash format, a margin note.
 
 ## 8. Stages
 
 | Stage | Scope | Done when |
 | --- | --- | --- |
-| 1. UX | This document | Arc, paths, psychology, motion and checklist agreed |
-| 2. UI foundation | Type voices, tokens, motion primitives, chapter header, progress line, layer indicator in nav | Lint and build pass |
-| 3. Prologue | Before/after headline that shifts with scroll, short-version strip | First screen works without JS |
-| 4. The descent | Sticky strata gauge, three job steps, mobile fallback | Gauge tracks the step in view |
-| 5. Homelab peak | Pinned request-path scene, then the interactive console | Packet follows scroll; static on phones and reduced motion |
-| 6. The audit | Scroll-revealed diff of the four fixes | Count stays in sync with the data (unit test) |
-| 7. Resolution | Value, receipts, toolbelt, questions restyled; ending as the open chapter | Every section hands off to the next |
-| 8. Unslop and verify | Copy pass against section 7, test updates, a11y, responsive, reduced motion | All suites pass |
+| 1. UX ✅ | This document | Arc, paths, psychology, motion and checklist agreed |
+| 2. UI foundation ✅ | Type voices, tokens, motion primitives, chapter header, progress line, layer indicator in nav | Lint and build pass |
+| 3. Prologue ✅ | Before/after headline that shifts with scroll, short-version strip | First screen works without JS |
+| 4. The descent ✅ | Sticky strata gauge, three job steps, mobile fallback | Gauge tracks the step in view |
+| 5. Homelab peak ✅ | Pinned request-path scene, then the interactive console | Packet follows scroll; static on phones and reduced motion |
+| 6. The audit ✅ | Scroll-revealed diff of the four fixes | Count stays in sync with the data (unit test) |
+| 7. Resolution ✅ | Value, receipts, toolbelt, questions restyled; ending as the open chapter | Every section hands off to the next |
+| 8. Unslop and verify ✅ | Copy pass against section 7, test updates, a11y, responsive, reduced motion | All suites pass |

@@ -17,7 +17,7 @@ export function Descent() {
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading id="pipeline" kicker={descent.kicker} title={descent.title} intro={descent.intro} />
 
-        <div className="grid gap-16 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-20">
+        <div className="grid gap-16 lg:grid-cols-[minmax(0,24rem)_1fr] lg:gap-16">
           <div className="hidden lg:block">
             <div className="sticky top-28">
               <DescentGauge sectionId="pipeline" initial={descentStages[0].layer} />
