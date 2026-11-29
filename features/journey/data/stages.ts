@@ -8,6 +8,7 @@ import type { PipelineStage } from "../types";
 export const stages: PipelineStage[] = [
   {
     job: "build",
+    layer: "screen",
     status: "passed",
     title: "Frontend Developer Intern",
     org: "Abroad Advise",
@@ -21,6 +22,7 @@ export const stages: PipelineStage[] = [
   },
   {
     job: "test",
+    layer: "container",
     status: "passed",
     title: "Full-stack Developer Intern",
     org: "Softech Foundation",
@@ -35,6 +37,7 @@ export const stages: PipelineStage[] = [
   },
   {
     job: "package",
+    layer: "server",
     status: "passed",
     title: "Junior Full Stack Developer",
     org: "Motion Sewa",
@@ -49,6 +52,7 @@ export const stages: PipelineStage[] = [
   },
   {
     job: "deploy",
+    layer: "network",
     status: "running",
     title: "Homelab in production",
     org: "Self-hosted",
@@ -64,6 +68,7 @@ export const stages: PipelineStage[] = [
   },
   {
     job: "harden",
+    layer: "security",
     status: "passed",
     title: "Security audit of my own app",
     org: "project-management-inspired-by-jira",
@@ -78,6 +83,7 @@ export const stages: PipelineStage[] = [
   },
   {
     job: "scale",
+    layer: "cluster",
     status: "queued",
     title: "Learning now",
     org: "Kubernetes, Terraform, Prometheus and Grafana",
@@ -90,3 +96,12 @@ export const stages: PipelineStage[] = [
     lesson: "The goal is a setup where the next engineer can rebuild everything from the repo alone.",
   },
 ];
+
+export function getStage(job: PipelineStage["job"]) {
+  const stage = stages.find((s) => s.job === job);
+  if (!stage) throw new Error(`No stage "${job}"`);
+  return stage;
+}
+
+/** Chapters 1 to 3: the jobs that took me from the screen down to the server. */
+export const descentStages = stages.slice(0, 3);
