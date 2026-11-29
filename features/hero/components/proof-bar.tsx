@@ -5,7 +5,7 @@ import { proofStats } from "../data/hero";
 /** Numbers are what the eye lands on after the headline, so each one links to its evidence. */
 export function ProofBar() {
   return (
-    <dl aria-label="Proof" className="grid grid-cols-2 border-t border-border lg:grid-cols-4">
+    <dl aria-label="Proof" className="grid grid-cols-2 lg:grid-cols-4">
       {proofStats.map((stat, i) => (
         <div
           key={stat.label}
