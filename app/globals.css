@@ -66,6 +66,7 @@
   --font-sans: var(--font-plex-sans);
   --font-display: var(--font-bricolage);
   --font-mono: var(--font-plex-mono);
+  --font-serif: var(--font-newsreader);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -102,6 +103,47 @@
   ::selection {
     background: var(--accent);
     color: var(--accent-foreground);
+  }
+}
+
+/*
+ * Three voices (docs/STORY_PLAN.md section 4):
+ *   narrator  serif italic  my thinking, lessons, asides
+ *   machine   mono          dates, layers, logs, diffs
+ *   interface display/sans  everything else
+ */
+@utility narrator {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-optical-sizing: auto;
+  letter-spacing: -0.005em;
+}
+
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+
+/*
+ * Section openers rise in as they enter the viewport. Pure CSS, linked to scroll:
+ * no JavaScript, and browsers without scroll timelines just show the content.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
   }
 }
 

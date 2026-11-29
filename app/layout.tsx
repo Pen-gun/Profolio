@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,8 @@ import { Toaster } from "@/components/ui/sonner";
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
+/** The narrator's voice: lessons and asides. Italic only, so it never competes with headlines. */
+const newsreader = Newsreader({ subsets: ["latin"], style: ["italic"], variable: "--font-newsreader", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn(bricolage.variable, plexSans.variable, plexMono.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn(bricolage.variable, plexSans.variable, plexMono.variable, newsreader.variable)}>
       <body className="min-h-screen">
         <ThemeProvider>
           {children}

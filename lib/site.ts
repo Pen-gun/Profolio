@@ -23,8 +23,9 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const navItems: NavItem[] = [
+  { label: "Story", href: "/#pipeline" },
   { label: "Homelab", href: "/#homelab" },
-  { label: "Pipeline", href: "/#pipeline" },
+  { label: "Audit", href: "/#audit" },
   { label: "Work", href: "/#work" },
   { label: "Stack", href: "/#stack" },
 ];
