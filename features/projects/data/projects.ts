@@ -12,7 +12,7 @@ export const projects: Project[] = [
     category: "devops",
     featured: true,
     summary:
-      "A Jira-style tracker (workspaces, projects, tasks, Admin/Member roles) that I build, ship and run myself: multi-stage Docker image, GitHub Actions to GHCR, deploy over Tailscale, live on my homelab.",
+      "A Jira-style tracker (workspaces, projects, tasks, Admin/Member roles) that I build, ship and run myself: multi-stage Docker image, GitHub Actions to GHCR, deployed automatically, live on my homelab.",
     outcome: "A push to master reaches production with no manual steps, and the server never sees source code.",
     runningAt: "Homelab, port 3000",
     problem:
@@ -20,14 +20,13 @@ export const projects: Project[] = [
     built: [
       "A GitHub Actions workflow with two jobs: CI builds and pushes the image to GHCR, CD deploys it.",
       "A multi-stage Dockerfile (base, deps, builder, runner) so the final image carries only the standalone Next.js output and the generated Prisma client.",
-      "Deployment over SSH through a Tailscale tunnel to a server running Docker Compose: pull the new image, restart, then print status and recent logs.",
+      "Deployment over SSH to a server running Docker Compose: pull the new image, restart, then print status and recent logs.",
       "Health, readiness and liveness endpoints (/api/health, /api/ready, /api/live) for monitoring.",
       "Public traffic comes in through Cloudflare Tunnel and Nginx, with no ports open on my router. PostgreSQL sits on an internal Docker network the internet can't reach.",
       "The API is documented in Swagger.",
     ],
     security: [
-      "SSH is only reachable inside my tailnet. The runner joins it with an auth key for the length of the job, so port 22 is never open to the internet.",
-      "Registry credentials, the SSH key and the Tailscale key live in GitHub Actions secrets, never in the repo.",
+      "Registry credentials and the SSH key live in GitHub Actions secrets, never in the repo.",
       "The server only pulls images. It never sees source code or build tools.",
       "Self-audit, Nov 2026: scrypt password hashing, rate-limited auth, upload keys scoped to the caller, and no email addresses in logs.",
     ],
@@ -37,7 +36,7 @@ export const projects: Project[] = [
       "Tag images with the commit SHA as well as version1.0, so a rollback is one command.",
       "Add an image scan (Trivy) to CI and fail the build on critical CVEs.",
     ],
-    stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "Cloudflare Tunnel", "Nginx", "Docker Compose", "Next.js", "Hono", "Prisma", "PostgreSQL"],
+    stack: ["GitHub Actions", "Docker", "GHCR", "Cloudflare Tunnel", "Nginx", "Docker Compose", "Next.js", "Hono", "Prisma", "PostgreSQL"],
     repo: "https://github.com/Pen-gun/project-management-inspired-by-jira",
     evidence: [
       {
@@ -46,12 +45,7 @@ export const projects: Project[] = [
     runs-on: ubuntu-latest
     needs: CI
     steps:
-      - name: Tailscale
-        uses: tailscale/github-action@v4
-        with:
-          authkey: \${{ secrets.TAILSCALE_AUTHKEY }}
-
-      - name: Deploy over SSH via tailnet
+      - name: Deploy over SSH
         run: |
           ssh -o "StrictHostKeyChecking=no" \${{ secrets.REMOTE_SERVER }} << 'EOF'
           cd docker/project-management

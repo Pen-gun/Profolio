@@ -60,7 +60,7 @@ export const stages: PipelineStage[] = [
     dates: "2026 to now",
     did: [
       "8+ containers: two live web apps, PostgreSQL, Nginx, Pi-hole, Vaultwarden, Dozzle and Cloudflare Tunnel on one Linux server.",
-      "Push to deploy: GitHub Actions builds multi-stage images, pushes them to GHCR and deploys over SSH through Tailscale.",
+      "Push to deploy: GitHub Actions builds multi-stage images, pushes them to GHCR and deploys them over SSH.",
       "Self-healing: a Bash watchdog on cron checks container health every 5 minutes and restarts anything that failed.",
       "Log rotation: a script archives logs older than 7 days and keeps an audit trail of each cleanup.",
     ],

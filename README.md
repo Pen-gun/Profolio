@@ -62,14 +62,10 @@ curl http://127.0.0.1:4000/api/health
 The image is multi-stage, runs as a non-root user and has a HEALTHCHECK. Compose runs it with a
 read-only filesystem, all Linux capabilities dropped and `no-new-privileges`.
 
-## CI/CD (`.github/workflows/ci.yml`)
+## CI/CD
 
-1. **verify**: lint, unit tests, build, then Playwright smoke, integration, accessibility and responsive tests (screenshots uploaded as an artifact).
-2. **image** (on `main`): build, scan with Trivy (fails on fixable critical CVEs), push `:<sha>` and `:latest` to GHCR.
-3. **deploy** (when the repo variable `DEPLOY_ENABLED=true`): join the tailnet, SSH in with a pinned host key,
-   `docker compose pull && up -d`, then poll the container until it reports healthy, or fail with logs.
-
-Deploy secrets: `TAILSCALE_AUTHKEY`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `REMOTE_SERVER`.
+Not set up yet. Deployment will be added later; until then, run the checks locally:
+`pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm exec vitest run`, `pnpm build`, `pnpm exec playwright test`.
 
 ## Security headers
 
