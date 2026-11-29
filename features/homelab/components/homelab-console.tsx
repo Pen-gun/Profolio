@@ -85,7 +85,7 @@ export function HomelabConsole() {
             data-testid="container-detail"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <h2 className="font-sans text-base font-semibold tracking-normal">{current.name}</h2>
+              <h3 className="font-sans text-base font-semibold tracking-normal">{current.name}</h3>
               <span className="text-xs text-muted-foreground">{exposureLabel[current.exposure]}</span>
             </div>
             <p className="text-sm">{current.role}</p>
