@@ -7,12 +7,13 @@ import { skills } from "../data/skills";
 
 export function StackSection() {
   return (
-    <section id="stack" aria-labelledby="stack-title" className="border-t border-border bg-surface/60">
+    <section id="stack" data-story="Toolbelt" aria-labelledby="stack-title" className="border-t border-border bg-surface/60">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           id="stack"
-          title="Tools I already run in production, so you don't have to train me on them."
-          intro="No skill bars or percentages. Each tool is either something I run in production today, or something I am learning right now."
+          kicker="Toolbelt"
+          title="What I reach for, and what I'm still learning."
+          intro="Green: I run it in production today. Amber: I'm learning it now. That line is more useful to you than a skill bar."
         />
 
         <dl className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Legend">
@@ -46,7 +47,7 @@ export function StackSection() {
         </div>
 
         <p className="mt-16 max-w-2xl text-lg">
-          The tools I&apos;m learning are where I&apos;m heading next. Before you decide,{" "}
+          The amber ones are where I&apos;m heading. Before you decide anything,{" "}
           <Link href="#questions" className="text-accent underline underline-offset-4">
             here are the questions you&apos;re probably asking
           </Link>

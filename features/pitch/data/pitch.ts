@@ -16,7 +16,7 @@ export const reasons: Reason[] = [
   {
     pain: "Security gets checked at the end, if at all.",
     gain: "Security built into the path. Secrets stay out of repos, private services stay off the internet, and code gets audited before an attacker does it for you.",
-    proof: { label: "See what my audit found", href: "/#pipeline" },
+    proof: { label: "See what my audit found", href: "/#audit" },
   },
   {
     pain: "Outages are found by users first.",

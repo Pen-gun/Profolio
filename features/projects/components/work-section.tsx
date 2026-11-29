@@ -5,17 +5,18 @@ import { ProjectList } from "./project-list";
 
 export function WorkSection() {
   return (
-    <section id="work" aria-labelledby="work-title" className="border-t border-border">
+    <section id="work" data-story="Receipts" aria-labelledby="work-title" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <SectionHeading
           id="work"
+          kicker="Receipts · the work behind the story"
           title="Systems I built, shipped, then audited myself."
-          intro="Every case study starts with the result, then shows the security decisions, real excerpts from the repo, and what I would flag if it were your pull request."
+          intro="Each case study opens with what changed, then the security calls I made, excerpts from the actual repo, and what I'd flag if it landed in your review queue."
         />
         <ProjectList />
         <p className="mt-16 max-w-2xl text-lg">
-          All of this runs on a small set of tools, some I use in production every day and some I&apos;m still
-          learning.{" "}
+          None of it needs an exotic stack. It&apos;s a short list of tools, plus a few I&apos;m still getting to
+          know.{" "}
           <Link href="#stack" className="text-accent underline underline-offset-4">
             See the stack
           </Link>
