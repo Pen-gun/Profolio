@@ -63,7 +63,7 @@ Next.js 16, React 19, Tailwind v4, radix-ui primitives, theme, navbar, footer, e
 ### Stage 6: Ship it like DevOps ✅
 - `/api/health` route, security headers (HSTS, nosniff, frame-deny, referrer, permissions policy).
 - Multi-stage `Dockerfile` (standalone output, non-root user, healthcheck) and `docker-compose.yml`.
-- GitHub Actions: CI (lint, unit, build, e2e), then build and push to GHCR.
+- CI/CD (GitHub Actions, Tailscale deploy): removed for now; deployment will be set up later.
 - SEO: JSON-LD Person, sitemap, robots, README.
 
 **Done when:** build passes and the headers are present.
