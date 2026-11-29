@@ -1,6 +1,7 @@
 import { Hero } from "@/features/hero/components/hero";
 import { Descent } from "@/features/journey/components/descent";
 import { HomelabSection } from "@/features/homelab/components/homelab-section";
+import { AuditSection } from "@/features/audit/components/audit-section";
 import { WorkSection } from "@/features/projects/components/work-section";
 import { StackSection } from "@/features/skills/components/stack-section";
 import { ContactSection } from "@/features/contact/components/contact-section";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Hero />
       <Descent />
       <HomelabSection />
+      <AuditSection />
       <WhatYouGet />
       <WorkSection />
       <StackSection />

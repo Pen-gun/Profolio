@@ -26,6 +26,9 @@
   --queued: #7d879b;
   --terminal: #16203a;
   --terminal-foreground: #dfe6f0;
+  /* Diff colours sit on the terminal background, which is dark in both themes */
+  --diff-removed: #ff9fb3;
+  --diff-added: #7fe0b5;
   --radius: 0.625rem;
 }
 
@@ -61,6 +64,8 @@
   --color-queued: var(--queued);
   --color-terminal: var(--terminal);
   --color-terminal-foreground: var(--terminal-foreground);
+  --color-diff-removed: var(--diff-removed);
+  --color-diff-added: var(--diff-added);
   --color-ring: var(--accent);
 
   --font-sans: var(--font-plex-sans);

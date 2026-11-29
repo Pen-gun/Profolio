@@ -7,6 +7,7 @@ import { getNextProject, getProject, projects } from "@/features/projects/data/p
 import { skills } from "@/features/skills/data/skills";
 import { proofStats } from "@/features/hero/data/hero";
 import { objections, reasons } from "@/features/pitch/data/pitch";
+import { findings } from "@/features/audit/data/audit";
 
 const unique = <T,>(xs: T[]) => new Set(xs).size === xs.length;
 
@@ -105,7 +106,7 @@ describe("projects", () => {
 });
 
 describe("pitch and proof links", () => {
-  const anchors = ["top", "value", "homelab", "pipeline", "work", "stack", "questions", "contact"];
+  const anchors = ["top", "value", "homelab", "audit", "pipeline", "work", "stack", "questions", "contact"];
   const isValidHref = (href: string) => {
     if (href.startsWith("/#")) return anchors.includes(href.slice(2));
     const m = href.match(/^\/projects\/([a-z0-9-]+)$/);
@@ -124,6 +125,7 @@ describe("pitch and proof links", () => {
     const flaws = proofStats.find((s) => s.label.includes("security flaws"));
     const harden = stages.find((s) => s.job === "harden");
     expect(Number(flaws?.value)).toBe(harden?.did.length);
+    expect(findings).toHaveLength(harden?.did.length ?? -1);
   });
 
   it("answers every objection with substance", () => {
