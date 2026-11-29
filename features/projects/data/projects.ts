@@ -7,19 +7,23 @@ export const categoryLabel: Record<ProjectCategory, string> = {
 
 export const projects: Project[] = [
   {
-    slug: "cicd-homelab-deploy",
-    title: "CI/CD pipeline from push to production",
+    slug: "project-management",
+    title: "Project management app: shipped and run like production",
     category: "devops",
-    summary: "Every push to master builds a multi-stage Docker image, pushes it to GHCR and deploys it to my homelab over Tailscale.",
+    featured: true,
+    summary:
+      "A Jira-style tracker (workspaces, projects, tasks, Admin/Member roles) that I build, ship and run myself: multi-stage Docker image, GitHub Actions to GHCR, deploy over Tailscale, live on my homelab.",
     outcome: "A push to master reaches production with no manual steps, and the server never sees source code.",
     runningAt: "Homelab, port 3000",
     problem:
-      "Deploying by hand means SSH in, pull, rebuild on the server: slow, easy to get wrong, and it leaves source code and build tools on a production box. I wanted every push to master of my Jira-style app (Next.js + Prisma + PostgreSQL) to reach production with no manual steps.",
+      "The app itself (Next.js 16, a Hono API, Prisma and PostgreSQL, 177 commits) was the easy part. The hard part was everything after: deploying by hand meant SSH in, pull, rebuild on the server. That's slow, easy to get wrong, and it leaves source code and build tools on a production box. I wanted every push to master to reach production with no manual steps, and a server I could check on without logging in.",
     built: [
       "A GitHub Actions workflow with two jobs: CI builds and pushes the image to GHCR, CD deploys it.",
       "A multi-stage Dockerfile (base, deps, builder, runner) so the final image carries only the standalone Next.js output and the generated Prisma client.",
       "Deployment over SSH through a Tailscale tunnel to a server running Docker Compose: pull the new image, restart, then print status and recent logs.",
       "Health, readiness and liveness endpoints (/api/health, /api/ready, /api/live) for monitoring.",
+      "Public traffic comes in through Cloudflare Tunnel and Nginx, with no ports open on my router. PostgreSQL sits on an internal Docker network the internet can't reach.",
+      "File uploads go to AWS S3 rather than the container's disk, so a redeploy never loses data. The API is documented in Swagger.",
     ],
     security: [
       "SSH is only reachable inside my tailnet. The runner joins it with an auth key for the length of the job, so port 22 is never open to the internet.",
@@ -33,7 +37,7 @@ export const projects: Project[] = [
       "Tag images with the commit SHA as well as version1.0, so a rollback is one command.",
       "Add an image scan (Trivy) to CI and fail the build on critical CVEs.",
     ],
-    stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "SSH", "Docker Compose", "Next.js", "Prisma"],
+    stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "Cloudflare Tunnel", "Nginx", "Docker Compose", "Next.js", "Hono", "Prisma", "PostgreSQL", "AWS S3"],
     repo: "https://github.com/Pen-gun/project-management-inspired-by-jira",
     evidence: [
       {

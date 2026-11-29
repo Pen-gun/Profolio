@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const widths = [360, 390, 768, 1024, 1440];
 const pages = [
   { path: "/", name: "home" },
-  { path: "/projects/cicd-homelab-deploy", name: "case-study" },
+  { path: "/projects/project-management", name: "case-study" },
 ];
 
 for (const width of widths) {

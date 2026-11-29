@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
   // Standalone output keeps the Docker runtime image small (see Dockerfile).
   output: "standalone",
   poweredByHeader: false,
+  // The case study used to live under the pipeline's name; keep old links working
+  async redirects() {
+    return [{ source: "/projects/cicd-homelab-deploy", destination: "/projects/project-management", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

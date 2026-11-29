@@ -11,7 +11,7 @@ export const reasons: Reason[] = [
   {
     pain: "Releases wait on one person with SSH access.",
     gain: "Push-to-production pipelines. A commit gets built, scanned, deployed and checked without anyone running a checklist.",
-    proof: { label: "See the pipeline", href: "/projects/cicd-homelab-deploy" },
+    proof: { label: "See the pipeline", href: "/projects/project-management" },
   },
   {
     pain: "Security gets checked at the end, if at all.",

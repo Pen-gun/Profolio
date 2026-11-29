@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/projects/cicd-homelab-deploy", "/projects/homelab"];
+const pages = ["/", "/projects/project-management", "/projects/homelab"];
 
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`accessibility (${scheme})`, () => {

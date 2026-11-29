@@ -35,6 +35,12 @@ test.describe("smoke", () => {
     });
   }
 
+  test("old pipeline case-study URL redirects to the project management app", async ({ page }) => {
+    await page.goto("/projects/cicd-homelab-deploy");
+    await expect(page).toHaveURL("/projects/project-management");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Project management app");
+  });
+
   test("health endpoint reports ok and is not cached", async ({ request }) => {
     const res = await request.get("/api/health");
     expect(res.ok()).toBe(true);

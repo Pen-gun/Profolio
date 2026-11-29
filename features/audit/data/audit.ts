@@ -15,7 +15,7 @@ export const audit = {
   intro:
     "Nobody asked me to. My project management app was live and working, and that's when I trust code least. So I read it the way someone trying to break in would.",
   panelTitle: "self-audit · project-management-inspired-by-jira",
-  caseStudy: { label: "Read the case study", href: "/projects/cicd-homelab-deploy" },
+  caseStudy: { label: "Read the case study", href: "/projects/project-management" },
 };
 
 export const findings: Finding[] = [

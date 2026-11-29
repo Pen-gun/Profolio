@@ -9,6 +9,7 @@ export function ProjectRow({ project }: { project: Project }) {
   return (
     <li className="group relative grid gap-3 py-8 sm:grid-cols-[1fr_auto] sm:gap-8">
       <div className="max-w-2xl">
+        {project.featured && <p className="kicker mb-2 text-accent">Main project</p>}
         <h3 className="text-xl font-semibold sm:text-2xl">
           <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">
             {project.title}

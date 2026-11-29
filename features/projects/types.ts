@@ -11,6 +11,8 @@ export type Project = {
   slug: string;
   title: string;
   category: ProjectCategory;
+  /** Flagship project: labelled and listed first */
+  featured?: boolean;
   /** One line for the list view */
   summary: string;
   /** The result, in the reader's terms. Shown first: outcome before method. */

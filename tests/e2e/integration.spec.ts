@@ -87,7 +87,7 @@ test.describe("navigation and story flow", () => {
   test("what-you-get reasons link to proof", async ({ page }) => {
     await page.goto("/#value");
     await page.getByRole("link", { name: "See the pipeline" }).click();
-    await expect(page).toHaveURL("/projects/cicd-homelab-deploy");
+    await expect(page).toHaveURL("/projects/project-management");
   });
 
   test("objections open and close", async ({ page }) => {
