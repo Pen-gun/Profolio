@@ -3,7 +3,7 @@
 Goal: position Paras Limbu for **DevOps / DevSecOps** roles with a portfolio that tells one story
 and proves every claim with real artifacts (configs, commits, running services).
 
-Structure mirrors `project-management-inspired-by-jira`:
+Folder structure follows the same feature-based pattern as `project-management-inspired-by-jira` (adapted, not copied):
 
 ```
 app/                 routes only (route group (portfolio), api/health, error, 404)

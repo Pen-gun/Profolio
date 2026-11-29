@@ -23,7 +23,7 @@ export const projects: Project[] = [
       "Deployment over SSH through a Tailscale tunnel to a server running Docker Compose: pull the new image, restart, then print status and recent logs.",
       "Health, readiness and liveness endpoints (/api/health, /api/ready, /api/live) for monitoring.",
       "Public traffic comes in through Cloudflare Tunnel and Nginx, with no ports open on my router. PostgreSQL sits on an internal Docker network the internet can't reach.",
-      "File uploads go to AWS S3 rather than the container's disk, so a redeploy never loses data. The API is documented in Swagger.",
+      "The API is documented in Swagger.",
     ],
     security: [
       "SSH is only reachable inside my tailnet. The runner joins it with an auth key for the length of the job, so port 22 is never open to the internet.",
@@ -37,7 +37,7 @@ export const projects: Project[] = [
       "Tag images with the commit SHA as well as version1.0, so a rollback is one command.",
       "Add an image scan (Trivy) to CI and fail the build on critical CVEs.",
     ],
-    stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "Cloudflare Tunnel", "Nginx", "Docker Compose", "Next.js", "Hono", "Prisma", "PostgreSQL", "AWS S3"],
+    stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "Cloudflare Tunnel", "Nginx", "Docker Compose", "Next.js", "Hono", "Prisma", "PostgreSQL"],
     repo: "https://github.com/Pen-gun/project-management-inspired-by-jira",
     evidence: [
       {

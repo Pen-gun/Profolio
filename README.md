@@ -15,7 +15,7 @@ motion, lucide-react, react-icons, next-themes, sonner. Tests use Vitest, Playwr
 
 ## Project structure
 
-Same layout as [project-management-inspired-by-jira](https://github.com/Pen-gun/project-management-inspired-by-jira):
+The folder structure follows the same feature-based pattern as [project-management-inspired-by-jira](https://github.com/Pen-gun/project-management-inspired-by-jira), adapted for a portfolio rather than copied:
 
 ```
 app/
