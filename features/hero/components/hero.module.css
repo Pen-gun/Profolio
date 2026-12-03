@@ -1,0 +1,104 @@
+/*
+ * Arrival states. Both hooks on <html> are set only by the inline boot script
+ * (features/hero/lib/arrival.ts), so without JS nothing here ever hides content.
+ */
+
+/* The boot overlay exists in the HTML but only shows when the script asked for it */
+.boot {
+  display: none;
+}
+
+:global(html[data-boot]) .boot {
+  display: block;
+  /* Failsafe: if the app never hydrates, the panel gets out of the way on its own */
+  animation: boot-failsafe 0.01s linear 5s forwards;
+}
+
+/* Log lines and the progress rule wait for JS to bring them in */
+.boot [data-boot-line] {
+  visibility: hidden;
+}
+
+.bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@keyframes boot-failsafe {
+  to {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/*
+ * Before hydration, hero parts that the intro will animate start hidden so they never
+ * flash in their final place. JS replaces this with inline GSAP states and removes the
+ * class; if it never does, the failsafe shows everything.
+ */
+:global(html.hero-pending) .hero [data-intro] {
+  opacity: 0;
+  animation: intro-failsafe 0.01s linear 3.5s forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* The "before" line: a strike drawn through it as you scroll, in reading order across wrapped lines */
+.strike {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 0.075em;
+}
+
+/* No looping cue for anyone who asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .cue {
+    display: none !important;
+  }
+}
+
+/* Scroll cue: a short segment running down a hairline, on a loop */
+.cueLine {
+  position: relative;
+  overflow: hidden;
+}
+
+.cueLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: translateY(-100%);
+  animation: cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* "Read how I got here": the underline draws in from the left on hover */
+.draw {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--border), var(--border));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 2px, 100% 2px;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 6px;
+}
+
+.draw:hover,
+.draw:focus-visible {
+  background-size: 100% 2px, 100% 2px;
+}

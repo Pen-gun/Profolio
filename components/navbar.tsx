@@ -16,7 +16,7 @@ export function Navbar() {
         takes keyboard focus. Fixed elements never scroll the page into view. The spacer keeps
         the header's place in the flow.
       */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-border/70 bg-background/95">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-border/70 bg-background">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <HashLink href="/" className="shrink-0 font-display text-lg font-semibold tracking-tight">

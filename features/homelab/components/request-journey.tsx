@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 
 import { cn } from "@/lib/utils";
+import { useReducedMotionPref } from "@/features/motion/use-media";
 import { privateServices, requestPath } from "../data/request-path";
 
 const hops = requestPath.filter((s) => s.node);
@@ -15,7 +16,9 @@ const lastHop = hops.length - 1;
  * Screen readers always get the list; the pinned scene is decoration over it.
  */
 export function RequestJourney() {
-  const reduce = useReducedMotion();
+  // Through useSyncExternalStore: the server and the hydrating client both start "reduced"
+  // (the list), then motion-allowed visitors switch to the pinned scene. No hydration mismatch.
+  const reduce = useReducedMotionPref();
   const pinned = !reduce;
 
   return (
