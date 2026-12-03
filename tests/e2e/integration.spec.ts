@@ -87,7 +87,11 @@ test.describe("navigation and story flow", () => {
 
   test("what-you-get reasons link to proof", async ({ page }) => {
     await page.goto("/#value");
-    await page.getByRole("link", { name: "See the pipeline" }).click();
+    // Wait out the scroll to #value so the click doesn't land on a moving link
+    const link = page.getByRole("link", { name: "See the pipeline" });
+    await expect(link).toBeInViewport();
+    await page.waitForTimeout(600);
+    await link.click();
     await expect(page).toHaveURL("/projects/project-management");
   });
 

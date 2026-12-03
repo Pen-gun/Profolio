@@ -364,11 +364,20 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
    * and may run on down to the bottom of the screen. Phones: centred and low, faint.
    */
   let box = { cx: 0.5, top: 0.48, fw: 0.82, fh: 0.46 };
+  /** Phones: whether the hero has a box for the stack (not in short landscape, where it is hidden). */
+  let phoneBox = false;
   function measureFrame() {
+    phoneBox = false;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const standin = document.querySelector<HTMLElement>("[data-scene-standin]");
     const rect = standin?.getBoundingClientRect();
+    if (!desktop && rect && rect.width > 0 && rect.height > 120) {
+      // Phones and tablets: the stack has its own box under the hero's text, and scrolls with it
+      box = { cx: (rect.left + rect.width / 2) / vw, top: (rect.top + window.scrollY) / vh, fw: rect.width / vw, fh: rect.height / vh };
+      phoneBox = true;
+      return;
+    }
     if (desktop && rect && rect.width > 0) {
       const top = rect.top + window.scrollY;
       // Down to the screen's bottom edge, or to the hero's solid band if that comes first
@@ -418,6 +427,25 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     }
   }
 
+  /**
+   * 0 while the stack stands in the hero, 1 once the camera has reached the first layer.
+   * Desktop holds while the hero's text is on screen; phones hold longer, because their
+   * stack sits under the text and is only scrolled into view a screen later.
+   */
+  function prologueDive(d: number) {
+    const hold = desktop ? 0.3 : 0.55;
+    return d >= 0 ? 1 : Math.min(1, Math.max(0, (d + 1 - hold) / (1 - hold)));
+  }
+
+  /**
+   * Phones: in the prologue the stack is part of the page (in its box under the hero text),
+   * so it scrolls with the page. Applied unsmoothed at projection time so it never lags the text.
+   */
+  function scrollFollow() {
+    if (desktop || !phoneBox) return 0;
+    return (1 - prologueDive(cameraDepth())) * ((2 * window.scrollY) / window.innerHeight);
+  }
+
   function poseAt(depth: number, out: Pose) {
     const d = Math.min(LAST, Math.max(-1, depth));
     let a: Pose;
@@ -426,8 +454,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     if (d < 0) {
       a = prologuePose();
       b = layerPoses[0];
-      // Hold the map while the hero's text is still on screen, then dive to the first layer
-      f = Math.max(0, (d + 1 - 0.3) / 0.7);
+      f = prologueDive(d);
     } else {
       const i = Math.min(LAST - 1, Math.floor(d));
       a = layerPoses[i];
@@ -471,7 +498,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     // Lens shift: moves the picture without turning the camera, so verticals stay vertical
     const e = camera.projectionMatrix.elements;
     e[8] = -current.shiftX;
-    e[9] = -current.shiftY;
+    e[9] = -(current.shiftY + scrollFollow());
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
     const dist = offset.length();
@@ -508,8 +535,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     const layer = story.layer;
     // Narrow desktops see the whole stack small in the prologue: names only until the dive
     const compact = compactLabels(story.depth);
-    // Phones: the hero's body text crosses the stack, so its labels wait until the story starts
-    const labelVis = !labelsReady ? 0 : desktop ? 1 : Math.min(1, Math.max(0, story.depth + 0.2));
+    const labelVis = labelsReady ? 1 : 0;
     for (let i = 0; i < slabs.length; i++) {
       const slab = slabs[i];
       const look = targetLook(i, stateOf(i, layer), t);
@@ -545,10 +571,10 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     positionAttr.needsUpdate = true;
     tintAttr.needsUpdate = true;
 
-    // Below desktop the hero's text spans the full width, so the scene stays out of it:
-    // invisible through the prologue, fading in as the reader reaches the first chapter
+    // Phones keep the stack in its own box under the hero text, at full strength. Without
+    // that box (landscape) the text spans the screen, so the scene waits for the first chapter.
     if (labelsReady) {
-      const opacity = desktop ? 1 : Math.min(1, Math.max(0, (story.depth + 0.6) / 0.5));
+      const opacity = desktop || phoneBox ? 1 : Math.min(1, Math.max(0, (story.depth + 0.6) / 0.5));
       const value = opacity.toFixed(2);
       if (value !== lastOpacity) {
         canvas.style.opacity = value;

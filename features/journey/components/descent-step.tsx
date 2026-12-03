@@ -29,7 +29,7 @@ export function DescentStep({ stage, index, layout = "step" }: DescentStepProps)
       data-layer={stage.layer}
       data-scene-layer={stage.layer}
       data-descent-panel={panel ? "" : undefined}
-      className={cn(panel ? "relative h-full pt-[5svh]" : "lg:flex lg:min-h-[62vh] lg:items-center")}
+      className={cn(panel ? "relative h-full pt-[5svh]" : "relative lg:flex lg:min-h-[62vh] lg:items-center")}
     >
       {panel && (
         // The job number as a landmark. Decorative: the kicker below says it in words.
@@ -37,6 +37,16 @@ export function DescentStep({ stage, index, layout = "step" }: DescentStepProps)
           aria-hidden
           data-parallax="number"
           className="pointer-events-none absolute top-[calc(5svh-0.12em)] -left-[0.04em] font-display text-[clamp(8rem,14vw,13rem)] leading-none font-semibold tracking-[-0.06em] text-foreground/[0.07] select-none will-change-transform"
+        >
+          {number}
+        </span>
+      )}
+      {!panel && (
+        // The vertical sequence's landmark: the job number, faint and drifting against the page
+        <span
+          aria-hidden
+          data-drift
+          className="pointer-events-none absolute -top-6 right-0 font-display text-[clamp(7rem,34vw,11rem)] leading-none font-semibold tracking-[-0.06em] text-foreground/[0.06] select-none lg:hidden"
         >
           {number}
         </span>
@@ -68,13 +78,14 @@ export function DescentStep({ stage, index, layout = "step" }: DescentStepProps)
         <div className={cn(panel && "mt-10 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-12 border-t border-border pt-8")}>
           <ul className={cn(panel ? "space-y-3 text-[0.98rem]" : "mt-5 space-y-2")}>
             {stage.did.map((item) => (
-              <li key={item} className="text-muted-foreground">
+              <li key={item} data-reveal={panel ? undefined : ""} className="text-muted-foreground">
                 <LeadText text={item} />
               </li>
             ))}
           </ul>
           <blockquote
             data-parallax={panel ? "lesson" : undefined}
+            data-reveal={panel ? undefined : ""}
             className={cn(
               "narrator border-l-2 border-foreground pl-4 leading-snug",
               panel ? "self-start text-[clamp(1.35rem,1.9vw,1.75rem)] will-change-transform" : "mt-6 text-xl sm:text-2xl"

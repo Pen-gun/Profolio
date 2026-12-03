@@ -137,7 +137,14 @@ function Card({ chapter }: { chapter: CardChapter }) {
         scrollTrigger: { trigger: el, start: "top 75%", once: true },
       });
       entrance(tl, split.lines);
-      fill(tl, 0.6, 0.9);
+      // Ink follows the scroll here too, and the number drifts against the page: the card
+      // isn't pinned on phones, so parallax is what makes it feel like a place you pass through
+      fill(gsap.timeline({ scrollTrigger: { trigger: el, start: "top 55%", end: "bottom 65%", scrub: 0.4 } }), 0, 1);
+      gsap.fromTo(
+        number,
+        { yPercent: 14 },
+        { yPercent: -14, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }
+      );
       return () => split.revert();
     });
 
@@ -159,7 +166,7 @@ function Card({ chapter }: { chapter: CardChapter }) {
     >
       <div
         data-card-stage
-        className="mx-auto flex min-h-[72svh] max-w-6xl flex-col justify-end px-4 pt-24 short:min-h-svh sm:px-6 lg:h-svh lg:min-h-0 lg:motion-reduce:h-auto lg:motion-reduce:min-h-[80svh]"
+        className="mx-auto flex min-h-[92svh] max-w-6xl flex-col justify-end px-4 pt-24 short:min-h-svh sm:px-6 lg:h-svh lg:min-h-0 lg:motion-reduce:h-auto lg:motion-reduce:min-h-[80svh]"
       >
         {/*
           The horizon: above it the card is a window onto the shaft, below it a solid

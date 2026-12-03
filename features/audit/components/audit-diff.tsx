@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { gsap, SplitText } from "@/features/motion/gsap";
 import { scheduleScrollRefresh, whenLoaded } from "@/features/motion/refresh";
-import { useFullMotion } from "@/features/motion/use-media";
+import { useIsDesktop, useReducedMotionPref } from "@/features/motion/use-media";
 import { cn } from "@/lib/utils";
 import type { Finding } from "../data/audit";
 
@@ -32,7 +32,10 @@ const BREATH = 0.5;
  * finished diff in every mode; the timeline only sets a starting state and plays toward it.
  */
 export function AuditDiff({ title, findings }: { title: string; findings: Finding[] }) {
-  const full = useFullMotion();
+  // Motion allowed: the audit plays through. Desktop pins the terminal for it; phones and
+  // tablets scrub it as the terminal scrolls past, unpinned.
+  const full = !useReducedMotionPref();
+  const pin = useIsDesktop() && full;
   const stageRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
@@ -67,13 +70,13 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: figure,
-            pin: true,
+            pin,
             // The terminal is a grid item; spell out the spacing so its column grows by the pin distance
             // The stage's bottom padding (135svh, in CSS from the first paint) is the room the
             // terminal plays through, so pinning adds no spacing and nothing below it jumps
             pinSpacing: false,
-            start: () => `top ${Math.max(96, (window.innerHeight - figure.offsetHeight) / 2)}px`,
-            end: () => `+=${parseFloat(getComputedStyle(stage).paddingBottom) || 0}`,
+            start: () => (pin ? `top ${Math.max(96, (window.innerHeight - figure.offsetHeight) / 2)}px` : "top 78%"),
+            end: () => (pin ? `+=${parseFloat(getComputedStyle(stage).paddingBottom) || 0}` : "bottom 50%"),
             scrub: 0.5,
             invalidateOnRefresh: true,
           },
@@ -150,7 +153,7 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
         counter.setAttribute("data-done", "");
       };
     });
-  }, [full, total]);
+  }, [full, pin, total]);
 
   return (
     <div ref={stageRef} data-audit-stage className="min-w-0 self-start lg:motion-safe:pb-[135svh]">

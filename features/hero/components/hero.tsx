@@ -74,7 +74,11 @@ export function Hero() {
           Stands in for the 3D stack: the scene frames the stack in this box and fades the
           2D map out once WebGL is live (data-scene-standin in globals.css). Without WebGL it stays.
         */}
-        <figure data-scene-standin className="hidden lg:col-span-4 lg:col-start-9 lg:mt-[3.25rem] lg:block lg:self-start">
+        {/* Phones: the same box under the text, given room so the 3D stack stands in it at a readable size */}
+        <figure
+          data-scene-standin
+          className="mt-14 flex h-[min(64svh,34rem)] flex-col short:hidden lg:col-span-4 lg:col-start-9 lg:mt-[3.25rem] lg:block lg:h-auto lg:self-start"
+        >
           <div data-intro="map">
             <figcaption className="kicker mb-3 flex items-center justify-between">
               <span>{hero.mapCaption}</span>

@@ -214,12 +214,26 @@ html[data-scene="live"] [data-scene-standin] {
   }
 }
 
+@keyframes drift {
+  from {
+    translate: 0 40%;
+  }
+  to {
+    translate: 0 -40%;
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     [data-reveal] {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
+    }
+    /* Big decorative numbers drift against the page as it scrolls past (phones, mostly) */
+    [data-drift] {
+      animation: drift linear both;
+      animation-timeline: view();
     }
   }
 }

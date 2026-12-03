@@ -24,19 +24,7 @@ export function RequestJourney() {
   return (
     <>
       {pinned && <PinnedScene />}
-      <ol aria-label="How a request reaches my homelab" className={cn("space-y-6", pinned && "lg:sr-only")}>
-        {requestPath.map((step, i) => (
-          <li key={step.caption} className="grid grid-cols-[2.25rem_1fr] gap-x-3">
-            <span className="kicker pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              {step.node && (
-                <p className={cn("font-mono text-sm font-medium", step.kind === "wall" && "text-accent")}>{step.node}</p>
-              )}
-              <p className="mt-1 text-muted-foreground">{step.caption}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <PathList moving={pinned} />
       <ul aria-label="Kept off the public path" className={cn("mt-8 flex flex-wrap gap-2", pinned && "lg:hidden")}>
         {privateServices.map((s) => (
           <li key={s.name} className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs">
@@ -45,6 +33,60 @@ export function RequestJourney() {
         ))}
       </ul>
     </>
+  );
+}
+
+/**
+ * The steps as a list. Phones with motion: a rail runs down the step numbers and a packet
+ * travels it as you scroll, lighting each step it reaches; the one it is at turns the accent.
+ * Desktop with motion keeps this list for screen readers only (the pinned scene is shown).
+ */
+function PathList({ moving }: { moving: boolean }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const [reached, setReached] = useState(-1);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 72%", "end 52%"] });
+  const progress = useSpring(scrollYProgress, SPRING);
+  const railScale = useTransform(progress, [0, 1], [0, 1]);
+  const dotTop = useTransform(progress, (v) => `${v * 100}%`);
+  useMotionValueEvent(progress, "change", (v) => setReached(Math.min(STEPS - 1, Math.floor(v * STEPS + 0.15))));
+  const lit = (i: number) => !moving || i <= reached;
+
+  return (
+    <ol
+      ref={ref}
+      aria-label="How a request reaches my homelab"
+      className={cn("relative space-y-6", moving && "lg:sr-only")}
+    >
+      {moving && (
+        <li aria-hidden className="pointer-events-none absolute top-1 bottom-1 left-[0.55rem] w-px bg-border lg:hidden">
+          <motion.span style={{ scaleY: railScale }} className="absolute inset-0 origin-top bg-accent" />
+          <motion.span
+            style={{ top: dotTop }}
+            className="absolute -left-[3px] size-[7px] -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_22%,transparent)]"
+          />
+        </li>
+      )}
+      {requestPath.map((step, i) => (
+        <li
+          key={step.caption}
+          className={cn(
+            "grid grid-cols-[2.25rem_1fr] gap-x-3 transition-[opacity,translate] duration-500",
+            moving && "max-lg:pl-4",
+            !lit(i) && "max-lg:translate-x-1 max-lg:opacity-35"
+          )}
+        >
+          <span className={cn("kicker pt-0.5 transition-colors", moving && i === reached && "max-lg:text-accent")}>
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div>
+            {step.node && (
+              <p className={cn("font-mono text-sm font-medium", step.kind === "wall" && "text-accent")}>{step.node}</p>
+            )}
+            <p className="mt-1 text-muted-foreground">{step.caption}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
