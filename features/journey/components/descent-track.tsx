@@ -219,7 +219,11 @@ export function DescentTrack({ stages }: { stages: PipelineStage[] }) {
           <div className="py-10">
             <TrackGauge active={layer} job={job} jobs={stages.length} bandRef={bandRef} progressRef={progressRef} />
           </div>
-          <div ref={windowRef} className="@container relative h-full overflow-hidden border-l border-border">
+          {/* Panels slide behind the rule: a short soft edge instead of a hard cut through a word */}
+          <div
+            ref={windowRef}
+            className="@container relative h-full overflow-hidden border-l border-border [mask-image:linear-gradient(to_right,transparent,#000_3.5rem)]"
+          >
             <ol
               ref={listRef}
               aria-label="Three jobs, three layers"
