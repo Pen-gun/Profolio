@@ -33,3 +33,6 @@ next-env.d.ts
 # Tests
 test-results
 playwright-report
+
+# agent worktrees
+.claude/worktrees/
