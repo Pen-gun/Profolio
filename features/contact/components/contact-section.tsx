@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { LeadText } from "@/components/lead-text";
 import { StatusDot } from "@/components/status-dot";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { Magnetic } from "@/features/motion/components/magnetic";
 import { getStage } from "@/features/journey/data/stages";
 import { layerIndex, layerLabel, layers } from "@/features/story/data/layers";
 import { ending } from "../data/ending";
@@ -80,16 +81,20 @@ export function ContactSection() {
           <p className="mt-6 text-xl leading-relaxed">{ending.body}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base">
-              <a href={mailtoHref}>
-                <MailIcon aria-hidden />
-                Email me
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="h-14" onClick={handleCopy}>
-              {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-              {copied ? "Email copied" : "Copy email"}
-            </Button>
+            <Magnetic>
+              <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base">
+                <a href={mailtoHref} data-cursor="write">
+                  <MailIcon aria-hidden />
+                  Email me
+                </a>
+              </Button>
+            </Magnetic>
+            <Magnetic strength={0.2}>
+              <Button size="lg" variant="outline" className="h-14" onClick={handleCopy} data-cursor="copy">
+                {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
+                {copied ? "Email copied" : "Copy email"}
+              </Button>
+            </Magnetic>
             {site.resumeUrl && (
               <Button asChild size="lg" variant="outline" className="h-14">
                 <a href={site.resumeUrl} download>

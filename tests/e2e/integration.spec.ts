@@ -4,6 +4,7 @@ import { proofStats } from "../../features/hero/data/hero";
 import { projects } from "../../features/projects/data/projects";
 import { findings } from "../../features/audit/data/audit";
 import { requestPath } from "../../features/homelab/data/request-path";
+import { chapterHref, chapters } from "../../features/story/data/chapters";
 
 test.describe("prologue", () => {
   test("shows availability, one primary action, and a door into the story", async ({ page }) => {
@@ -216,13 +217,107 @@ test.describe("theme and contact", () => {
 test.describe("mobile menu", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  // The phone menu is the full index now: chapters are listed by title, so "Work" is "Receipts"
   test("opens, navigates, and closes", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
-    const dialog = page.getByRole("dialog", { name: "Menu" });
+    const dialog = page.getByRole("dialog", { name: "Index" });
     await expect(dialog).toBeVisible();
-    await dialog.getByRole("link", { name: "Work" }).click();
+    await dialog.getByRole("link", { name: "Receipts" }).click();
     await expect(dialog).toBeHidden();
     await expect(page).toHaveURL(/#work$/);
+    await expect(page.locator("#work-title")).toBeInViewport();
+  });
+
+  test("closes on Escape and gives focus back to the menu button", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Open menu" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Index" });
+    await expect(dialog.getByRole("navigation", { name: "Chapters" }).getByRole("link")).toHaveCount(chapters.length);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("with reduced motion it still opens, navigates and closes", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const dialog = page.getByRole("dialog", { name: "Index" });
+    await dialog.getByRole("link", { name: "The audit" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#audit-title")).toBeInViewport();
+  });
+});
+
+test.describe("index menu", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("opens from the nav and lists every chapter in order", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Index" });
+    await expect(dialog).toBeVisible();
+    const links = dialog.getByRole("navigation", { name: "Chapters" }).getByRole("link");
+    await expect(links).toHaveCount(chapters.length);
+    for (const [i, c] of chapters.entries()) {
+      await expect(links.nth(i)).toHaveText(c.title);
+      await expect(links.nth(i)).toHaveAttribute("href", chapterHref(c));
+    }
+    await expect(dialog.getByRole("link", { name: /@/ })).toHaveAttribute("href", /^mailto:/);
+  });
+
+  test("Escape closes it and focus returns to the Index button", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Index" });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test("marks the chapter you are reading", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("section#audit").evaluate((el) => el.scrollIntoView());
+    await expect(page.locator("#audit-title")).toBeInViewport();
+    // Keyboard, not click: Playwright scrolls a sticky element "into view" before clicking it, which moves the page
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" }).focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Index" });
+    await expect(dialog.getByRole("link", { name: "The audit" })).toHaveAttribute("aria-current", "location");
+    await expect(dialog.locator("[aria-current]")).toHaveCount(1);
+  });
+
+  test("a chapter link closes the menu and lands on its title", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" }).click();
+    const dialog = page.getByRole("dialog", { name: "Index" });
+    await dialog.getByRole("link", { name: "The server in my room" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/#homelab$/);
+    await expect(page.locator("#homelab-title")).toBeInViewport();
+  });
+
+  test("works from the keyboard alone", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Index" });
+    await expect(dialog).toBeVisible();
+    // Focus is trapped inside the dialog
+    for (let i = 0; i < chapters.length + 6; i++) {
+      await page.keyboard.press("Tab");
+      expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    }
+    await dialog.getByRole("link", { name: "Toolbelt" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#stack-title")).toBeInViewport();
   });
 });

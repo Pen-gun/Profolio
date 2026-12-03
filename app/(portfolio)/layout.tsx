@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { PersonJsonLd } from "@/components/person-json-ld";
+import { Cursor } from "@/features/motion/components/cursor";
 import { SmoothScroll } from "@/features/motion/smooth-scroll";
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default function PortfolioLayout({ children }: { children: React.ReactNod
       <main id="main">{children}</main>
       <Footer />
       <PersonJsonLd />
+      <Cursor />
     </SmoothScroll>
   );
 }
