@@ -118,7 +118,11 @@ test.describe("navigation and story flow", () => {
 
   test("a case study leads with the outcome, asks for the hire, then moves on", async ({ page }) => {
     await page.goto("/#work");
-    await page.getByRole("link", { name: projects[0].title }).click();
+    // Wait out the scroll to #work so the click doesn't land on a moving link
+    const first = page.getByRole("link", { name: projects[0].title });
+    await expect(first).toBeInViewport();
+    await page.waitForTimeout(600);
+    await first.click();
     await expect(page).toHaveURL(`/projects/${projects[0].slug}`);
     await expect(page.getByText(projects[0].outcome)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Security decisions" })).toBeVisible();

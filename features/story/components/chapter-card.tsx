@@ -11,8 +11,13 @@ import { layerIndex, layerLabel, layers } from "../data/layers";
 
 const FULL = `${DESKTOP_QUERY} and (prefers-reduced-motion: no-preference)`;
 const LIGHT = "(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)";
-/** Scroll the card stays pinned for, as a share of the viewport. Four cards stay under ~6 screens in all. */
-const PIN = 0.5;
+/**
+ * Scroll the card stays pinned for, as a share of the viewport. Long enough that the zoom
+ * through the number is a glide, not a lurch: at 0.5 it went 1x to 9x in ~250px of scroll.
+ */
+const PIN = 0.85;
+/** How far the number grows as the camera passes through it. */
+const ZOOM = 7;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -62,6 +67,7 @@ function Card({ chapter }: { chapter: CardChapter }) {
     const rules = q("[data-card-rule]");
     const bands = q("[data-band]");
     const reached = layer.reached;
+    const origin = wide ? "11% 55%" : "25% 55%";
 
     /** Digits rise out of their masks from different depths, the title lines after them. */
     const entrance = (tl: gsap.core.Timeline, lines: Element[]) => {
@@ -117,14 +123,14 @@ function Card({ chapter }: { chapter: CardChapter }) {
           invalidateOnRefresh: true,
         },
       });
-      fill(pinned, 0, 0.45);
+      fill(pinned, 0, 0.3);
       pinned
-        .to(number, { scale: 9, transformOrigin: wide ? "11% 55%" : "25% 55%", ease: "power3.in", duration: 0.55 }, 0.45)
-        .to(number, { autoAlpha: 0, ease: "power1.in", duration: 0.2 }, 0.8)
+        .to(number, { scale: ZOOM, transformOrigin: origin, ease: "power2.in", duration: 0.75 }, 0.25)
+        .to(number, { autoAlpha: 0, ease: "power1.in", duration: 0.35 }, 0.65)
         // The band keeps its words while it scrolls away: an emptied band read as dead space
         // between the card and the section. A small lift gives the exit some parallax instead.
         // Lift the title as a block: lifting the split lines would push them out of their masks
-        .to([title, ...meta], { y: -24, ease: ease.inOut, duration: 0.55, stagger: stagger.items }, 0.45);
+        .to([title, ...meta], { y: -24, ease: ease.inOut, duration: 0.6, stagger: stagger.items }, 0.35);
 
       scheduleScrollRefresh();
       return () => split.revert();
@@ -137,14 +143,14 @@ function Card({ chapter }: { chapter: CardChapter }) {
         scrollTrigger: { trigger: el, start: "top 75%", once: true },
       });
       entrance(tl, split.lines);
-      // Ink follows the scroll here too, and the number drifts against the page: the card
-      // isn't pinned on phones, so parallax is what makes it feel like a place you pass through
-      fill(gsap.timeline({ scrollTrigger: { trigger: el, start: "top 55%", end: "bottom 65%", scrub: 0.4 } }), 0, 1);
-      gsap.fromTo(
-        number,
-        { yPercent: 14 },
-        { yPercent: -14, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }
-      );
+      // Not pinned on phones (pinning fights the browser's own touch scrolling), so the same
+      // beats are spread over the card's pass: ink fills as it rises into view, then the
+      // camera passes through the number as its horizon goes from mid-screen to the top.
+      fill(gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 60%", end: "bottom 75%", scrub: 0.4 } }), 0, 1);
+      gsap
+        .timeline({ scrollTrigger: { trigger: number, start: "top 70%", end: "top 4%", scrub: 0.4 } })
+        .fromTo(number, { scale: 1 }, { scale: ZOOM * 0.75, transformOrigin: origin, ease: "power2.in", duration: 1, immediateRender: false }, 0)
+        .to(number, { autoAlpha: 0, ease: "power1.in", duration: 0.45 }, 0.55);
       return () => split.revert();
     });
 
