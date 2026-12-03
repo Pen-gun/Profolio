@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { gsap, SplitText } from "@/features/motion/gsap";
-import { afterLoad, syncLenisOnRefresh } from "@/features/motion/pin-settle";
+import { scheduleScrollRefresh, whenLoaded } from "@/features/motion/refresh";
 import { useFullMotion } from "@/features/motion/use-media";
 import { cn } from "@/lib/utils";
 import type { Finding } from "../data/audit";
@@ -45,9 +45,8 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
     const counter = counterRef.current;
     if (!stage || !figure || !counter) return;
 
-    // Pins are created once the page has loaded and stopped scrolling (see afterLoad):
-    // creating one refreshes ScrollTrigger, which would cut short an anchor jump in progress.
-    return afterLoad(() => {
+    // After load: see whenLoaded (a trigger created before load can crash ScrollTrigger)
+    return whenLoaded(() => {
       const root = getComputedStyle(document.documentElement);
       const neutral = root.getPropertyValue("--terminal-foreground").trim() || "#dfe6f0";
       const removed = root.getPropertyValue("--diff-removed").trim() || "#ff9fb3";
@@ -140,11 +139,12 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
 
         setCounter();
       }, figure);
-      const stopSync = syncLenisOnRefresh();
+      // One shared refresh: orders every pin, resizes Lenis, keeps a /#hash deep link on target
+      scheduleScrollRefresh();
 
       return () => {
-        stopSync();
         ctx.revert();
+        scheduleScrollRefresh();
         splits.forEach((s) => s.revert());
         counter.textContent = `${total}/${total} fixed`;
         counter.setAttribute("data-done", "");

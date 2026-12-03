@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { gsap } from "@/features/motion/gsap";
 import { cn } from "@/lib/utils";
-import { afterLoad, syncLenisOnRefresh } from "@/features/motion/pin-settle";
+import { scheduleScrollRefresh, whenLoaded } from "@/features/motion/refresh";
 import { useFullMotion } from "@/features/motion/use-media";
 import { layerIndex, layerLabel, layers } from "@/features/story/data/layers";
 import { READING_LINE, refreshStory } from "@/features/story/lib/story-store";
@@ -77,15 +77,15 @@ export function DescentTrack({ stages }: { stages: PipelineStage[] }) {
     const list = listRef.current;
     if (!stage || !pin || !view || !list) return;
 
-    // Pins are created once the page has loaded and stopped scrolling (see afterLoad):
-    // creating one refreshes ScrollTrigger, which would cut short an anchor jump in progress.
-    return afterLoad(() => {
+    // After load: see whenLoaded (a trigger created before load can crash ScrollTrigger)
+    return whenLoaded(() => {
       const items = [...list.children] as HTMLElement[];
       const articles = items.map((li) => li.querySelector<HTMLElement>("[data-descent-panel]")!);
       const labels = stages.map((s) => layerLabel(s.layer));
       const n = items.length;
       let shownJob = -1;
       let shownLayer = -1;
+      let nudge = 0;
 
       const apply = (p: number) => {
         const depth = depthAt(p, targets);
@@ -103,7 +103,12 @@ export function DescentTrack({ stages }: { stages: PipelineStage[] }) {
           });
           // The scrub can settle after the last real scroll event; nudge position readers
           // (the nav label) to look again. Scroll handlers are idempotent, the page doesn't move.
-          window.dispatchEvent(new Event("scroll"));
+          // On the next frame, never synchronously: this can run while ScrollTrigger is
+          // creating or refreshing triggers, and scroll handlers must not run inside that.
+          if (!nudge) nudge = requestAnimationFrame(() => {
+            nudge = 0;
+            window.dispatchEvent(new Event("scroll"));
+          });
         }
         const nextLayer = Math.round(depth);
         if (nextLayer !== shownLayer) {
@@ -168,11 +173,13 @@ export function DescentTrack({ stages }: { stages: PipelineStage[] }) {
 
         apply(0);
       }, pin);
-      const stopSync = syncLenisOnRefresh();
+      // One shared refresh: orders every pin, resizes Lenis, keeps a /#hash deep link on target
+      scheduleScrollRefresh();
 
       return () => {
-        stopSync();
+        cancelAnimationFrame(nudge);
         ctx.revert();
+        scheduleScrollRefresh();
         // Hand the markers back to their real positions
         articles.forEach((a, i) => {
           a.dataset.story = labels[i];

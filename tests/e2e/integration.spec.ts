@@ -413,7 +413,8 @@ test.describe("chapter cards and heading reveals", () => {
 
   test("on desktop each card pins while you scroll through it", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".pin-spacer")).toHaveCount(carded.length);
+    // Only the cards: the descent track and the audit terminal pin too
+    await expect(page.locator("[data-chapter-card] .pin-spacer")).toHaveCount(carded.length);
     const card = page.locator('[data-chapter-card="homelab"]');
     const top = await card.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
     await page.evaluate((y) => window.scrollTo(0, y), top + 200);
