@@ -32,11 +32,11 @@ is the tap target through a stretched link), the dev-only "N" button (not in pro
 
 | Stage | Fix | Files |
 | --- | --- | --- |
-| M1. Scene | Below 1024px: the scene stays invisible through the prologue and fades in as the story starts (first chapter card). On portrait screens the camera backs off so a slab's full width, labels included, fits the viewport with a margin | `features/scene/lib/engine.ts` |
-| M2. Cards and boot | Chapter numbers sized by `min(vw, svh)`, card stays one screen tall in landscape with the title visible; boot counter sized by `min(vw, svh)`; "tap to skip" on touch | `features/story/components/chapter-card.tsx`, `features/hero/components/boot.tsx` |
-| M3. Touch targets | 44px minimum on coarse pointers for standalone links, tabs and social links, without changing the desktop look | `globals.css` utility + the components using it |
-| M4. Layout | Hero headline clamps by height in landscape; toolbelt two columns from 360px | `features/hero/components/*`, `features/skills/components/stack-section.tsx` |
-| M5. Verify | Re-run the audit script at all 7 sizes, full Playwright suite, screenshots of every section in light and dark, add e2e coverage for the touch-target minimum and landscape first screen | `tests/e2e/` |
+| ✅ M1. Scene | Below 1024px: the scene stays invisible through the prologue and fades in as the story starts (first chapter card). On portrait screens the camera backs off so a slab's full width, labels included, fits the viewport with a margin | `features/scene/lib/engine.ts` |
+| ✅ M2. Cards and boot | Chapter numbers sized by `min(vw, svh)`, card stays one screen tall in landscape with the title visible; boot counter sized by `min(vw, svh)`; "tap to skip" on touch | `features/story/components/chapter-card.tsx`, `features/hero/components/boot.tsx` |
+| ✅ M3. Touch targets | 44px minimum on coarse pointers for standalone links, tabs and social links, without changing the desktop look | `globals.css` utility + the components using it |
+| ✅ M4. Layout | Hero headline clamps by height in landscape; toolbelt two columns from 360px | `features/hero/components/*`, `features/skills/components/stack-section.tsx` |
+| ✅ M5. Verify | Re-run the audit script at all 7 sizes, full Playwright suite, screenshots of every section in light and dark, add e2e coverage for the touch-target minimum and landscape first screen | `tests/e2e/` |
 
 Rules from `docs/IMMERSIVE_PLAN.md` section 3 still apply: content first, reduced motion honoured,
 nothing hidden without JS.

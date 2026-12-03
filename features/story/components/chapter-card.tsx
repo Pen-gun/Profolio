@@ -159,7 +159,7 @@ function Card({ chapter }: { chapter: CardChapter }) {
     >
       <div
         data-card-stage
-        className="mx-auto flex min-h-[72svh] max-w-6xl flex-col justify-end px-4 pt-24 sm:px-6 lg:h-svh lg:min-h-0 lg:motion-reduce:h-auto lg:motion-reduce:min-h-[80svh]"
+        className="mx-auto flex min-h-[72svh] max-w-6xl flex-col justify-end px-4 pt-24 short:min-h-svh sm:px-6 lg:h-svh lg:min-h-0 lg:motion-reduce:h-auto lg:motion-reduce:min-h-[80svh]"
       >
         {/*
           The horizon: above it the card is a window onto the shaft, below it a solid
