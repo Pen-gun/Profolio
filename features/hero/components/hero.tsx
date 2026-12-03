@@ -45,7 +45,8 @@ export function Hero() {
           </p>
         </div>
 
-        <figure className="hidden lg:block">
+        {/* Stands in for the 3D stack until it loads, then hands over (data-scene-standin in globals.css) */}
+        <figure data-scene-standin className="hidden lg:block">
           <figcaption className="kicker mb-3 flex items-center justify-between">
             <span>{hero.mapCaption}</span>
             <span aria-hidden>↓</span>
@@ -54,19 +55,21 @@ export function Hero() {
         </figure>
       </div>
 
-      {/* For the skimmer: everything above, in four numbers */}
-      <div className="border-t border-border pt-5">
-        <p className="narrator text-lg text-muted-foreground">Short on time? Here&apos;s the 20-second version.</p>
-      </div>
-      <ProofBar />
+      {/* For the skimmer: everything above, in four numbers. Solid, so the shaft never runs behind it. */}
+      <div className="scene-solid">
+        <div className="border-t border-border pt-5">
+          <p className="narrator text-lg text-muted-foreground">Short on time? Here&apos;s the 20-second version.</p>
+        </div>
+        <ProofBar />
 
-      <div className="flex flex-col gap-2 border-t border-border py-6 text-sm sm:flex-row sm:items-center sm:gap-6">
-        <p className="text-muted-foreground">Shipped production code at</p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-1 font-display text-lg font-semibold">
-          {employers.map((e) => (
-            <li key={e}>{e}</li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-2 border-t border-border py-6 text-sm sm:flex-row sm:items-center sm:gap-6">
+          <p className="text-muted-foreground">Shipped production code at</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 font-display text-lg font-semibold">
+            {employers.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

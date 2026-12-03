@@ -137,6 +137,59 @@
 }
 
 /*
+ * The shaft (features/scene) is a fixed WebGL layer behind the page. Body text must
+ * never sit on it, so every section except the hero paints a solid page-coloured
+ * surface first. It lives on a pseudo-element just under the section's own
+ * background, so translucent sections (bg-surface/60) keep exactly the look they had
+ * on the plain page. `.scene-window` opts a section out: a chapter card that is meant
+ * to show the shaft through it.
+ */
+main > section:not(#top, .scene-window),
+main ~ footer {
+  position: relative;
+}
+main > section:not(#top, .scene-window)::before,
+main ~ footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--background);
+  pointer-events: none;
+}
+
+@utility scene-window {
+  background: transparent;
+}
+
+/*
+ * A solid band inside a see-through section (the hero's proof bar): page colour under
+ * the content, bled to the full viewport width. The bleed is a clipped box-shadow, so it
+ * never widens the page.
+ */
+.scene-solid {
+  position: relative;
+}
+.scene-solid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--background);
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
+}
+
+/* Once the 3D stack is on screen, the hero's 2D map steps aside for it (still in the accessibility tree). */
+[data-scene-standin] {
+  transition: opacity 0.7s ease;
+}
+html[data-scene="live"] [data-scene-standin] {
+  opacity: 0;
+}
+
+/*
  * Section openers rise in as they enter the viewport. Pure CSS, linked to scroll:
  * no JavaScript, and browsers without scroll timelines just show the content.
  */
