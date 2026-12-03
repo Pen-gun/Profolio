@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+
+import { useReducedMotionPref } from "@/features/motion/use-media";
 
 import { Strata } from "@/features/story/components/strata";
 import { layerIndex, layers, type Layer } from "@/features/story/data/layers";
@@ -10,13 +12,14 @@ import { layerIndex, layers, type Layer } from "@/features/story/data/layers";
 const SPRING = { stiffness: 170, damping: 32, mass: 0.6, restDelta: 0.001 };
 
 /**
- * Sticky strata beside the descent steps. Scroll position through the steps maps to a
- * continuous depth, so the highlight glides between layers instead of snapping.
- * Only `transform` animates, which the browser can do off the main thread.
+ * The vertical sequence (tablets and desktop with reduced motion): sticky strata beside
+ * the steps. Scroll position through the steps maps to a continuous depth, so the
+ * highlight glides between layers instead of snapping. Phones hide the strata.
  */
-export function DescentTrack({ stepLayers, children }: { stepLayers: Layer["id"][]; children: React.ReactNode }) {
+export function ListGauge({ stepLayers, children }: { stepLayers: Layer["id"][]; children: React.ReactNode }) {
   const stepsRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  // Not motion's useReducedMotion: its first client answer differs from the server's (hydration error)
+  const reduce = useReducedMotionPref();
   const targets = stepLayers.map(layerIndex);
   const [active, setActive] = useState(targets[0]);
 
@@ -53,5 +56,55 @@ export function DescentTrack({ stepLayers, children }: { stepLayers: Layer["id"]
       </div>
       <div ref={stepsRef}>{children}</div>
     </div>
+  );
+}
+
+type TrackGaugeProps = {
+  /** Whole layer index the track is on, for text and `aria-current` */
+  active: number;
+  /** Which job (0-based) is in front, and how many there are */
+  job: number;
+  jobs: number;
+  /** The sliding highlight band. The track moves it every frame, outside React. */
+  bandRef: React.Ref<HTMLDivElement>;
+  /** A hairline that fills with the track's progress */
+  progressRef: React.Ref<HTMLDivElement>;
+};
+
+/**
+ * The strata rail pinned beside the horizontal track. The band glides from Screen to
+ * Server as the jobs slide past, so moving sideways still reads as going down.
+ * Tools are hidden: the rail is narrow and the panels carry the detail.
+ */
+export function TrackGauge({ active, job, jobs, bandRef, progressRef }: TrackGaugeProps) {
+  return (
+    <figure className="flex h-full flex-col justify-center">
+      <figcaption className="kicker mb-3 flex justify-between gap-4">
+        <span>Depth</span>
+        <span>
+          layer {active + 1} of {layers.length}
+        </span>
+      </figcaption>
+      <div className="relative isolate [&_li>span:last-child]:hidden">
+        <div
+          ref={bandRef}
+          aria-hidden
+          className="absolute inset-x-0 top-0 -z-10 border-l-[3px] border-accent bg-accent-soft will-change-transform"
+          style={{ height: `${100 / layers.length}%` }}
+        />
+        <Strata active={active} marker className="border-b border-border" />
+      </div>
+      <div aria-hidden className="mt-8 font-mono text-xs text-muted-foreground">
+        <div className="flex items-baseline justify-between">
+          <span>job</span>
+          <span>
+            <span className="text-2xl text-foreground tabular-nums">{String(job + 1).padStart(2, "0")}</span> / {String(jobs).padStart(2, "0")}
+          </span>
+        </div>
+        <div className="mt-3 h-px bg-border">
+          <div ref={progressRef} className="h-px origin-left scale-x-0 bg-foreground will-change-transform" />
+        </div>
+      </div>
+    </figure>
   );
 }

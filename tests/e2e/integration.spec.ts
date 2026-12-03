@@ -142,8 +142,15 @@ test.describe("story mechanics", () => {
   test("the strata gauge follows the job in view", async ({ page }) => {
     await page.goto("/#pipeline");
     const current = page.locator("section#pipeline [aria-current=step]");
-    await page.locator('section#pipeline article[data-layer="screen"]').scrollIntoViewIfNeeded();
-    await page.locator('section#pipeline article[data-layer="server"]').evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(current).toContainText("Screen");
+    // On desktop the jobs ride a pinned horizontal track, so the server job is reached by
+    // scrolling to the end of the pin, not by scrolling its article into view
+    await page.locator("[data-descent-stage] .pin-spacer").waitFor({ state: "attached" });
+    await page.evaluate(() => {
+      const stage = document.querySelector("[data-descent-stage]")!;
+      const end = stage.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      window.scrollTo({ top: end - 2, behavior: "instant" });
+    });
     await expect(current).toContainText("Server");
   });
 

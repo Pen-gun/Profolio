@@ -8,6 +8,10 @@ import { layers, type Layer } from "../data/layers";
  * Where the reader is in the story, as numbers the 3D scene and UI can follow.
  *
  * Sections mark the layer they belong to with `data-scene-layer="<layer id>"`.
+ * A marker is placed at its document position, unless it also carries `data-scene-at="<px>"`:
+ * then that document y wins. Pinned horizontal tracks use this (see features/journey), because
+ * their markers sit side by side on one row and their real position says nothing about when
+ * the reader reaches them.
  * `depth` is continuous: -1 in the prologue, 0 at the Screen layer, 6 at Cluster,
  * interpolated between markers by scroll position so the camera glides instead of snapping.
  *
@@ -46,7 +50,8 @@ function measure(prevScroll: number): StoryState {
   for (const el of document.querySelectorAll<HTMLElement>("[data-scene-layer]")) {
     const i = layerIdx(el.dataset.sceneLayer);
     if (i < 0) continue;
-    stops.push([el.getBoundingClientRect().top + scrollY, i]);
+    const at = el.dataset.sceneAt ? Number(el.dataset.sceneAt) : NaN;
+    stops.push([Number.isFinite(at) ? at : el.getBoundingClientRect().top + scrollY, i]);
   }
   stops.sort((a, b) => a[0] - b[0]);
 
