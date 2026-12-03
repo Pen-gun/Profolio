@@ -172,7 +172,7 @@ function Card({ chapter }: { chapter: CardChapter }) {
               data-card-number
               className={cn(
                 "relative z-10 -mt-[0.32em] font-display leading-[0.8] font-extrabold tracking-[-0.025em] whitespace-nowrap tabular-nums select-none lg:row-start-1 lg:-mt-[0.3em] lg:self-start",
-                wide ? "text-[clamp(5rem,14vw,12.5rem)] lg:col-span-7 lg:col-start-6" : "text-[clamp(9rem,30vw,24rem)] lg:col-span-6",
+                wide ? "text-[clamp(3.5rem,min(14vw,22svh),12.5rem)] lg:col-span-7 lg:col-start-6" : "text-[clamp(5rem,min(30vw,42svh),24rem)] lg:col-span-6",
                 flip ? "lg:col-start-1 lg:-ml-[0.05em]" : "lg:justify-self-end",
                 !wide && !flip && "lg:col-start-7"
               )}

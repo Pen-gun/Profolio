@@ -161,17 +161,19 @@ export function Boot() {
     <div
       ref={root}
       aria-hidden
-      className={`${styles.boot} fixed inset-0 z-[70] cursor-progress bg-terminal text-terminal-foreground`}
+      className={`${styles.boot} fixed inset-0 z-[70] cursor-progress overflow-hidden bg-terminal text-terminal-foreground`}
     >
       <div data-boot-content className="mx-auto flex h-full max-w-6xl flex-col px-4 py-5 font-mono sm:px-6 sm:py-6">
-        <div className="flex items-baseline justify-between gap-4 text-[0.6875rem] tracking-wide opacity-60 sm:text-xs">
+        <div className="flex items-baseline justify-between gap-4 text-xs tracking-wide opacity-60">
           <span>/var/log/boot.log</span>
-          <span>esc to skip</span>
+          <span className="pointer-coarse:hidden">esc to skip</span>
+          <span className="hidden pointer-coarse:inline">tap to skip</span>
         </div>
 
-        <ol className="mt-auto space-y-[0.2rem] text-[0.6875rem] leading-snug sm:text-[0.8125rem]">
+        {/* Takes the height that is left; on short screens older lines scroll off the top, like a terminal */}
+        <ol className="mt-4 flex min-h-0 flex-1 flex-col justify-end space-y-[0.2rem] overflow-hidden text-xs [mask-image:linear-gradient(to_bottom,transparent,#000_1.5rem)] leading-snug sm:text-[0.8125rem]">
           {bootLines.map((line) => (
-            <li key={line.text} data-boot-line className="flex gap-3 whitespace-nowrap sm:gap-4">
+            <li key={line.text} data-boot-line className="flex shrink-0 gap-3 overflow-hidden whitespace-nowrap sm:gap-4">
               <span data-boot-stamp className="hidden whitespace-pre tabular-nums opacity-45 sm:inline">
                 {stamp(0)}
               </span>
@@ -182,14 +184,14 @@ export function Boot() {
           ))}
         </ol>
 
-        <div className="mt-8 flex items-end justify-between gap-6 border-t border-terminal-foreground/15 pt-4 sm:mt-10">
-          <p className="pb-2 text-[0.6875rem] leading-relaxed opacity-60 sm:text-xs">
+        <div className="mt-6 flex shrink-0 items-end justify-between gap-6 border-t border-terminal-foreground/15 pt-4 sm:mt-10 [@media(max-height:500px)]:mt-3 [@media(max-height:500px)]:pt-2">
+          <p className="pb-2 text-xs leading-relaxed opacity-60">
             Paras Limbu
             <br />
             DevOps &amp; DevSecOps
           </p>
           <p className="flex items-start font-display leading-[0.8] font-bold tracking-[-0.04em] tabular-nums">
-            <span data-boot-count className="text-[clamp(5.5rem,19vw,15rem)]">
+            <span data-boot-count className="text-[clamp(4rem,min(19vw,30svh),15rem)]">
               000
             </span>
             <span className="mt-[0.35em] ml-2 font-mono text-xs font-normal tracking-normal opacity-60">%</span>
