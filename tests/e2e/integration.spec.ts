@@ -321,3 +321,97 @@ test.describe("index menu", () => {
     await expect(page.locator("#stack-title")).toBeInViewport();
   });
 });
+
+test.describe("chapter cards and heading reveals", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  const carded = chapters.filter((c) => c.card);
+  const headingIds = ["pipeline", "homelab", "audit", "value", "work", "stack", "questions"];
+
+  test("every stack chapter opens on its card, right before its section", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("[data-chapter-card]")).toHaveCount(carded.length);
+    for (const c of carded) {
+      const card = page.locator(`[data-chapter-card="${c.id}"]`);
+      await expect(card).toHaveAttribute("data-chapter-number", c.number!);
+      await expect(card).toHaveAttribute("data-scene-layer", c.layer!);
+      await expect(card).toHaveAttribute("aria-hidden", "true");
+      await expect(card).toContainText(c.card!.title);
+      // Decorative: nothing inside can take focus
+      await expect(card.locator("a, button, input, [tabindex]")).toHaveCount(0);
+      // The next section on the page is the chapter's own
+      const next = await card.evaluate((el) => {
+        let n = el.nextElementSibling;
+        while (n && n.tagName !== "SECTION") n = n.nextElementSibling;
+        return n?.id;
+      });
+      expect(next).toBe(c.id);
+    }
+  });
+
+  test("a deep link lands on a fully visible heading", async ({ page }) => {
+    await page.goto("/#audit");
+    const title = page.locator("#audit-title");
+    await expect(title).toBeInViewport();
+    await page.waitForTimeout(1500);
+    const lines = await title.evaluate((h) => {
+      const els = [...h.querySelectorAll<HTMLElement>(".heading-line")];
+      return (els.length ? els : [h]).map((el) => {
+        const s = getComputedStyle(el);
+        const ty = s.transform === "none" ? 0 : new DOMMatrix(s.transform).m42;
+        return { opacity: Number(s.opacity), ty };
+      });
+    });
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) {
+      expect(l.opacity).toBe(1);
+      expect(Math.abs(l.ty)).toBeLessThan(1);
+    }
+    await expect(title).toBeInViewport();
+  });
+
+  test("headings keep their accessible names after the split", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const names: Record<string, string> = {};
+    for (const id of headingIds) names[id] = (await page.locator(`#${id}-title`).textContent())!.trim();
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await expect(page.locator(".heading-line").first()).toBeAttached();
+    for (const id of headingIds) {
+      await expect(page.locator(`#${id}-title`)).toHaveAccessibleName(names[id]);
+      await expect(page.getByRole("heading", { level: 2, name: names[id], exact: true })).toHaveCount(1);
+    }
+  });
+
+  test("with reduced motion the cards are static and headings are there at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator(".pin-spacer")).toHaveCount(0);
+    await expect(page.locator(".heading-line")).toHaveCount(0);
+    for (const c of carded) {
+      const card = page.locator(`[data-chapter-card="${c.id}"]`);
+      await card.evaluate((el) => el.scrollIntoView());
+      const { height, position } = await card.evaluate((el) => ({
+        height: el.getBoundingClientRect().height,
+        position: getComputedStyle(el.querySelector("[data-card-stage]")!).position,
+      }));
+      expect(position).not.toBe("fixed");
+      expect(height).toBeLessThan(900);
+    }
+    await page.locator("#work-title").evaluate((el) => el.scrollIntoView());
+    expect(await page.locator("#work-title").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+  });
+
+  test("on desktop each card pins while you scroll through it", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".pin-spacer")).toHaveCount(carded.length);
+    const card = page.locator('[data-chapter-card="homelab"]');
+    const top = await card.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await page.evaluate((y) => window.scrollTo(0, y), top + 200);
+    await expect
+      .poll(() => card.locator("[data-card-stage]").evaluate((el) => Math.abs(Math.round(el.getBoundingClientRect().top))))
+      .toBe(0);
+  });
+});
