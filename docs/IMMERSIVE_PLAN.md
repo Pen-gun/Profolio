@@ -60,8 +60,25 @@ Around it, everywhere:
 | 1. Plan | This document | Agreed |
 | 2. Motion engine | Lenis + ScrollTrigger provider, anchor links through Lenis, reduced-motion switch, shared easing tokens | Anchors and nav still land on titles; lint, types, build pass |
 | 3. The shaft | three.js strata scene: seven slabs, flowing packets, pointer parallax, camera driven by scroll and the active layer, theme-aware | Scene follows the story; pauses when hidden; no WebGL degrades cleanly |
-| 4. Arrival | Boot preloader, masked hero headline, cursor, magnetic buttons | First screen choreographed; repeat visit skips the boot |
+| 4. Arrival | Boot preloader, masked hero headline | First screen choreographed; repeat visit skips the boot |
 | 5. Chapters | Full-screen chapter cards with zoom, masked reveals for every heading | Each chapter announces its layer; scene and nav agree |
 | 6. The descent, sideways | Pinned horizontal job track on desktop, audit diff scrubbed line by line | Gauge and nav still track the job in view |
-| 7. Index | Full-screen numbered chapter menu | Keyboard and screen reader usable, closes on Escape |
+| 7. Chrome | Full-screen numbered chapter menu, cursor, magnetic buttons | Keyboard and screen reader usable, closes on Escape |
 | 8. Verify | Lint, types, unit, build, e2e (smoke, integration, a11y, responsive), docs | All suites pass |
+
+## 5. How the work is split
+
+Stage 2 is the shared base (motion engine, story-store, `chapters.ts`), built first by hand so every
+later stage builds on the same APIs. After that, stages run as parallel subagents, each in its own
+git worktree, grouped so no two touch the same files:
+
+| Wave | Stages | Owns |
+| --- | --- | --- |
+| A | 3. The shaft | `features/scene/`, section backgrounds in `globals.css`, the layout mount |
+| A | 7. Chrome | index menu, cursor, magnetic, navbar, mobile nav |
+| B | 4. Arrival | preloader, `features/hero/` |
+| B | 5. Chapters | chapter cards, `SectionHeading` reveals |
+| B | 6. Sideways | `features/journey/`, `features/audit/` |
+
+Each wave is reviewed and merged into `feat/immersive` before the next starts. Stage 8 runs every
+suite on the merged result.
