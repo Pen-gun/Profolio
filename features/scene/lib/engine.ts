@@ -45,6 +45,8 @@ const FOV = 34;
 const TAN = 2 * Math.tan((FOV * Math.PI) / 360);
 const LABEL_PLANE_W = W * 0.96;
 const LABEL_PLANE_H = (LABEL_PLANE_W * LABEL_H) / LABEL_W;
+/** Labels lie on the slabs, foreshortened by the camera's ~20° elevation; this undoes some of it. */
+const LABEL_STRETCH = 1.9;
 const LAST = layers.length - 1;
 const slabY = (i: number) => -i * SPACING;
 const UP = new Vector3(0, 1, 0);
@@ -226,12 +228,16 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     edges.renderOrder = 3;
     scene.add(edges);
 
-    // The label hangs under the slab's front edge, the way the 2D band's text sits under its rule
+    // The label is printed on the slab's top face, along its front edge. Hung under the edge it
+    // filled most of the gap to the next slab and read as that slab's name. Stretched in depth
+    // so it still reads at the camera's low angle.
     const label = new Mesh(
       labelPlane,
       new MeshBasicMaterial({ color: colors.fg.clone(), transparent: true, opacity: 0, depthWrite: false, visible: false })
     );
-    label.position.set(0, y - T / 2 - 0.03 - LABEL_PLANE_H / 2, D / 2 + 0.002);
+    label.rotation.x = -Math.PI / 2;
+    label.scale.y = LABEL_STRETCH;
+    label.position.set(0, y + T / 2 + 0.004, D / 2 - 0.12 - (LABEL_PLANE_H * LABEL_STRETCH) / 2);
     label.renderOrder = 2;
     scene.add(label);
 
