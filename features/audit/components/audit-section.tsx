@@ -15,7 +15,7 @@ export function AuditSection() {
   const stage = getStage("harden");
 
   return (
-    <section id="audit" data-story={layerLabel(stage.layer)} aria-labelledby="audit-title" className="border-t border-border bg-surface/60">
+    <section id="audit" data-story={layerLabel(stage.layer)} data-scene-layer={stage.layer} aria-labelledby="audit-title" className="border-t border-border bg-surface/60">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="audit" kicker={audit.kicker} title={audit.title} intro={audit.intro} className="mb-0" />

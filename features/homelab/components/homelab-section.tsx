@@ -14,7 +14,7 @@ export function HomelabSection() {
   const stage = getStage("deploy");
 
   return (
-    <section id="homelab" data-story={layerLabel(stage.layer)} aria-labelledby="homelab-title" className="border-t border-border">
+    <section id="homelab" data-story={layerLabel(stage.layer)} data-scene-layer={stage.layer} aria-labelledby="homelab-title" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
         <SectionHeading id="homelab" kicker={homelab.kicker} title={homelab.title} intro={homelab.intro} />
         <RequestJourney />

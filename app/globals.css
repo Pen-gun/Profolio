@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -86,6 +87,10 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+  }
+  /* Lenis owns smoothing; native smooth scroll on top of it makes anchors drift */
+  html.lenis {
+    scroll-behavior: auto;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;

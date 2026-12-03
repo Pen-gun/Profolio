@@ -40,7 +40,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" data-story={layerLabel(next.layer)} aria-labelledby="contact-title" className="border-t border-border">
+    <section id="contact" data-story={layerLabel(next.layer)} data-scene-layer={next.layer} aria-labelledby="contact-title" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         {/* The unreached layer, drawn dashed like it is in the strata */}
         <div data-reveal className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
