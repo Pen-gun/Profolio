@@ -62,6 +62,8 @@ type Slab = {
   edges: LineSegments<EdgesGeometry, LineBasicMaterial | LineDashedMaterial>;
   label: Mesh<PlaneGeometry, MeshBasicMaterial>;
   texture: CanvasTexture | null;
+  /** Name-only label for when the stack is small on screen */
+  compact: CanvasTexture | null;
 };
 
 type Look = { color: Color; opacity: number };
@@ -233,7 +235,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     label.renderOrder = 2;
     scene.add(label);
 
-    return { reached: layer.reached, y, fill, edges, label, texture: null };
+    return { reached: layer.reached, y, fill, edges, label, texture: null, compact: null };
   });
 
   /* ---------- shaft rails: four corner lines the slabs hang between ---------- */
@@ -500,6 +502,8 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     railMaterial.color.lerp(colors.border, kLook);
 
     const layer = story.layer;
+    // Narrow desktops see the whole stack small in the prologue: names only until the dive
+    const compact = compactLabels(story.depth);
     // Phones: the hero's body text crosses the stack, so its labels wait until the story starts
     const labelVis = !labelsReady ? 0 : desktop ? 1 : Math.min(1, Math.max(0, story.depth + 0.2));
     for (let i = 0; i < slabs.length; i++) {
@@ -508,6 +512,8 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
       applyLook(slab.edges.material, look.edge, kLook);
       if (slab.fill) applyLook(slab.fill.material, look.fill, kLook);
       look.label.opacity *= labelVis;
+      const map = compact ? slab.compact : slab.texture;
+      if (map && slab.label.material.map !== map) slab.label.material.map = map;
       applyLook(slab.label.material, look.label, kLook);
     }
 
@@ -551,6 +557,12 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
   }
 
   /* ---------- sizing ---------- */
+
+  /** Below this width the prologue's stack is too small for the tool lists to be read. */
+  const COMPACT_BELOW = 1280;
+  function compactLabels(depth: number) {
+    return depth < -0.5 && window.innerWidth < COMPACT_BELOW;
+  }
 
   function resize() {
     const width = container.clientWidth || window.innerWidth;
@@ -676,8 +688,8 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
   const fontsReady = document.fonts
     ? Promise.all([
         document.fonts.ready,
-        document.fonts.load(`500 112px ${family}`).catch(() => []),
-        document.fonts.load(`400 64px ${family}`).catch(() => []),
+        document.fonts.load(`500 126px ${family}`).catch(() => []),
+        document.fonts.load(`400 78px ${family}`).catch(() => []),
       ])
     : Promise.resolve();
 
@@ -686,12 +698,16 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     .then(() => {
       if (disposed) return;
       const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      slabs.forEach((slab, i) => {
-        const texture = new CanvasTexture(drawLabel(layers[i], i, family));
+      const makeTexture = (i: number, compact: boolean) => {
+        const texture = new CanvasTexture(drawLabel(layers[i], i, family, compact));
         texture.colorSpace = SRGBColorSpace;
         texture.anisotropy = anisotropy;
-        slab.texture = texture;
-        slab.label.material.map = texture;
+        return texture;
+      };
+      slabs.forEach((slab, i) => {
+        slab.texture = makeTexture(i, false);
+        slab.compact = makeTexture(i, true);
+        slab.label.material.map = compactLabels(getStory().depth) ? slab.compact : slab.texture;
         slab.label.material.visible = true;
         slab.label.material.needsUpdate = true;
       });
@@ -751,7 +767,10 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
         else if (m) materials.add(m);
       });
       materials.forEach((m) => m.dispose());
-      slabs.forEach((s) => s.texture?.dispose());
+      slabs.forEach((s) => {
+        s.texture?.dispose();
+        s.compact?.dispose();
+      });
       geometries.forEach((g) => g.dispose());
       renderer.dispose();
       // Free the GPU context now rather than at garbage collection
