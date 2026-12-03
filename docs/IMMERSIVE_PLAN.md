@@ -57,14 +57,14 @@ Around it, everywhere:
 
 | Stage | Scope | Done when |
 | --- | --- | --- |
-| 1. Plan | This document | Agreed |
-| 2. Motion engine | Lenis + ScrollTrigger provider, anchor links through Lenis, reduced-motion switch, shared easing tokens | Anchors and nav still land on titles; lint, types, build pass |
-| 3. The shaft | three.js strata scene: seven slabs, flowing packets, pointer parallax, camera driven by scroll and the active layer, theme-aware | Scene follows the story; pauses when hidden; no WebGL degrades cleanly |
-| 4. Arrival | Boot preloader, masked hero headline | First screen choreographed; repeat visit skips the boot |
-| 5. Chapters | Full-screen chapter cards with zoom, masked reveals for every heading | Each chapter announces its layer; scene and nav agree |
-| 6. The descent, sideways | Pinned horizontal job track on desktop, audit diff scrubbed line by line | Gauge and nav still track the job in view |
-| 7. Chrome | Full-screen numbered chapter menu, cursor, magnetic buttons | Keyboard and screen reader usable, closes on Escape |
-| 8. Verify | Lint, types, unit, build, e2e (smoke, integration, a11y, responsive), docs | All suites pass |
+| 1. Plan ✅ | This document | Agreed |
+| 2. Motion engine ✅ | Lenis + ScrollTrigger provider, anchor links through Lenis, reduced-motion switch, shared easing tokens | Anchors and nav still land on titles; lint, types, build pass |
+| 3. The shaft ✅ | three.js strata scene: seven slabs, flowing packets, pointer parallax, camera driven by scroll and the active layer, theme-aware | Scene follows the story; pauses when hidden; no WebGL degrades cleanly |
+| 4. Arrival ✅ | Boot preloader, masked hero headline | First screen choreographed; repeat visit skips the boot |
+| 5. Chapters ✅ | Full-screen chapter cards with zoom, masked reveals for every heading | Each chapter announces its layer; scene and nav agree |
+| 6. The descent, sideways ✅ | Pinned horizontal job track on desktop, audit diff scrubbed line by line | Gauge and nav still track the job in view |
+| 7. Chrome ✅ | Full-screen numbered chapter menu, cursor, magnetic buttons | Keyboard and screen reader usable, closes on Escape |
+| 8. Verify ✅ | Lint, types, unit, build, e2e (smoke, integration, a11y, responsive), docs | All suites pass |
 
 ## 5. How the work is split
 
