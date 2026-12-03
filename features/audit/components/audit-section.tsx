@@ -5,11 +5,12 @@ import { SectionHeading } from "@/components/section-heading";
 import { getStage } from "@/features/journey/data/stages";
 import { layerLabel } from "@/features/story/data/layers";
 import { audit, findings } from "../data/audit";
+import { AuditDiff } from "./audit-diff";
 
 /**
  * Chapter 5, the turn. Admitting flaws inside a story of competence builds trust
  * (the pratfall effect), so the holes get the same weight as the fixes.
- * Each finding rises in as it scrolls into view (CSS only).
+ * On desktop the diff plays itself out as you scroll (AuditDiff); elsewhere it is the finished diff.
  */
 export function AuditSection() {
   const stage = getStage("harden");
@@ -33,37 +34,7 @@ export function AuditSection() {
           </Link>
         </div>
 
-        <figure className="self-start overflow-hidden rounded-xl bg-terminal text-terminal-foreground shadow-[0_24px_60px_-36px_rgb(22_32_58/0.55)]">
-          <figcaption className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3 font-mono text-xs text-terminal-foreground/70">
-            <span className="truncate">{audit.panelTitle}</span>
-            <span className="shrink-0">
-              <span className="text-diff-removed">-{findings.length}</span> <span className="text-diff-added">+{findings.length}</span>
-            </span>
-          </figcaption>
-          <ol aria-label="Findings and fixes" className="divide-y divide-white/10 font-mono text-sm">
-            {findings.map((f, i) => (
-              <li key={f.area} data-reveal className="px-5 py-5">
-                <p className="text-xs text-terminal-foreground/60">
-                  finding {i + 1} · {f.area}
-                </p>
-                <p className="mt-2 flex gap-3 text-diff-removed">
-                  <span aria-hidden>-</span>
-                  <span>
-                    <span className="sr-only">Before: </span>
-                    {f.before}
-                  </span>
-                </p>
-                <p className="mt-1 flex gap-3 text-diff-added">
-                  <span aria-hidden>+</span>
-                  <span>
-                    <span className="sr-only">After: </span>
-                    {f.after}
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ol>
-        </figure>
+        <AuditDiff title={audit.panelTitle} findings={findings} />
       </div>
     </section>
   );

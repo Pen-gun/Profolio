@@ -4,29 +4,23 @@ import { HashLink } from "@/components/hash-link";
 import { SectionHeading } from "@/components/section-heading";
 import { descent } from "../data/descent";
 import { descentStages } from "../data/stages";
-import { DescentTrack } from "./descent-gauge";
-import { DescentStep } from "./descent-step";
+import { DescentTrack } from "./descent-track";
 
 /**
- * Chapters 1 to 3, scrollytelling style: sticky strata on the left, one job per
- * step on the right. On phones the strata drop out and each step tags its own depth.
+ * Chapters 1 to 3. On desktop the jobs slide past sideways on a pinned track while a
+ * strata rail sinks from Screen to Server; everywhere else they stack vertically.
+ * See DescentTrack for how the nav and the 3D scene keep up with a sideways scroll.
  */
 export function Descent() {
   return (
     <section id="pipeline" aria-labelledby="pipeline-title" className="border-t border-border bg-surface/60">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
         <SectionHeading id="pipeline" kicker={descent.kicker} title={descent.title} intro={descent.intro} />
+      </div>
 
-        <DescentTrack stepLayers={descentStages.map((s) => s.layer)}>
-          <ol aria-label="Three jobs, three layers" className="space-y-20 lg:space-y-0">
-            {descentStages.map((stage, i) => (
-              <li key={stage.job}>
-                <DescentStep stage={stage} index={i} />
-              </li>
-            ))}
-          </ol>
-        </DescentTrack>
+      <DescentTrack stages={descentStages} />
 
+      <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <div data-reveal className="mt-20 max-w-2xl border-t border-border pt-10">
           <p className="narrator text-2xl leading-snug">{descent.handoff}</p>
           <HashLink

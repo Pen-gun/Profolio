@@ -56,3 +56,36 @@ export function scheduleScrollRefresh() {
     });
   }
 }
+
+/**
+ * Runs `setup` once the page has loaded (on the next frame if it already has) and returns a
+ * cleanup that cancels it or undoes it.
+ *
+ * For triggers created from a client-only branch (desktop with motion), which can mount
+ * before the load event. ScrollTrigger holds back refreshing triggers created before load;
+ * a trigger made in that window refreshes the held-back ones from inside its own refresh,
+ * and that nested pass can crash ("reading 'end'") and take the page down with it.
+ * After load, every earlier trigger has been measured and creation is a plain refresh.
+ */
+export function whenLoaded(setup: () => () => void) {
+  let undo: (() => void) | null = null;
+  let frame = 0;
+  const run = () => {
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      // Creating a trigger refreshes it: ScrollTrigger scrolls to the top to measure, then back
+      // to the position it cached at its last scroll event. A scroll made since (scrollIntoView,
+      // an anchor) may not have fired that event yet; write the real position into the cache
+      // so the page isn't put back. A hash deep link is re-aimed by the refresh scheduled after.
+      ScrollTrigger.getScrollFunc(window)(window.scrollY);
+      undo = setup();
+    });
+  };
+  if (document.readyState === "complete") run();
+  else window.addEventListener("load", run, { once: true });
+  return () => {
+    window.removeEventListener("load", run);
+    if (frame) window.cancelAnimationFrame(frame);
+    undo?.();
+  };
+}
