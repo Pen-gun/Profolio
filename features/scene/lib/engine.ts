@@ -406,8 +406,12 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     for (let i = 0; i <= LAST; i++) {
       // Aim at the slab's front edge, label included
       const target = new Vector3(0, slabY(i) - 0.3, 0.7);
-      // The current slab fills most of the width; on narrow screens the distance is capped
-      const dist = Math.min(12, Math.max(5.2, fitDistance(W * 1.02, D, 0.78, 0.7, aspect)));
+      // The current slab fills most of the width. Desktop caps the distance so wide screens
+      // stay close; narrower screens back off until the whole slab, labels included, fits,
+      // otherwise portrait phones only see giant cropped fragments of the labels.
+      const dist = desktop
+        ? Math.min(12, Math.max(5.2, fitDistance(W * 1.02, D, 0.78, 0.7, aspect)))
+        : Math.min(30, Math.max(5.2, fitDistance(W * 1.06, D, 0.9, 0.7, aspect)));
       // A slight sway between layers so the descent reads as movement, not a lift
       const azimuth = -0.2 + 0.07 * Math.sin(i * 1.3);
       layerPoses.push({ pos: orbit(target, dist, 0.34, azimuth), target, shiftX: 0, shiftY: 0 });
@@ -541,9 +545,10 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     positionAttr.needsUpdate = true;
     tintAttr.needsUpdate = true;
 
-    // Phones: faint behind the hero, full strength once the story is underway
+    // Below desktop the hero's text spans the full width, so the scene stays out of it:
+    // invisible through the prologue, fading in as the reader reaches the first chapter
     if (labelsReady) {
-      const opacity = desktop ? 1 : 0.3 + 0.7 * Math.min(1, Math.max(0, story.depth + 1));
+      const opacity = desktop ? 1 : Math.min(1, Math.max(0, (story.depth + 0.6) / 0.5));
       const value = opacity.toFixed(2);
       if (value !== lastOpacity) {
         canvas.style.opacity = value;
