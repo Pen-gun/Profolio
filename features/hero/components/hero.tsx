@@ -4,69 +4,110 @@ import { site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { HashLink } from "@/components/hash-link";
 import { StatusDot } from "@/components/status-dot";
+import { Magnetic } from "@/features/motion/components/magnetic";
 import { Strata } from "@/features/story/components/strata";
 import { employers, hero } from "../data/hero";
+import { BOOT_SCRIPT } from "../lib/arrival";
+import { Boot } from "./boot";
+import { HeroChoreography } from "./hero-choreography";
 import { HeroHeadline } from "./hero-headline";
 import { ProofBar } from "./proof-bar";
+import styles from "./hero.module.css";
 
 /**
  * Prologue. Eye path: kicker, before/after headline, the lead that names the gap,
- * then two doors: hire now, or read the story. The map on the right shows the
- * shape of what's coming, the way a novel opens with a map.
+ * then two doors: hire now, or read the story. The right half is left to the 3D stack
+ * (the shaft), with the 2D map standing in for it until WebGL is live, or for good
+ * without it. Transparent, so the shaft shows through.
+ *
+ * Every word is in this server HTML. The boot overlay and the intro states are applied
+ * only by JS (see ../lib/arrival.ts), so without it the page is simply all here.
  */
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="mx-auto max-w-6xl px-4 sm:px-6">
-      <div className="pt-12 sm:pt-20">
-        <p className="kicker">{hero.kicker}</p>
-        <div className="mt-6 max-w-5xl">
-          <HeroHeadline before={hero.headline[0]} after={hero.headline[1]} />
-        </div>
-      </div>
-      <div className="grid gap-12 pt-8 pb-16 lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-16 lg:pt-12 lg:pb-24">
-        <div>
-          <p className="max-w-xl text-lg leading-relaxed sm:text-xl">{hero.lead}</p>
+    <section id="top" aria-labelledby="hero-title" className={`${styles.hero} mx-auto max-w-6xl px-4 sm:px-6`}>
+      {/* Decides before first paint whether this visit boots; see BOOT_SCRIPT */}
+      <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      <Boot />
+      <HeroChoreography />
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base">
-              <HashLink href={hero.primaryCta.href}>{hero.primaryCta.label}</HashLink>
-            </Button>
+      <div className="relative grid content-start gap-x-8 pt-10 pb-16 sm:pt-16 lg:min-h-[calc(100svh-4rem-1px)] lg:grid-cols-12 lg:pt-[clamp(2rem,7vh,5rem)] lg:pb-24">
+        <div className="lg:col-span-8">
+          <p data-intro="kicker" className="kicker">
+            {hero.kicker}
+          </p>
+          <div className="mt-6 lg:mt-8">
+            <HeroHeadline before={hero.headline[0]} after={hero.headline[1]} />
+          </div>
+
+          <p data-intro className="mt-8 max-w-xl text-lg leading-relaxed sm:text-xl">
+            {hero.lead}
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            {/* The intro moves this wrapper; Magnetic moves the button inside it, so they never fight */}
+            <span data-intro="cta" className="inline-block">
+              <Magnetic>
+                <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base">
+                  <HashLink href={hero.primaryCta.href}>{hero.primaryCta.label}</HashLink>
+                </Button>
+              </Magnetic>
+            </span>
             <HashLink
               href={hero.secondaryCta.href}
-              className="group inline-flex items-center gap-2 font-medium underline decoration-border decoration-2 underline-offset-8 hover:decoration-foreground"
+              data-intro="cta"
+              data-cursor="read"
+              className="group inline-flex items-center gap-2 font-medium"
             >
-              {hero.secondaryCta.label}
-              <ArrowDownIcon aria-hidden className="size-4 transition-transform motion-safe:group-hover:translate-y-0.5" />
+              <span className={styles.draw}>{hero.secondaryCta.label}</span>
+              <ArrowDownIcon aria-hidden className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-y-1" />
             </HashLink>
           </div>
-          <p className="mt-6 flex items-start gap-2.5 text-sm text-muted-foreground">
+          <p data-intro className="mt-6 flex items-start gap-2.5 text-sm text-muted-foreground">
             <StatusDot status="running" pulse className="mt-1.5" />
             <span>{site.availability}</span>
           </p>
         </div>
 
-        {/* Stands in for the 3D stack until it loads, then hands over (data-scene-standin in globals.css) */}
-        <figure data-scene-standin className="hidden lg:block">
-          <figcaption className="kicker mb-3 flex items-center justify-between">
-            <span>{hero.mapCaption}</span>
-            <span aria-hidden>↓</span>
-          </figcaption>
-          <Strata size="sm" className="border-b border-border" />
+        {/*
+          Stands in for the 3D stack: the scene frames the stack in this box and fades the
+          2D map out once WebGL is live (data-scene-standin in globals.css). Without WebGL it stays.
+        */}
+        <figure data-scene-standin className="hidden lg:col-span-4 lg:col-start-9 lg:mt-[3.25rem] lg:block lg:self-start">
+          <div data-intro="map">
+            <figcaption className="kicker mb-3 flex items-center justify-between">
+              <span>{hero.mapCaption}</span>
+              <span aria-hidden>↓</span>
+            </figcaption>
+            <Strata size="sm" className="border-b border-border" />
+          </div>
         </figure>
+
+        {/* Scroll cue: the bottom edge of the first screen, desktop only */}
+        <div
+          aria-hidden
+          data-intro="cue"
+          className={`pointer-events-none absolute bottom-8 left-0 hidden items-center gap-3 font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase lg:flex ${styles.cue}`}
+        >
+          <span className={`${styles.cueLine} block h-10 w-px bg-border text-foreground`} />
+          {hero.scrollCue}
+        </div>
       </div>
 
       {/* For the skimmer: everything above, in four numbers. Solid, so the shaft never runs behind it. */}
       <div className="scene-solid">
-        <div className="border-t border-border pt-5">
+        <div data-outro className="border-t border-border pt-5">
           <p className="narrator text-lg text-muted-foreground">Short on time? Here&apos;s the 20-second version.</p>
         </div>
         <ProofBar />
 
-        <div className="flex flex-col gap-2 border-t border-border py-6 text-sm sm:flex-row sm:items-center sm:gap-6">
+        <div data-outro className="flex flex-col gap-2 border-t border-border py-6 text-sm sm:flex-row sm:items-center sm:gap-6">
           <p className="text-muted-foreground">Shipped production code at</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-1 font-display text-lg font-semibold">
             {employers.map((e) => (
-              <li key={e}>{e}</li>
+              <li key={e} data-employer>
+                {e}
+              </li>
             ))}
           </ul>
         </div>
