@@ -31,24 +31,25 @@ export function Hero() {
       <Boot />
       <HeroChoreography />
 
-      <div className="relative grid content-start gap-x-8 pt-10 pb-16 sm:pt-16 lg:min-h-[calc(100svh-4rem-1px)] lg:grid-cols-12 lg:pt-[clamp(2rem,7vh,5rem)] lg:pb-24">
-        <div className="lg:col-span-8">
-          <p data-intro="kicker" className="kicker">
+      <div className="relative grid content-start gap-x-8 pt-10 pb-16 sm:pt-16 short:pt-6 lg:min-h-[calc(100svh-4rem-1px)] lg:grid-cols-12 lg:pt-[clamp(2rem,7vh,5rem)] lg:pb-24">
+        {/* Landscape phones: headline left, lead and actions right, so the actions fit the first screen */}
+        <div className="short:grid short:grid-cols-2 short:items-start short:gap-x-8 lg:col-span-8">
+          <p data-intro="kicker" className="kicker short:col-span-2">
             {hero.kicker}
           </p>
-          <div className="mt-6 lg:mt-8">
+          <div className="mt-6 short:col-start-1 short:row-span-3 short:row-start-2 short:mt-3 lg:mt-8">
             <HeroHeadline before={hero.headline[0]} after={hero.headline[1]} />
           </div>
 
-          <p data-intro className="mt-8 max-w-xl text-lg leading-relaxed sm:text-xl">
+          <p data-intro className="mt-8 max-w-xl text-lg leading-relaxed sm:text-xl short:col-start-2 short:row-start-2 short:mt-3 short:text-base">
             {hero.lead}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 short:col-start-2 short:row-start-3 short:mt-5">
             {/* The intro moves this wrapper; Magnetic moves the button inside it, so they never fight */}
             <span data-intro="cta" className="inline-block">
               <Magnetic>
-                <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base">
+                <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base short:h-12">
                   <HashLink href={hero.primaryCta.href}>{hero.primaryCta.label}</HashLink>
                 </Button>
               </Magnetic>
@@ -63,7 +64,7 @@ export function Hero() {
               <ArrowDownIcon aria-hidden className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-y-1" />
             </HashLink>
           </div>
-          <p data-intro className="mt-6 flex items-start gap-2.5 text-sm text-muted-foreground">
+          <p data-intro className="mt-6 flex items-start gap-2.5 text-sm text-muted-foreground short:col-start-2 short:row-start-4 short:mt-3">
             <StatusDot status="running" pulse className="mt-1.5" />
             <span>{site.availability}</span>
           </p>

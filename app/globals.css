@@ -3,6 +3,8 @@
 @import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Phones held sideways: wide but short. Layouts that stack fine in portrait spread into columns here. */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
 
 /*
  * Palette

@@ -11,7 +11,7 @@ export function HeroHeadline({ before, after }: { before: string; after: string 
     <h1
       id="hero-title"
       data-hero-title
-      className="text-[2.6rem] leading-[1.02] font-bold sm:text-6xl lg:text-[clamp(3.25rem,4.7vw,4.5rem)] lg:leading-[0.98]"
+      className="text-[2.6rem] leading-[1.02] font-bold sm:text-[clamp(2.6rem,min(7.5vw,11svh),3.75rem)] lg:text-[clamp(3.25rem,4.7vw,4.5rem)] lg:leading-[0.98]"
     >
       <span data-line="before" data-intro className="block text-muted-foreground">
         <span data-strike className={styles.strike}>
