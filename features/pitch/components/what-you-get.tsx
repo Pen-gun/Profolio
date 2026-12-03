@@ -33,7 +33,7 @@ export function WhatYouGet() {
                   <span className="sr-only">You get: </span>
                   <strong className="font-semibold">{r.gain.split(". ")[0]}.</strong> {r.gain.split(". ").slice(1).join(". ")}
                 </p>
-                <HashLink href={r.proof.href} className="mt-3 inline-block font-medium underline decoration-border decoration-2 underline-offset-4 hover:decoration-foreground">
+                <HashLink href={r.proof.href} className="tap-target mt-3 inline-block font-medium underline decoration-border decoration-2 underline-offset-4 hover:decoration-foreground">
                   {r.proof.label}
                 </HashLink>
               </div>

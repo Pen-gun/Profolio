@@ -58,7 +58,7 @@ export function Hero() {
               href={hero.secondaryCta.href}
               data-intro="cta"
               data-cursor="read"
-              className="group inline-flex items-center gap-2 font-medium"
+              className="group tap-target inline-flex items-center gap-2 font-medium"
             >
               <span className={styles.draw}>{hero.secondaryCta.label}</span>
               <ArrowDownIcon aria-hidden className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-y-1" />

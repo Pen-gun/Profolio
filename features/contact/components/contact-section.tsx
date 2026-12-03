@@ -109,7 +109,7 @@ export function ContactSection() {
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3" aria-label="Profiles">
             {socials.map(({ label, href, icon: Icon }) => (
               <li key={label}>
-                <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-accent">
+                <a href={href} target="_blank" rel="noreferrer" className="tap-target inline-flex items-center gap-2 hover:text-accent">
                   <Icon aria-hidden className="size-5" />
                   {label}
                 </a>

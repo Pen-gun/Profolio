@@ -25,7 +25,7 @@ export function Descent() {
           <p className="narrator text-2xl leading-snug">{descent.handoff}</p>
           <HashLink
             href="/#homelab"
-            className="mt-5 inline-flex items-center gap-2 font-medium text-accent underline underline-offset-4"
+            className="tap-target mt-5 inline-flex items-center gap-2 font-medium text-accent underline underline-offset-4"
           >
             {descent.handoffLink}
             <ArrowDownIcon aria-hidden className="size-4" />

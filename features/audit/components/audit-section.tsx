@@ -27,7 +27,7 @@ export function AuditSection() {
           <blockquote className="narrator mt-8 border-l-2 border-foreground pl-4 text-xl leading-snug sm:text-2xl">{stage.lesson}</blockquote>
           <Link
             href={audit.caseStudy.href}
-            className="mt-8 inline-flex items-center gap-2 font-medium text-accent underline underline-offset-4"
+            className="tap-target mt-8 inline-flex items-center gap-2 font-medium text-accent underline underline-offset-4"
           >
             {audit.caseStudy.label}
             <ArrowRightIcon aria-hidden className="size-4" />
