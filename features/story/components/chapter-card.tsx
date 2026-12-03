@@ -121,8 +121,10 @@ function Card({ chapter }: { chapter: CardChapter }) {
       pinned
         .to(number, { scale: 9, transformOrigin: wide ? "11% 55%" : "25% 55%", ease: "power3.in", duration: 0.55 }, 0.45)
         .to(number, { autoAlpha: 0, ease: "power1.in", duration: 0.2 }, 0.8)
-        .to(split.lines, { yPercent: -110, ease: ease.inOut, duration: 0.35, stagger: stagger.lines }, 0.45)
-        .to([...meta, ...bands], { autoAlpha: 0, ease: "power1.in", duration: 0.3 }, 0.5);
+        // The band keeps its words while it scrolls away: an emptied band read as dead space
+        // between the card and the section. A small lift gives the exit some parallax instead.
+        // Lift the title as a block: lifting the split lines would push them out of their masks
+        .to([title, ...meta], { y: -24, ease: ease.inOut, duration: 0.55, stagger: stagger.items }, 0.45);
 
       scheduleScrollRefresh();
       return () => split.revert();
