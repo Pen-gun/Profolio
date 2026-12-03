@@ -290,6 +290,9 @@ test.describe("index menu", () => {
 
   test("marks the chapter you are reading", async ({ page }) => {
     await page.goto("/");
+    // The chapter-card pins are created just after load and their spacers grow the page;
+    // a jump made before that lands short. Wait for the layout to settle, as a reader would.
+    await expect(page.locator("[data-chapter-card] .pin-spacer")).toHaveCount(4);
     await page.locator("section#audit").evaluate((el) => el.scrollIntoView());
     await expect(page.locator("#audit-title")).toBeInViewport();
     // Keyboard, not click: Playwright scrolls a sticky element "into view" before clicking it, which moves the page
