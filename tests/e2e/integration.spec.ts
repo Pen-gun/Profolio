@@ -268,11 +268,12 @@ test.describe("mobile menu", () => {
 });
 
 test.describe("index menu", () => {
-  test.use({ viewport: { width: 1440, height: 900 } });
+  // The desktop nav has no Index button any more; the full index is the phone menu
+  test.use({ viewport: { width: 390, height: 844 } });
 
   test("opens from the nav and lists every chapter in order", async ({ page }) => {
     await page.goto("/");
-    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" });
+    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Open menu" });
     await trigger.click();
     const dialog = page.getByRole("dialog", { name: "Index" });
     await expect(dialog).toBeVisible();
@@ -285,9 +286,9 @@ test.describe("index menu", () => {
     await expect(dialog.getByRole("link", { name: /@/ })).toHaveAttribute("href", /^mailto:/);
   });
 
-  test("Escape closes it and focus returns to the Index button", async ({ page }) => {
+  test("Escape closes it and focus returns to the menu button", async ({ page }) => {
     await page.goto("/");
-    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" });
+    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Open menu" });
     await trigger.click();
     const dialog = page.getByRole("dialog", { name: "Index" });
     await expect(dialog).toBeVisible();
@@ -297,14 +298,11 @@ test.describe("index menu", () => {
   });
 
   test("marks the chapter you are reading", async ({ page }) => {
-    await page.goto("/");
-    // The chapter-card pins are created just after load and their spacers grow the page;
-    // a jump made before that lands short. Wait for the layout to settle, as a reader would.
-    await expect(page.locator("[data-chapter-card] .pin-spacer")).toHaveCount(4);
-    await page.locator("section#audit").evaluate((el) => el.scrollIntoView());
+    await page.goto("/#audit");
+    await page.waitForLoadState("load");
     await expect(page.locator("#audit-title")).toBeInViewport();
     // Keyboard, not click: Playwright scrolls a sticky element "into view" before clicking it, which moves the page
-    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" }).focus();
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Open menu" }).focus();
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Index" });
     await expect(dialog.getByRole("link", { name: "The audit" })).toHaveAttribute("aria-current", "location");
@@ -313,7 +311,7 @@ test.describe("index menu", () => {
 
   test("a chapter link closes the menu and lands on its title", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" }).click();
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Open menu" }).click();
     const dialog = page.getByRole("dialog", { name: "Index" });
     await dialog.getByRole("link", { name: "The server in my room" }).click();
     await expect(dialog).toBeHidden();
@@ -323,7 +321,7 @@ test.describe("index menu", () => {
 
   test("works from the keyboard alone", async ({ page }) => {
     await page.goto("/");
-    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Index" });
+    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Open menu" });
     await trigger.focus();
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Index" });
@@ -432,5 +430,21 @@ test.describe("chapter cards and heading reveals", () => {
     await expect
       .poll(() => card.locator("[data-card-stage]").evaluate((el) => Math.abs(Math.round(el.getBoundingClientRect().top))))
       .toBe(0);
+  });
+});
+
+test.describe("hero stack jumps", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  // Headless Chromium renders in software, so the scene stays off and the 2D strata takes the clicks
+  test("each layer in the hero scrolls to the chapter that opens it", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Go to layer 6: Security" }).click();
+    // Each stack chapter opens on its full-screen card
+    await expect(page.locator('[data-chapter-card="audit"]')).toBeInViewport({ ratio: 0.8 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.getByRole("button", { name: "Go to layer 5: Network" }).click();
+    await expect(page.locator('[data-chapter-card="homelab"]')).toBeInViewport({ ratio: 0.8 });
   });
 });

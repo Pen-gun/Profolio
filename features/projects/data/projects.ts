@@ -38,6 +38,7 @@ export const projects: Project[] = [
       "Add an image scan (Trivy) to CI and fail the build on critical CVEs.",
     ],
     stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "Cloudflare Tunnel", "Nginx", "Docker Compose", "Next.js", "Hono", "Prisma", "PostgreSQL"],
+    live: "https://project-management.paraslimbu.com.np",
     repo: "https://github.com/Pen-gun/project-management-inspired-by-jira",
     evidence: [
       {
@@ -255,6 +256,7 @@ CMD ["nginx", "-g", "daemon off;"]`,
     security: ["Rate limiting, Helmet security headers and a strict CORS policy on the API.", "Role-based access for admin actions."],
     improveNext: [],
     stack: ["MongoDB", "Express", "React 19", "Node.js", "TypeScript", "TanStack Query", "Vercel"],
+    live: "https://himalayan-pharma.vercel.app/",
     evidence: [],
   },
   {
@@ -274,6 +276,7 @@ CMD ["nginx", "-g", "daemon off;"]`,
     security: ["JWT-authenticated API."],
     improveNext: [],
     stack: ["Node.js", "Express", "MongoDB", "Socket.IO", "React", "TypeScript", "Chart.js"],
+    live: "https://npip.vercel.app/",
     repo: "https://github.com/Pen-gun/NPIP",
     evidence: [],
   },

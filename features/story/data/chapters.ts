@@ -8,7 +8,7 @@ import type { Layer } from "./layers";
 export type Chapter = {
   /** Section id on the home page; `href` is always "/#<id>" */
   id: string;
-  /** Shown big: "00", "01-03", "04"... Null for the interludes between chapters. */
+  /** Shown big: "00", "01-04", "04"... Null for the interludes between chapters. */
   number: string | null;
   /** Short name for the index menu */
   title: string;
@@ -24,27 +24,27 @@ export const chapters: Chapter[] = [
   { id: "top", number: "00", title: "Prologue", line: "Two ends of the story, the middle hidden." },
   {
     id: "pipeline",
-    number: "01-03",
+    number: "01-04",
     title: "The descent",
     layer: "screen",
     line: "Three jobs, each one layer further down.",
-    card: { eyebrow: "Chapters 1 to 3 · Screen, API, Server", title: "Down the stack" },
+    card: { eyebrow: "Chapters 1 to 4 · Screen to Server", title: "Down the stack" },
   },
   {
     id: "homelab",
-    number: "04",
+    number: "05",
     title: "The server in my room",
     layer: "network",
     line: "One request, followed through my homelab.",
-    card: { eyebrow: "Chapter 4 · Network", title: "Zero open ports" },
+    card: { eyebrow: "Chapter 5 · Network", title: "Zero open ports" },
   },
   {
     id: "audit",
-    number: "05",
+    number: "06",
     title: "The audit",
     layer: "security",
     line: "Four holes in my own app, four fixes.",
-    card: { eyebrow: "Chapter 5 · Security", title: "Breaking my own app" },
+    card: { eyebrow: "Chapter 6 · Security", title: "Breaking my own app" },
   },
   { id: "value", number: null, title: "What it means for you", line: "The story, turned into your team's gain." },
   { id: "work", number: null, title: "Receipts", line: "Case studies with the real configs." },
@@ -52,11 +52,11 @@ export const chapters: Chapter[] = [
   { id: "questions", number: null, title: "Fair questions", line: "Doubts, answered before you ask." },
   {
     id: "contact",
-    number: "06",
+    number: "07",
     title: "The next chapter",
     layer: "cluster",
     line: "The layer I haven't reached. Your team, maybe.",
-    card: { eyebrow: "Chapter 6 · Cluster", title: "Not built yet" },
+    card: { eyebrow: "Chapter 7 · Cluster", title: "Not built yet" },
   },
 ];
 

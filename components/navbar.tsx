@@ -37,8 +37,6 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
-            {/* The whole table of contents, one click away */}
-            <IndexMenuTrigger variant="desktop" />
             <ThemeToggle />
             {/* The one action, on every page and every width */}
             <Magnetic className="ml-1">

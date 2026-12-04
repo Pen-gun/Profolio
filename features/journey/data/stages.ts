@@ -103,5 +103,5 @@ export function getStage(job: PipelineStage["job"]) {
   return stage;
 }
 
-/** Chapters 1 to 3: the jobs that took me from the screen down to the server. */
+/** Chapters 1 to 4: the jobs that took me from the screen down to the server. */
 export const descentStages = stages.slice(0, 3);

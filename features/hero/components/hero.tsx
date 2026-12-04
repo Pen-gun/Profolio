@@ -82,9 +82,10 @@ export function Hero() {
           <div data-intro="map">
             <figcaption className="kicker mb-3 flex items-center justify-between">
               <span>{hero.mapCaption}</span>
+              <span className="sr-only">. Pick a layer to jump to it.</span>
               <span aria-hidden>↓</span>
             </figcaption>
-            <Strata size="sm" className="border-b border-border" />
+            <Strata size="sm" jump className="border-b border-border" />
           </div>
         </figure>
 

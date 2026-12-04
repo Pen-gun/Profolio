@@ -8,7 +8,7 @@ import { audit, findings } from "../data/audit";
 import { AuditDiff } from "./audit-diff";
 
 /**
- * Chapter 5, the turn. Admitting flaws inside a story of competence builds trust
+ * Chapter 6, the turn. Admitting flaws inside a story of competence builds trust
  * (the pratfall effect), so the holes get the same weight as the fixes.
  * On desktop the diff plays itself out as you scroll (AuditDiff); elsewhere it is the finished diff.
  */

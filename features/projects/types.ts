@@ -25,6 +25,8 @@ export type Project = {
   /** Honest next steps: what a reviewer would flag */
   improveNext: string[];
   stack: string[];
+  /** The deployed app, if the public can open it */
+  live?: string;
   repo?: string;
   /** In-page link when the project is shown elsewhere on the site */
   seeAlso?: { label: string; href: string };

@@ -21,7 +21,7 @@ const PER_CHAR = 0.045;
 const BREATH = 0.5;
 
 /**
- * Chapter 5's terminal: the four holes and their fixes as a diff.
+ * Chapter 6's terminal: the four holes and their fixes as a diff.
  *
  * Desktop with motion: the terminal pins and scroll plays the audit through. Each old line
  * is struck out and turns the removed colour, then the fix is typed in behind a caret, and

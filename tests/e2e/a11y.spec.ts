@@ -19,11 +19,11 @@ for (const scheme of ["light", "dark"] as const) {
     }
 
     test("the open index menu has no serious or critical violations", async ({ page }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.setViewportSize({ width: 390, height: 844 });
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       await page.goto("/#audit");
       await page.waitForLoadState("networkidle");
-      await page.getByRole("button", { name: "Index" }).click();
+      await page.getByRole("button", { name: "Open menu" }).click();
       await expect(page.getByRole("dialog", { name: "Index" })).toBeVisible();
 
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();

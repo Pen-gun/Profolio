@@ -7,7 +7,7 @@ import { descentStages } from "../data/stages";
 import { DescentTrack } from "./descent-track";
 
 /**
- * Chapters 1 to 3. On desktop the jobs slide past sideways on a pinned track while a
+ * Chapters 1 to 4. On desktop the jobs slide past sideways on a pinned track while a
  * strata rail sinks from Screen to Server; everywhere else they stack vertically.
  * See DescentTrack for how the nav and the 3D scene keep up with a sideways scroll.
  */

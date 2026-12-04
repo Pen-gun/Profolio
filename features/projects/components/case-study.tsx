@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 
 import { Badge } from "@/components/ui/badge";
@@ -52,6 +52,14 @@ export function CaseStudy({ project }: { project: Project }) {
         </p>
         <p className="mt-6 text-lg text-muted-foreground">{project.summary}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
+          {project.live && (
+            <Button asChild>
+              <a href={project.live} target="_blank" rel="noreferrer">
+                Open the live app
+                <ArrowUpRightIcon aria-hidden />
+              </a>
+            </Button>
+          )}
           {project.repo && (
             <Button asChild variant="outline">
               <a href={project.repo} target="_blank" rel="noreferrer">

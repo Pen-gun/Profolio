@@ -1,5 +1,5 @@
 export const descent = {
-  kicker: "Chapters 1 to 3 · Feb 2025 to Jun 2026",
+  kicker: "Chapters 1 to 4 · Feb 2025 to Jun 2026",
   title: "Every job took me one layer further down.",
   intro:
     "I started at the top of the stack, where people click. Each job pulled me a layer lower, toward the part that has to keep running after everyone logs off.",

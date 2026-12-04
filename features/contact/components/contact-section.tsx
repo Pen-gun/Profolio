@@ -25,7 +25,7 @@ const socials = [
 const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent("DevOps / DevSecOps role")}`;
 
 /**
- * Chapter 6, the ending. The one layer I haven't reached is left open on purpose:
+ * Chapter 7, the ending. The one layer I haven't reached is left open on purpose:
  * an unfinished story is the one people remember (the Zeigarnik effect), and the
  * reader's team is the obvious place to finish it.
  */

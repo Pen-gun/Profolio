@@ -1,4 +1,5 @@
 import {
+  Box3,
   BoxGeometry,
   BufferAttribute,
   BufferGeometry,
@@ -16,8 +17,10 @@ import {
   PlaneGeometry,
   Points,
   PointsMaterial,
+  Raycaster,
   SRGBColorSpace,
   Scene,
+  Vector2,
   Vector3,
   WebGLRenderer,
   type Material,
@@ -78,6 +81,10 @@ export type StrataSceneHandle = {
   setTheme: () => void;
   /** Tell a still (reduced-motion) scene that the whole-number layer changed. */
   setLayer: (layer: number) => void;
+  /** The layer index under a viewport point, or -1. Each slab owns the space halfway to its neighbours. */
+  pick: (clientX: number, clientY: number) => number;
+  /** Highlight one slab as the pointer's target (-1 for none). */
+  setHover: (layer: number) => void;
   dispose: () => void;
 };
 
@@ -346,6 +353,19 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     }
   }
 
+  /** The slab under the pointer in the prologue: it takes the accent, like a link under the cursor. */
+  let hovered = -1;
+  function lookOf(i: number, layer: number, t: number): SlabLook {
+    const look = targetLook(i, stateOf(i, layer), t);
+    if (i !== hovered) return look;
+    const c = colors;
+    return {
+      edge: { color: c.accent, opacity: 1 },
+      fill: { color: c.accent, opacity: layers[i].reached ? (palette.dark ? 0.12 : 0.09) : 0 },
+      label: { color: c.accent, opacity: 1 },
+    };
+  }
+
   function stateOf(i: number, layer: number): SlabState {
     if (layer < 0) return "neutral";
     if (i < layer) return "visited";
@@ -544,7 +564,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     const labelVis = labelsReady ? 1 : 0;
     for (let i = 0; i < slabs.length; i++) {
       const slab = slabs[i];
-      const look = targetLook(i, stateOf(i, layer), t);
+      const look = lookOf(i, layer, t);
       applyLook(slab.edges.material, look.edge, kLook);
       if (slab.fill) applyLook(slab.fill.material, look.fill, kLook);
       look.label.opacity *= labelVis;
@@ -774,7 +794,42 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     slab.label.material.color.copy(look.label.color);
   });
 
+  /* ---------- picking ---------- */
+
+  const raycaster = new Raycaster();
+  const ndc = new Vector2();
+  const hit = new Vector3();
+  const slabBounds = slabs.map(
+    (s) => new Box3(new Vector3(-W / 2, s.y - SPACING / 2, -D / 2), new Vector3(W / 2, s.y + SPACING / 2, D / 2))
+  );
+
   return {
+    pick(clientX, clientY) {
+      if (disposed || !labelsReady) return -1;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return -1;
+      // The projection follows the page's scroll on phones: bring it up to date first
+      placeCamera();
+      camera.updateMatrixWorld();
+      ndc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+      raycaster.setFromCamera(ndc, camera);
+      let best = -1;
+      let bestDist = Infinity;
+      slabBounds.forEach((b, i) => {
+        if (!raycaster.ray.intersectBox(b, hit)) return;
+        const d = hit.distanceToSquared(raycaster.ray.origin);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      });
+      return best;
+    },
+    setHover(layer) {
+      if (layer === hovered) return;
+      hovered = layer;
+      if (!raf) still();
+    },
     setTheme() {
       loadPalette();
       if (!raf) {

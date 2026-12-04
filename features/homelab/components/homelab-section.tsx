@@ -7,7 +7,7 @@ import { HomelabConsole } from "./homelab-console";
 import { RequestJourney } from "./request-journey";
 
 /**
- * Chapter 4, the peak. First the story of one request (scroll drives it),
+ * Chapter 5, the peak. First the story of one request (scroll drives it),
  * then the real container list to explore (clicks drive it).
  */
 export function HomelabSection() {

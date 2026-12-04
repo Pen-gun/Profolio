@@ -123,7 +123,8 @@ function Card({ chapter }: { chapter: CardChapter }) {
           invalidateOnRefresh: true,
         },
       });
-      fill(pinned, 0, 0.3);
+      const INK = 0.3;
+      fill(pinned, 0, INK);
       pinned
         .to(number, { scale: ZOOM, transformOrigin: origin, ease: "power2.in", duration: 0.75 }, 0.25)
         .to(number, { autoAlpha: 0, ease: "power1.in", duration: 0.35 }, 0.65)
@@ -132,8 +133,16 @@ function Card({ chapter }: { chapter: CardChapter }) {
         // Lift the title as a block: lifting the split lines would push them out of their masks
         .to([title, ...meta], { y: -24, ease: ease.inOut, duration: 0.6, stagger: stagger.items }, 0.35);
 
+      // Where a jump to this chapter stops (features/story/lib/scroll-to-layer.ts): the moment
+      // the last digit's ink is full and the number reads solid, in screen heights past the pin's start
+      const inkDone = INK + INK * 0.15 * Math.max(0, ink.length - 1);
+      el.dataset.cardSettle = String((inkDone / pinned.duration()) * PIN);
+
       scheduleScrollRefresh();
-      return () => split.revert();
+      return () => {
+        delete el.dataset.cardSettle;
+        split.revert();
+      };
     });
 
     mm.add(LIGHT, () => {

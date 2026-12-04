@@ -1,6 +1,6 @@
-/** Chapter 6: the open ending, then the ask. */
+/** Chapter 7: the open ending, then the ask. */
 export const ending = {
-  kicker: "Chapter 6 · next",
+  kicker: "Chapter 7 · next",
   openTitle: "The last layer on the map is the one I haven't reached.",
   openIntro:
     "Clusters, and infrastructure that lives in a repo. I'm learning it now. I'd learn it faster next to people who've run it for real, on systems that matter to someone.",

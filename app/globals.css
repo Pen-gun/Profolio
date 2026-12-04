@@ -116,6 +116,24 @@
     background: var(--accent);
     color: var(--accent-foreground);
   }
+
+  /*
+   * Linux desktop pointers (Adwaita-style: black with a white outline, so they read on
+   * both themes). Each falls back to the matching system cursor if the SVG can't load.
+   * :where() keeps these at zero specificity, so a cursor-* utility always wins.
+   */
+  :where(html) {
+    cursor: url("/cursors/arrow.svg") 3 2, default;
+  }
+  :where(p, h1, h2, h3, h4, h5, h6, li, blockquote, pre, code, td, th, dt, dd, figcaption, input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, [contenteditable="true"]) {
+    cursor: url("/cursors/text.svg") 12 12, text;
+  }
+  :where(.select-none, .select-none *, [aria-hidden="true"] *) {
+    cursor: url("/cursors/arrow.svg") 3 2, default;
+  }
+  :where(a[href], a[href] *, button:not(:disabled), button:not(:disabled) *, [role="button"], [role="button"] *, [role="tab"], summary, summary *, label[for], select, input[type="checkbox"], input[type="radio"], input[type="button"], input[type="submit"]) {
+    cursor: url("/cursors/hand.svg") 10 2, pointer;
+  }
 }
 
 /*
@@ -201,6 +219,12 @@ main ~ footer::before {
 }
 html[data-scene="live"] [data-scene-standin] {
   opacity: 0;
+  /* The 3D slabs take the clicks now (StrataScene); the 2D buttons stay for the keyboard */
+  pointer-events: none;
+}
+/* Over a clickable slab in the hero */
+html[data-slab-hover] #top {
+  cursor: url("/cursors/hand.svg") 10 2, pointer;
 }
 
 /*

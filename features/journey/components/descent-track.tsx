@@ -39,7 +39,7 @@ const STAGE =
   "[--pad:max(1.5rem,calc((100vw-72rem)/2+1.5rem))] [--rail:17.5rem] xl:[--rail:20rem] [--win:calc(100vw-var(--pad)-var(--rail))] [--panel:min(46rem,calc(var(--win)*0.78))] [--travel:calc((var(--panel)+10rem)*var(--legs))]";
 
 /**
- * Chapters 1 to 3, the jobs. One list, two layouts:
+ * Chapters 1 to 4, the jobs. One list, two layouts:
  *
  * - **Track** (desktop with motion): the section pins and vertical scroll slides the jobs
  *   sideways, each panel a step lower than the last, so the track drifts down as it moves.

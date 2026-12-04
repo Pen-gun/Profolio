@@ -1,5 +1,5 @@
 export const homelab = {
-  kicker: "Chapter 4 · 2026 to now · a server at home",
+  kicker: "Chapter 5 · 2026 to now · a server at home",
   title: "So I built one, and put it online without opening a single port.",
   intro:
     "It runs two public websites, a database, DNS filtering for the house and a password manager. Here's what happens when someone opens my project management app. Keep scrolling and follow the request in.",
