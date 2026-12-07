@@ -465,7 +465,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
 
   /**
    * Phones: in the prologue the stack is part of the page (in its box under the hero text),
-   * so it scrolls with the page. Applied unsmoothed at projection time so it never lags the text.
+   * so it scrolls with the page. Eased through `follow` (see there), not set every frame.
    */
   function scrollFollow() {
     if (desktop || !phoneBox) return 0;
@@ -477,8 +477,8 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
    * slides up the screen while the camera holds its layer mid-screen. The window then showed
    * the slabs above its own (the Network card showing Screen, API, Container). Instead, frame
    * the current slab in the middle of what is visible of that window, between the nav and the
-   * card's solid floor. Applied unsmoothed at projection time, like `scrollFollow`, so the slab
-   * travels with the card. Desktop pins its cards and keeps the window still: no change there.
+   * card's solid floor, so the slab travels with the card (eased through `follow`, like
+   * `scrollFollow`). Desktop pins its cards and keeps the window still: no change there.
    */
   function windowFollow() {
     if (desktop) return 0;
@@ -528,12 +528,24 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const offset = new Vector3();
 
+  /**
+   * Phones: the lens shift that keeps the stack with the page (`scrollFollow` + `windowFollow`),
+   * eased rather than set from scrollY every frame. A phone scrolls on the compositor thread,
+   * a frame or two ahead of this render loop; matched exactly, the stack landed late and then
+   * snapped back into place, which read as position skips under the hero text. Eased, it trails
+   * the text by a hair and never jumps. Always 0 on desktop.
+   */
+  let follow = 0;
+  const FOLLOW_RATE = 16;
+  const followTarget = () => scrollFollow() + windowFollow();
+
   function snapCamera() {
     poseAt(cameraDepth(), desired);
     current.pos.copy(desired.pos);
     current.target.copy(desired.target);
     current.shiftX = desired.shiftX;
     current.shiftY = desired.shiftY;
+    follow = followTarget();
   }
 
   /** Reduced motion jumps between whole layers; otherwise the camera follows the continuous depth. */
@@ -554,7 +566,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     // Lens shift: moves the picture without turning the camera, so verticals stay vertical
     const e = camera.projectionMatrix.elements;
     e[8] = -current.shiftX;
-    e[9] = -(current.shiftY + scrollFollow() + windowFollow());
+    e[9] = -(current.shiftY + follow);
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
     const dist = offset.length();
@@ -579,6 +591,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     current.target.lerp(desired.target, k);
     current.shiftX += (desired.shiftX - current.shiftX) * k;
     current.shiftY += (desired.shiftY - current.shiftY) * k;
+    follow += (followTarget() - follow) * (instant ? 1 : 1 - Math.exp(-dt * FOLLOW_RATE));
 
     const kp = instant ? 1 : 1 - Math.exp(-dt * 3);
     pointer.x += (pointer.tx - pointer.x) * kp;
