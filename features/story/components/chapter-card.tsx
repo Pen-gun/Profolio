@@ -155,11 +155,19 @@ function Card({ chapter }: { chapter: CardChapter }) {
       // Not pinned on phones (pinning fights the browser's own touch scrolling), so the same
       // beats are spread over the card's pass: ink fills as it rises into view, then the
       // camera passes through the number as its horizon goes from mid-screen to the top.
+      // Unpinned, the number is scrolling away while it grows: it grows up from its baseline,
+      // away from the meta and title under it, and is gone before it reaches the nav, so it
+      // never sits cropped over the shaft or the text (docs/MOBILE_PLAN.md, M6).
       fill(gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 60%", end: "bottom 75%", scrub: 0.4 } }), 0, 1);
       gsap
-        .timeline({ scrollTrigger: { trigger: number, start: "top 70%", end: "top 4%", scrub: 0.4 } })
-        .fromTo(number, { scale: 1 }, { scale: ZOOM * 0.75, transformOrigin: origin, ease: "power2.in", duration: 1, immediateRender: false }, 0)
-        .to(number, { autoAlpha: 0, ease: "power1.in", duration: 0.45 }, 0.55);
+        .timeline({ scrollTrigger: { trigger: number, start: "top 58%", end: "top 16%", scrub: 0.4 } })
+        .fromTo(
+          number,
+          { scale: 1, autoAlpha: 1 },
+          { scale: ZOOM * 0.45, transformOrigin: wide ? "11% 92%" : "25% 92%", ease: "power2.in", duration: 1, immediateRender: false },
+          0
+        )
+        .to(number, { autoAlpha: 0, ease: "power1.in", duration: 0.5 }, 0.45);
       return () => split.revert();
     });
 

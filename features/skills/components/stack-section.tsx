@@ -30,7 +30,7 @@ export function StackSection() {
         {/* Two columns from 360px: a single column of thirty tools was two screens of bullets */}
         <div className="grid gap-x-6 gap-y-9 min-[360px]:grid-cols-2 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-4">
           {skills.map((group) => (
-            <div key={group.area}>
+            <div key={group.area} data-rise>
               <h3 className="border-b border-border pb-2 font-sans text-base font-semibold tracking-normal max-sm:flex max-sm:min-h-[3.7rem] max-sm:items-end">{group.area}</h3>
               <ul className="mt-3 space-y-1.5">
                 {group.tools.map((tool) => (

@@ -76,7 +76,9 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
             // terminal plays through, so pinning adds no spacing and nothing below it jumps
             pinSpacing: false,
             start: () => (pin ? `top ${Math.max(96, (window.innerHeight - figure.offsetHeight) / 2)}px` : "top 78%"),
-            end: () => (pin ? `+=${parseFloat(getComputedStyle(stage).paddingBottom) || 0}` : "bottom 50%"),
+            // Unpinned (phones, tablets): done while the whole terminal, counter included, is
+            // still on screen, not as its title bar slides under the nav
+            end: () => (pin ? `+=${parseFloat(getComputedStyle(stage).paddingBottom) || 0}` : "bottom 88%"),
             scrub: 0.5,
             invalidateOnRefresh: true,
           },

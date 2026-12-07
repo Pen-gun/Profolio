@@ -472,6 +472,36 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     return (1 - prologueDive(cameraDepth())) * ((2 * window.scrollY) / window.innerHeight);
   }
 
+  /**
+   * Phones and tablets: a chapter card isn't pinned there, so its window onto the shaft
+   * slides up the screen while the camera holds its layer mid-screen. The window then showed
+   * the slabs above its own (the Network card showing Screen, API, Container). Instead, frame
+   * the current slab in the middle of what is visible of that window, between the nav and the
+   * card's solid floor. Applied unsmoothed at projection time, like `scrollFollow`, so the slab
+   * travels with the card. Desktop pins its cards and keeps the window still: no change there.
+   */
+  function windowFollow() {
+    if (desktop) return 0;
+    const dive = prologueDive(cameraDepth());
+    if (dive <= 0) return 0;
+    const vh = window.innerHeight;
+    const navBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+    let widest = 0;
+    let centre = vh / 2;
+    for (const el of seen) {
+      if (el.id === "top") continue;
+      const r = el.getBoundingClientRect();
+      const floor = el.querySelector(".scene-solid")?.getBoundingClientRect().top ?? r.bottom;
+      const top = Math.max(navBottom, r.top);
+      const bottom = Math.min(vh, floor);
+      if (bottom - top > widest) {
+        widest = bottom - top;
+        centre = (top + bottom) / 2;
+      }
+    }
+    return widest > 0 ? dive * (1 - (2 * centre) / vh) : 0;
+  }
+
   function poseAt(depth: number, out: Pose) {
     const d = Math.min(LAST, Math.max(-1, depth));
     let a: Pose;
@@ -524,7 +554,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
     // Lens shift: moves the picture without turning the camera, so verticals stay vertical
     const e = camera.projectionMatrix.elements;
     e[8] = -current.shiftX;
-    e[9] = -(current.shiftY + scrollFollow());
+    e[9] = -(current.shiftY + scrollFollow() + windowFollow());
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
     const dist = offset.length();

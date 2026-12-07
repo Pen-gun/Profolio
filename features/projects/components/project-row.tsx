@@ -7,7 +7,7 @@ import type { Project } from "../types";
 /** F-pattern row: title, then the outcome in strong type, then method and stack in quieter type. */
 export function ProjectRow({ project }: { project: Project }) {
   return (
-    <li className="group relative grid gap-3 py-8 sm:grid-cols-[1fr_auto] sm:gap-8">
+    <li data-rise className="group relative grid gap-3 py-8 sm:grid-cols-[1fr_auto] sm:gap-8">
       <div className="max-w-2xl">
         {project.featured && <p className="kicker mb-2 text-accent">Main project</p>}
         <h3 className="text-xl font-semibold sm:text-2xl">

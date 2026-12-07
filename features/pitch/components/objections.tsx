@@ -11,7 +11,7 @@ export function Objections() {
         <SectionHeading id="questions" kicker="Fair questions" title="The questions you're probably asking." />
         <div className="max-w-3xl border-t border-border">
           {objections.map((o, i) => (
-            <details key={o.question} open={i === 0} className="group border-b border-border">
+            <details key={o.question} open={i === 0} data-rise className="group border-b border-border">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {o.question}
                 <ChevronDownIcon aria-hidden className="mt-1 size-5 shrink-0 transition-transform group-open:rotate-180" />

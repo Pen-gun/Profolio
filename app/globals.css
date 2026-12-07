@@ -260,6 +260,17 @@ html[data-slab-hover] #top {
       animation-timeline: view();
     }
   }
+  /*
+   * Phones and tablets only: the rows of the later sections (receipts, toolbelt, questions)
+   * rise in one by one as you scroll. Desktop has its pinned scenes and leaves these still.
+   */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023.98px) {
+    [data-rise] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

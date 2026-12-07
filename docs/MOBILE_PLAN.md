@@ -38,5 +38,19 @@ is the tap target through a stretched link), the dev-only "N" button (not in pro
 | ✅ M4. Layout | Hero headline clamps by height in landscape; toolbelt two columns from 360px | `features/hero/components/*`, `features/skills/components/stack-section.tsx` |
 | ✅ M5. Verify | Re-run the audit script at all 7 sizes, full Playwright suite, screenshots of every section in light and dark, add e2e coverage for the touch-target minimum and landscape first screen | `tests/e2e/` |
 
+## 3. Round two: scroll motion on phones (Dec 2026)
+
+Filmed every scroll scene on a phone (iPhone 13, Galaxy S8, landscape, light and dark) with a
+hardware WebGL renderer: headless Chromium's default software renderer turns the 3D scene off,
+which hides half of what a real phone shows. Desktop is unchanged by everything below.
+
+| Stage | Problem | Fix | Files |
+| --- | --- | --- | --- |
+| ✅ M6. Card exit | Unpinned, the chapter number zoomed while scrolling away: a cropped grey "05" sat over the shaft, the meta line and the nav | Grows up from its baseline, away from the text, smaller (3x), and is gone before the nav | `features/story/components/chapter-card.tsx` |
+| ✅ M7. Depth strip | Phones hid the depth rail, so chapters 1 to 4 were a plain list and the descent was lost | A strip sticks under the nav while the jobs scroll; the accent block glides Screen to Server with the desktop rail's depth. Hidden in short landscape | `features/journey/components/descent-gauge.tsx` |
+| ✅ M8. Audit timing | Unpinned, the fourth fix was still typing as the terminal's title bar (and its counter) went under the nav | Finishes when the terminal's bottom reaches 88%, the whole terminal on screen | `features/audit/components/audit-diff.tsx` |
+| ✅ M10. Shaft in the cards | The camera held each layer mid-screen while the unpinned card's window slid up past it, so the Network card showed Screen, API and Container | The current slab is framed in the middle of the visible part of the window (nav to the card's solid floor), tracking scroll unsmoothed | `features/scene/lib/engine.ts` |
+| ✅ M9. Later sections | Receipts, toolbelt and questions had no motion past their heading | `data-rise`: rows rise in on a scroll timeline, below 1024px only | `app/globals.css`, project rows, toolbelt groups, questions |
+
 Rules from `docs/IMMERSIVE_PLAN.md` section 3 still apply: content first, reduced motion honoured,
 nothing hidden without JS.

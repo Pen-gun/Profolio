@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 
 import { useReducedMotionPref } from "@/features/motion/use-media";
+import { cn } from "@/lib/utils";
 
 import { Strata } from "@/features/story/components/strata";
 import { layerIndex, layers, type Layer } from "@/features/story/data/layers";
@@ -54,10 +55,59 @@ export function ListGauge({ stepLayers, children }: { stepLayers: Layer["id"][];
           </div>
         </figure>
       </div>
-      <div ref={stepsRef}>{children}</div>
+      <div ref={stepsRef}>
+        <DepthStrip active={active} depth={shown} />
+        {children}
+      </div>
     </div>
   );
 }
+
+/**
+ * Phones and tablets: the rail beside the steps doesn't fit, so the stack lies on its side
+ * in a strip that sticks under the nav while the jobs scroll past. The accent block glides
+ * from Screen to Server with the same depth the desktop rail uses, so going down the page
+ * still reads as going down the stack. Decorative: each step names its layer in text.
+ */
+function DepthStrip({ active, depth }: { active: number; depth: MotionValue<number> }) {
+  const layer = layers[active];
+  return (
+    <div
+      aria-hidden
+      data-depth-strip
+      className="sticky top-16 z-20 -mx-4 mb-12 border-b border-border bg-background/90 px-4 pt-3 pb-3.5 backdrop-blur-md short:hidden sm:-mx-6 sm:px-6 lg:hidden"
+    >
+      <div className="flex items-baseline justify-between gap-4 font-mono text-xs">
+        <span className="text-muted-foreground">depth</span>
+        <span className="truncate">
+          <span className="text-foreground tabular-nums">
+            layer {pad(active + 1)} / {pad(layers.length)}
+          </span>
+          <span className="text-muted-foreground"> · </span>
+          <span className="text-accent">{layer.name}</span>
+        </span>
+      </div>
+      <div className="relative mt-2.5 grid grid-cols-7 gap-1">
+        {layers.map((l, i) => (
+          <span
+            key={l.id}
+            className={cn(
+              "block h-1.5 transition-colors duration-500",
+              !l.reached ? "border border-dashed border-queued" : i < active ? "bg-foreground/75" : "bg-border"
+            )}
+          />
+        ))}
+        {/* One segment wide; slides a segment plus a gap per layer */}
+        <motion.span
+          className="absolute inset-y-0 left-0 w-[calc((100%-1.5rem)/7)] translate-x-[calc(var(--depth)*(100%+0.25rem))] bg-accent will-change-transform"
+          style={{ "--depth": depth } as unknown as React.CSSProperties}
+        />
+      </div>
+    </div>
+  );
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 type TrackGaugeProps = {
   /** Whole layer index the track is on, for text and `aria-current` */
