@@ -36,7 +36,7 @@ export function Navbar() {
             </ul>
             <ThemeToggle />
             {/* The one action, on every page and every width */}
-              <Button asChild variant="accent" size="sm" className="ml-1 h-10 px-4">
+              <Button asChild variant="accent" size="sm" className="ml-1 h-10 px-4 max-lg:h-11 max-lg:text-sm">
                 <HashLink href="/#contact">Hire me</HashLink>
               </Button>
             <IndexMenu />

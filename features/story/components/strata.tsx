@@ -13,7 +13,7 @@ export function Strata({ className }: { className?: string }) {
         <li
           key={layer.id}
           className={cn(
-            "relative flex items-baseline justify-between gap-4 border-t px-3 py-2 transition-colors",
+            "relative flex items-baseline justify-between gap-4 border-t px-3 py-2 transition-colors max-lg:min-h-11",
             !layer.reached && "border-dashed text-muted-foreground",
             "has-[[data-jump-layer]:hover]:bg-surface-2 has-[[data-jump-layer]:hover]:text-accent has-[[data-jump-layer]:focus-visible]:bg-surface-2 has-[[data-jump-layer]:focus-visible]:text-accent"
           )}
