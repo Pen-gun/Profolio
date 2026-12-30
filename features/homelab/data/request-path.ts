@@ -34,23 +34,22 @@ export const requestPath: PathStep[] = [
   {
     node: "nginx",
     kind: "node",
-    caption: "Nginx reads the domain and hands the request to the right container. No app listens on the host directly.",
+    caption: "Nginx reads the domain and hands the request to the right container.",
   },
   {
-    node: "project-management :3000",
+    node: "project-management-app :3000",
     kind: "node",
     caption: "The app answers: Next.js and Prisma, in an image my GitHub Actions pipeline built and pushed to GHCR. The server only pulls and runs it.",
   },
   {
     kind: "aside",
-    caption: "The database behind it never sees this path. Postgres only talks to containers on the same internal network, and the password vault and log viewer only answer my own devices over Tailscale.",
+    caption: "The database behind it never sees this path. It only talks to the app on their own Docker network, and DNS and the log viewer only answer my home network and my own devices.",
   },
 ];
 
 /** Services that are deliberately off the public path, shown beside it. */
 export const privateServices = [
-  { name: "vaultwarden", via: "tailnet" },
-  { name: "dozzle", via: "tailnet" },
-  { name: "postgres", via: "internal" },
-  { name: "pihole", via: "LAN" },
+  { name: "project-management-database", via: "Docker network" },
+  { name: "dozzle", via: "Home network and tailnet" },
+  { name: "pihole", via: "Home network and tailnet" },
 ];

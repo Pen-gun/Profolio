@@ -29,13 +29,13 @@ test.describe("homelab console", () => {
     await expect(page.getByRole("list", { name: "Containers on my homelab server" }).getByRole("button")).toHaveCount(containers.length);
 
     const detail = page.getByTestId("container-detail");
-    await expect(detail.getByRole("heading")).toHaveText("project-management");
+    await expect(detail.getByRole("heading")).toHaveText("project-management-app");
 
-    await page.getByRole("button", { name: /vaultwarden/ }).click();
-    await expect(detail.getByRole("heading")).toHaveText("vaultwarden");
-    await expect(detail).toContainText("Tailnet only");
+    await page.getByRole("button", { name: /dozzle/ }).click();
+    await expect(detail.getByRole("heading")).toHaveText("dozzle");
+    await expect(detail).toContainText("Home network and tailnet only");
     await expect(detail.getByRole("list", { name: "Request path" })).toContainText("Tailscale");
-    await expect(page.getByRole("button", { name: /vaultwarden/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: /dozzle/ })).toHaveAttribute("aria-pressed", "true");
   });
 
   test("works from the keyboard", async ({ page }) => {

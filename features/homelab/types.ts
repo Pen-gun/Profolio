@@ -1,4 +1,4 @@
-export type Exposure = "public" | "internal" | "tailnet" | "lan";
+export type Exposure = "public" | "internal" | "lan";
 
 export type Container = {
   /** Container name, as `docker ps` shows it */

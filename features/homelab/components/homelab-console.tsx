@@ -11,7 +11,7 @@ import { ContainerPath } from "./container-path";
 /** The containers as a list to pick from. Things move only when you click. */
 export function HomelabConsole() {
   const reduceMotion = useReducedMotion();
-  const [selected, setSelected] = useState("project-management");
+  const [selected, setSelected] = useState("project-management-app");
 
   const current = containers.find((c) => c.name === selected) ?? containers[0];
 
@@ -38,8 +38,8 @@ export function HomelabConsole() {
                 )}
               >
                 <StatusDot status="running" />
-                <span className={cn("min-w-0 flex-1 truncate", isSelected && "font-medium text-accent")}>{c.name}</span>
-                <span className="hidden max-w-[15rem] truncate text-xs text-muted-foreground xl:inline">{c.image}</span>
+                <span className={cn("min-w-0 flex-1 truncate xl:flex-none", isSelected && "font-medium text-accent")}>{c.name}</span>
+                <span className="hidden min-w-0 flex-1 truncate text-right text-xs text-muted-foreground xl:inline">{c.image}</span>
                 <span className={"w-16 shrink-0 text-right text-xs text-running"}>
                   Up
                 </span>
