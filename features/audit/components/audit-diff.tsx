@@ -91,20 +91,20 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
           const text = row.querySelector<HTMLElement>("[data-after-text]")!;
           const meta = row.querySelector<HTMLElement>("[data-meta]")!;
 
-          const split = SplitText.create(text, { type: "chars", charsClass: CHAR_CLASS });
+          const split = SplitText.create(text, { type: "words,chars", charsClass: CHAR_CLASS });
           splits.push(split);
           const chars = split.chars as HTMLElement[];
           let shown = 0;
 
           gsap.set(chars, { opacity: 0 });
           gsap.set(before, { color: neutral });
-          gsap.set(strike, { scaleX: 0 });
+          gsap.set(strike, { backgroundSize: "0% 1px" });
           gsap.set(plus, { opacity: 0 });
           gsap.set(meta, { opacity: 0.35 });
 
           const at = tl.duration();
           tl.to(meta, { opacity: 1, duration: 0.3 }, at)
-            .to(strike, { scaleX: 1, duration: STRIKE }, at + 0.1)
+            .to(strike, { backgroundSize: "100% 1px", duration: STRIKE }, at + 0.1)
             .to(before, { color: removed, opacity: 0.62, duration: STRIKE }, at + 0.1)
             .to(plus, { opacity: 1, duration: 0.15 }, at + 0.1 + STRIKE);
 
@@ -190,10 +190,17 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
                 <span aria-hidden>-</span>
                 <span className="relative">
                   <span className="sr-only">Before: </span>
-                  <span className={cn(!full && "line-through decoration-diff-removed/70")}>{f.before}</span>
-                  {full && (
-                    <span aria-hidden data-strike className="absolute top-[0.62em] left-0 h-px w-full origin-left bg-current" />
-                  )}
+                  {/* The strike is a background, so it follows the text onto a second line on phones */}
+                  <span
+                    data-strike
+                    className={cn(
+                      full
+                        ? "bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1px] bg-[position:0_55%] bg-no-repeat"
+                        : "line-through decoration-diff-removed/70"
+                    )}
+                  >
+                    {f.before}
+                  </span>
                 </span>
               </p>
               <p className="mt-1 flex gap-3 text-diff-added">
