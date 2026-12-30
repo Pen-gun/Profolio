@@ -7,7 +7,7 @@ import { objections } from "../data/pitch";
 export function Objections() {
   return (
     <section id="questions" aria-labelledby="questions-title" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:grid lg:grid-cols-[1fr_1.5fr] lg:gap-x-10 lg:py-20">
         <SectionHeading id="questions" title="Questions" />
         <div className="max-w-3xl border-t border-border">
           {objections.map((o, i) => (

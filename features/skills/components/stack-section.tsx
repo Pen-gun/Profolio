@@ -6,7 +6,7 @@ import { skills } from "../data/skills";
 export function StackSection() {
   return (
     <section id="stack" data-scene-layer="cluster" aria-labelledby="stack-title" className="border-t border-border bg-surface/60">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-20">
         <SectionHeading
           id="stack"
           title="Tools"

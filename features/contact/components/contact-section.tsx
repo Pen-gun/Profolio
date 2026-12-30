@@ -30,7 +30,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-20">
         <SectionHeading
           id="contact"
           title="Contact"
