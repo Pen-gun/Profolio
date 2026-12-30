@@ -8,7 +8,7 @@ about it.
 The current plan for the copy and the motion is in [`docs/UNSLOP.md`](docs/UNSLOP.md). The other
 files in `docs/` are older plans and stay as history.
 
-Live: https://profolio-neon-nine.vercel.app/
+Live: https://paraslimbu.com.np
 
 ## Stack
 

@@ -6,7 +6,7 @@ export const site = {
   name: "Paras Limbu",
   role: "DevOps & DevSecOps engineer",
   location: "Lalitpur, Nepal",
-  url: "https://profolio-neon-nine.vercel.app",
+  url: "https://paraslimbu.com.np",
   description:
     "DevOps and DevSecOps engineer in Lalitpur, Nepal. I build web apps and run the home server they live on.",
   email: "paraslimbu7115@gmail.com",
