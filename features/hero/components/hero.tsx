@@ -12,12 +12,12 @@ import { hero } from "../data/hero";
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="mx-auto max-w-6xl px-4 sm:px-6">
-      <div className="relative grid content-start gap-x-8 pt-10 pb-16 sm:pt-16 short:pt-6 lg:min-h-[calc(100svh-4rem-1px)] lg:grid-cols-12 lg:pt-[clamp(2rem,7vh,5rem)] lg:pb-24">
+      <div className="relative grid content-start gap-x-8 pt-10 pb-16 sm:pt-16 short:pt-6 lg:min-h-[min(calc(100svh-4rem-1px),46rem)] lg:grid-cols-12 lg:content-stretch lg:py-12">
         {/* Landscape phones: headline left, lead and actions right, so the actions fit the first screen */}
-        <div className="short:grid short:grid-cols-2 short:items-start short:gap-x-8 lg:col-span-8">
+        <div className="short:grid short:grid-cols-2 short:items-start short:gap-x-8 lg:col-span-7 lg:self-center">
           <h1
             id="hero-title"
-            className="text-[2.6rem] leading-[1.02] font-bold short:col-start-1 short:row-span-3 short:row-start-1 sm:text-[clamp(2.6rem,min(7.5vw,11svh),3.75rem)] lg:max-w-[13ch] lg:text-[clamp(3.25rem,4.7vw,4.5rem)] lg:leading-[0.98]"
+            className="text-[2.6rem] leading-[1.02] font-bold short:col-start-1 short:row-span-3 short:row-start-1 sm:text-[clamp(2.6rem,min(7.5vw,11svh),3.75rem)] lg:text-[clamp(2.75rem,4vw,3.5rem)] lg:leading-[1.04]"
           >
             {hero.headline}
           </h1>
@@ -40,7 +40,7 @@ export function Hero() {
         {/* Phones: the same box under the text, given room so the 3D stack stands in it at a readable size */}
         <figure
           data-scene-standin
-          className="mt-14 flex h-[min(64svh,34rem)] flex-col short:hidden lg:col-span-4 lg:col-start-9 lg:mt-0 lg:block lg:h-auto lg:self-start"
+          className="mt-14 flex h-[min(64svh,34rem)] flex-col short:hidden lg:col-span-5 lg:mt-0 lg:h-auto lg:justify-center"
         >
           <figcaption className="sr-only">The parts of the stack I&apos;ve worked on. Pick one to jump to it.</figcaption>
           <Strata className="border-b border-border" />
