@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { findings } from "../../features/audit/data/audit";
 import { jobs } from "../../features/journey/data/jobs";
 import { requestPath } from "../../features/homelab/data/request-path";
+import { containers } from "../../features/homelab/data/containers";
 import { projects } from "../../features/projects/data/projects";
 import { menuItems, navItems } from "../../lib/site";
 
@@ -25,7 +26,7 @@ test.describe("hero", () => {
 test.describe("homelab console", () => {
   test("boots all containers, then shows details for the one I pick", async ({ page }) => {
     await page.goto("/#homelab");
-    await expect(page.getByText("# 8 containers up")).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole("list", { name: "Containers on my homelab server" }).getByRole("button")).toHaveCount(containers.length);
 
     const detail = page.getByTestId("container-detail");
     await expect(detail.getByRole("heading")).toHaveText("project-management");

@@ -80,6 +80,65 @@ COPY --from=builder /app/public ./public`,
     ],
   },
   {
+    slug: "eartone",
+    title: "Eartone, an audiobook app",
+    category: "devops",
+    summary: "A free audiobook site with its own web app and API. GitHub Actions builds the images and deploys them to my home server.",
+    outcome: "Every push to main builds three images and updates the running app without me logging in to the server.",
+    runningAt: "my home server, with files on AWS S3",
+    problem:
+      "I wanted to run something with more moving parts than a single app: a web front end, a separate API, database migrations and large audio files. Each part has to be built, released in the right order and kept off the public internet unless it needs to be there.",
+    built: [
+      "A pnpm and Turborepo monorepo with a Next.js web app and a Hono API that share types and validation.",
+      "One Dockerfile with separate targets for the web app, the API and the database migrations. The final images hold only built files and run as a non-root user.",
+      "A GitHub Actions workflow that builds the three images side by side, pushes them to GHCR and deploys over SSH through Tailscale.",
+      "Audio streaming from S3, with listening progress, bookmarks, reviews and a personal library.",
+      "An import job that brings in public-domain books from LibriVox, with their audio and covers.",
+      "A liveness check, and a readiness check that only passes when the database answers.",
+    ],
+    security: [
+      "Only cover images are public. Audio is served through signed links that expire after an hour.",
+      "Admin access is checked by permission, and only the seed script can create the super admin.",
+      "Sign-up gives the same answer for new and existing emails, so it can't be used to find out who has an account.",
+      "Request sizes are capped, and the API docs are switched off in production.",
+    ],
+    improveNext: [
+      "Tag images with the commit SHA. Everything is :latest today, so there is no quick rollback.",
+      "Replace the fixed 60-second sleep after a deploy with a check on /api/ready that fails the job.",
+      "Pin the server's SSH host key instead of using StrictHostKeyChecking=no.",
+      "Run the tests in CI before the images are built.",
+    ],
+    stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "AWS S3", "Hono", "Next.js", "Prisma", "PostgreSQL", "Turborepo"],
+    live: "https://eartone.paraslimbu.com.np",
+    repo: "https://github.com/Pen-gun/audiobook",
+    evidence: [
+      {
+        filename: ".github/workflows/docker-image.yml (excerpt)",
+        code: `    - uses: docker/build-push-action@v7
+      name: Build & push \${{ matrix.target }} image
+      with:
+        context: .
+        file: ./Dockerfile
+        target: \${{ matrix.target }}
+        build-args: \${{ matrix.buildArgs }}
+        tags: ghcr.io/pen-gun/eartone-\${{ matrix.target }}:latest
+        push: true
+        cache-from: type=gha,scope=\${{ matrix.target }}
+        cache-to: type=gha,scope=\${{ matrix.target }},mode=max`,
+      },
+      {
+        filename: "Dockerfile (excerpt)",
+        code: `FROM node:22-alpine AS api
+ENV NODE_ENV=production PORT=3000
+WORKDIR /app
+COPY --from=api-builder /app/apps/api/dist ./dist
+USER node
+EXPOSE 3000
+CMD ["node", "dist/index.js"]`,
+      },
+    ],
+  },
+  {
     slug: "jl-autopart",
     title: "JL Autoparts website",
     category: "devops",
@@ -135,8 +194,8 @@ CMD ["nginx", "-g", "daemon off;"]`,
     slug: "homelab",
     title: "Homelab",
     category: "devops",
-    summary: "Eight containers on one Linux server: two public web apps, a database, and the services around them. No inbound ports are open.",
-    outcome: "Two public apps share a server with private services like my password manager, and the router forwards nothing.",
+    summary: "One Linux server that runs this site, two web apps I built, a shop's website and a few private services. No inbound ports are open.",
+    outcome: "Public apps share a server with private services like my password manager, and the router forwards nothing.",
     runningAt: "one Linux box in Lalitpur",
     problem:
       "I wanted to run real workloads the way a company would (public apps, a database, internal tools) on my own hardware, without exposing my home network to the internet.",
@@ -203,14 +262,14 @@ CMD ["nginx", "-g", "daemon off;"]`,
     slug: "multi-container-apps",
     title: "Compose stacks that wait for the database",
     category: "devops",
-    summary: "Docker Compose stacks where the API only starts after PostgreSQL reports healthy.",
+    summary: "Docker Compose stacks where migrations wait for PostgreSQL to report healthy, and the API waits for the migrations.",
     outcome: "Services start in the right order every time, with no manual restarts.",
     problem:
       "In a multi-service app the API can start before the database accepts connections, crash, and need a manual restart.",
     built: [
       "Docker Compose configs for Node.js + PostgreSQL (+ React) apps, with a private bridge network and persistent volumes.",
-      "Health checks on the database and the API: pg_isready and an HTTP request to /api/health.",
-      "Ordered startup: depends_on with condition service_healthy, so the API waits for a healthy database.",
+      "Health checks on the database and the API: pg_isready and an HTTP request to /api/ready.",
+      "Ordered startup with depends_on conditions: healthy database, then migrations, then the API.",
     ],
     security: [
       "Services talk over a private bridge network.",
@@ -222,21 +281,18 @@ CMD ["nginx", "-g", "daemon off;"]`,
     evidence: [
       {
         filename: "docker-compose.yml (excerpt, audiobook)",
-        code: `  backend:
+        code: `  migrate:
     depends_on:
       database:
         condition: service_healthy
-    healthcheck:
-      # Alpine node image has no curl; use node.
-      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
-      interval: 30s
-      retries: 3
+    restart: "no"
 
   database:
     image: postgres:15.3-alpine
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \${POSTGRES_USER} -d \${POSTGRES_DB}"]
       interval: 5s
+      timeout: 5s
       retries: 10`,
       },
     ],

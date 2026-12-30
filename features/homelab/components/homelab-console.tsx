@@ -19,7 +19,7 @@ export function HomelabConsole() {
     <div className="overflow-hidden max-lg:short:grid max-lg:short:grid-cols-2 rounded-xl border border-border bg-surface shadow-[0_24px_60px_-36px_rgb(22_32_58/0.5)]">
       <div className="bg-terminal px-4 py-3 max-lg:short:col-span-2">
         <p className="font-mono text-xs text-terminal-foreground/75">
-          {`$ docker ps   # ${containers.length} containers up`}
+          $ docker ps
         </p>
       </div>
 
