@@ -34,6 +34,8 @@ export function IndexMenu() {
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
+        {/* Hidden behind the full-screen panel, but Radix only locks the page's scroll when there is an overlay */}
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-background" />
         <Dialog.Content
           aria-describedby={undefined}
           data-lenis-prevent
