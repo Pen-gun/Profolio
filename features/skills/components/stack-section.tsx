@@ -16,7 +16,7 @@ export function StackSection() {
         <dl className="mb-8 flex lg:mb-10 flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Legend">
           <div className="flex items-center gap-2">
             <dt><StatusDot status="running" /></dt>
-            <dd>Used at work or on my server</dd>
+            <dd>Used at work or in projects</dd>
           </div>
           <div className="flex items-center gap-2">
             <dt><StatusDot status="learning" /></dt>

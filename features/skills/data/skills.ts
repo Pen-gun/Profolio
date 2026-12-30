@@ -3,7 +3,7 @@ import type { SkillArea, Tool } from "../types";
 const prod = (...names: string[]): Tool[] => names.map((name) => ({ name, status: "production" }));
 const learning = (...names: string[]): Tool[] => names.map((name) => ({ name, status: "learning" }));
 
-/** From my resume. "production" means I run it today, on the homelab or at work. */
+/** From my resume. "production" means I have used it at work or in projects (GitLab CI at work; Ansible, AWS and Jenkins in projects). */
 export const skills: SkillArea[] = [
   {
     area: "Containers and orchestration",
