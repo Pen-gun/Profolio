@@ -91,7 +91,7 @@ test.describe("navigation and content", () => {
     await page.getByRole("navigation", { name: "Next case study" }).getByRole("link").click();
     await expect(page).toHaveURL(`/projects/${projects[1].slug}`);
 
-    await page.getByRole("link", { name: "All work" }).click();
+    await page.getByRole("link", { name: "All projects" }).click();
     await expect(page).toHaveURL(/\/#work$/);
   });
 

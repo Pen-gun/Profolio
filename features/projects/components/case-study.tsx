@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/code-block";
 import { HashLink } from "@/components/hash-link";
-import { categoryLabel, getNextProject } from "../data/projects";
+import { getNextProject } from "../data/projects";
 import type { Project } from "../types";
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -33,12 +33,11 @@ export function CaseStudy({ project }: { project: Project }) {
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16 max-lg:short:py-8">
       <HashLink href="/#work" className="tap-target inline-flex items-center gap-2 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
-        All work
+        All projects
       </HashLink>
 
       <header className="mt-6 mb-10 max-w-3xl md:mt-8 md:mb-12">
-        <p className="text-sm text-muted-foreground">{categoryLabel[project.category]}</p>
-        <h1 className="mt-2 text-4xl leading-tight font-bold sm:text-5xl">{project.title}</h1>
+        <h1 className="text-4xl leading-tight font-bold sm:text-5xl">{project.title}</h1>
         {/* Outcome before method: the eye lands on the result first */}
         <p className="mt-6 text-xl leading-snug">
           <span className="sr-only">Outcome: </span>
