@@ -30,15 +30,15 @@ export function ContactSection() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20 max-lg:short:py-12 lg:py-24 sm:px-6">
         <SectionHeading
           id="contact"
           title="Contact"
           intro="I'm looking for a DevOps or DevSecOps role, remote or in the Kathmandu Valley, and I can start now. Email is the best way to reach me."
-          className="mb-0"
+          className="mb-0 lg:mb-0"
         />
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex lg:mt-10 flex-wrap items-center gap-3">
           <Button asChild size="lg" variant="accent" className="h-14 px-8 text-base">
             <a href={mailtoHref}>
               <MailIcon aria-hidden />
@@ -71,7 +71,7 @@ export function ContactSection() {
           ))}
         </ul>
 
-        <div className="mt-16 border-t border-border pt-10">
+        <div className="mt-12 border-t border-border pt-8 lg:mt-16 lg:pt-10">
           <Education />
         </div>
       </div>

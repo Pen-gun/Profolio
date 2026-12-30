@@ -4,7 +4,7 @@ import { jobs } from "../data/jobs";
 export function Experience() {
   return (
     <section id="pipeline" aria-labelledby="pipeline-title" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20 max-lg:short:py-12 lg:py-24 sm:px-6">
         <SectionHeading id="pipeline" title="Experience" />
         <ol className="border-b border-border">
           {jobs.map((job) => (
