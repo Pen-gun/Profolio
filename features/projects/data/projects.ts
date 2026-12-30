@@ -81,7 +81,7 @@ COPY --from=builder /app/public ./public`,
   },
   {
     slug: "eartone",
-    title: "Audiobook app (Eartone)",
+    title: "Audiobook app",
     category: "devops",
     summary: "A free audiobook site with its own web app and API. GitHub Actions builds the images and deploys them to my home server.",
     outcome: "Every push to main builds three images and updates the running app without me logging in to the server.",
