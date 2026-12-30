@@ -4,7 +4,7 @@ export const objections: Objection[] = [
   {
     question: "You're early in your career. What have you run in production?",
     answer:
-      "Two public apps and six supporting services, on my own server. A push to master deploys the main one through a pipeline I built. Before that I had three developer jobs, and in the last one I managed deployments on Linux servers.",
+      "Two public apps and six supporting services, on my own server. A push to master deploys the main one through a pipeline I built. I also look after the website and server at Academia International College, where I work now.",
   },
   {
     question: "Have you used Kubernetes and Terraform in production?",

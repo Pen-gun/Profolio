@@ -37,4 +37,15 @@ export const jobs: Job[] = [
       "Shipped through Git and CI/CD pipelines. This is where I found out I liked the deployment side most.",
     ],
   },
+  {
+    layer: "server",
+    title: "IT Engineer",
+    org: "Academia International College",
+    dates: "2026 to now",
+    did: [
+      "Run the college website and its server: updates, deployments over SSH, and security.",
+      "Set up CI on GitHub so the heavy React builds run there and the server only pulls the finished image.",
+      "Surveyed the college network, inventoried its devices with Nmap and wrote up what to fix first.",
+    ],
+  },
 ];

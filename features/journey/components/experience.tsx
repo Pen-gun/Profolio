@@ -16,7 +16,8 @@ export function Experience() {
               <div>
                 <h3 className="text-xl font-semibold sm:text-2xl">{job.title}</h3>
                 <p className="mt-1">
-                  {job.org}, {job.place}
+                  {job.org}
+                  {job.place && `, ${job.place}`}
                 </p>
                 <p className="mt-1 text-muted-foreground">{job.dates}</p>
               </div>

@@ -7,7 +7,7 @@ const learning = (...names: string[]): Tool[] => names.map((name) => ({ name, st
 export const skills: SkillArea[] = [
   {
     area: "Containers and orchestration",
-    tools: [...prod("Docker", "Docker Compose", "Multi-stage builds"), ...learning("Kubernetes")],
+    tools: [...prod("Docker", "Docker Compose", "Multi-stage builds"), ...learning("Kubernetes", "ArgoCD")],
   },
   {
     area: "CI/CD",
@@ -19,7 +19,7 @@ export const skills: SkillArea[] = [
   },
   {
     area: "Cloud",
-    tools: prod("AWS EC2", "AWS S3", "AWS IAM"),
+    tools: prod("AWS EC2", "AWS S3", "AWS Lambda", "AWS IAM"),
   },
   {
     area: "Infrastructure as code",

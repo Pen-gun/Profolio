@@ -195,6 +195,14 @@ test.describe("theme and contact", () => {
     expect(clip).toMatch(/@/);
   });
 
+  test("the resume downloads as a PDF", async ({ page, request }) => {
+    await page.goto("/#contact");
+    const href = await page.getByRole("link", { name: "Download resume" }).getAttribute("href");
+    const res = await request.get(href!);
+    expect(res.ok()).toBe(true);
+    expect(res.headers()["content-type"]).toContain("application/pdf");
+  });
+
   test("profile links open in a new tab safely", async ({ page }) => {
     await page.goto("/#contact");
     const profiles = page.getByRole("list", { name: "Profiles" }).getByRole("link");

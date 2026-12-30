@@ -34,7 +34,7 @@ export function ContactSection() {
         <SectionHeading
           id="contact"
           title="Contact"
-          intro="I'm looking for a DevOps or DevSecOps role, remote or in the Kathmandu Valley, and I can start now. Email is the best way to reach me."
+          intro="I'm looking for a DevOps or DevSecOps role, remote or in the Kathmandu Valley. Email is the best way to reach me."
           className="mb-0 lg:mb-0"
         />
 

@@ -5,7 +5,7 @@ export type Job = {
   layer: Layer["id"];
   title: string;
   org: string;
-  place: string;
+  place?: string;
   dates: string;
   did: string[];
 };

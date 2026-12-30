@@ -12,7 +12,7 @@ export const site = {
   email: "paraslimbu7115@gmail.com",
   availability: "Available now for DevOps and DevSecOps roles, remote or on-site in the Kathmandu Valley.",
   /** Put your PDF in /public and set the path, e.g. "/Paras_Limbu_Resume.pdf". Hidden while null. */
-  resumeUrl: null as string | null,
+  resumeUrl: "/Paras_Limbu_Resume.pdf" as string | null,
   links: {
     github: "https://github.com/Pen-gun",
     gitlab: "https://gitlab.com/pen-gun",
