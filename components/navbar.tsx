@@ -3,9 +3,7 @@ import { HashLink } from "@/components/hash-link";
 import { navItems, site } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { Magnetic } from "@/features/motion/components/magnetic";
-import { IndexMenu, IndexMenuTrigger } from "@/features/story/components/index-menu";
-import { LayerIndicator, StoryProgressLine } from "@/features/story/components/story-progress";
+import { IndexMenu } from "@/features/story/components/index-menu";
 
 export function Navbar() {
   return (
@@ -22,7 +20,6 @@ export function Navbar() {
             <HashLink href="/" className="tap-target shrink-0 font-display text-lg font-semibold tracking-tight">
               {site.name}
             </HashLink>
-            <LayerIndicator />
           </div>
           <div className="flex shrink-0 items-center gap-1">
             <ul className="hidden items-center md:flex">
@@ -39,16 +36,12 @@ export function Navbar() {
             </ul>
             <ThemeToggle />
             {/* The one action, on every page and every width */}
-            <Magnetic className="ml-1">
-              <Button asChild variant="accent" size="sm" className="h-10 px-4">
+              <Button asChild variant="accent" size="sm" className="ml-1 h-10 px-4">
                 <HashLink href="/#contact">Hire me</HashLink>
               </Button>
-            </Magnetic>
-            <IndexMenuTrigger variant="phone" />
+            <IndexMenu />
           </div>
         </nav>
-        <StoryProgressLine />
-        <IndexMenu />
       </header>
       <div aria-hidden className="h-[calc(4rem+1px)]" />
     </>

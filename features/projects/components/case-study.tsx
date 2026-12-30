@@ -6,8 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/code-block";
 import { HashLink } from "@/components/hash-link";
-import { LeadText } from "@/components/lead-text";
-import { StatusDot } from "@/components/status-dot";
 import { categoryLabel, getNextProject } from "../data/projects";
 import type { Project } from "../types";
 
@@ -24,9 +22,7 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-2 pl-5 marker:text-muted-foreground">
       {items.map((item) => (
-        <li key={item}>
-          <LeadText text={item} />
-        </li>
+        <li key={item}>{item}</li>
       ))}
     </ul>
   );
@@ -46,11 +42,11 @@ export function CaseStudy({ project }: { project: Project }) {
         <p className="text-sm text-muted-foreground">{categoryLabel[project.category]}</p>
         <h1 className="mt-2 text-4xl leading-tight font-bold sm:text-5xl">{project.title}</h1>
         {/* Outcome before method: the eye lands on the result first */}
-        <p className="mt-8 border-l-4 border-foreground pl-5 font-display text-2xl leading-snug font-semibold sm:text-3xl">
+        <p className="mt-6 text-xl leading-snug">
           <span className="sr-only">Outcome: </span>
           {project.outcome}
         </p>
-        <p className="mt-6 text-lg text-muted-foreground">{project.summary}</p>
+        <p className="mt-4 text-lg text-muted-foreground">{project.summary}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {project.live && (
             <Button asChild>
@@ -74,10 +70,7 @@ export function CaseStudy({ project }: { project: Project }) {
             </Button>
           )}
           {project.runningAt && (
-            <span className="flex items-center gap-2 text-sm text-muted-foreground">
-              <StatusDot status="running" pulse />
-              Running: {project.runningAt}
-            </span>
+            <span className="text-sm text-muted-foreground">Running on: {project.runningAt}</span>
           )}
         </div>
       </header>
@@ -104,7 +97,6 @@ export function CaseStudy({ project }: { project: Project }) {
       )}
       {project.improveNext.length > 0 && (
         <Block title="What I'd fix next">
-          <p className="mb-3 text-muted-foreground">If I were reviewing this as someone else&apos;s pull request, I&apos;d flag these.</p>
           <List items={project.improveNext} />
         </Block>
       )}
@@ -117,16 +109,6 @@ export function CaseStudy({ project }: { project: Project }) {
           ))}
         </ul>
       </Block>
-
-      {/* Ask at the moment of highest interest: right after the proof */}
-      <aside aria-label="Hire me" className="mt-6 flex flex-col gap-5 rounded-xl bg-terminal p-8 text-terminal-foreground sm:flex-row sm:items-center sm:justify-between sm:p-10">
-        <p className="max-w-xl font-display text-2xl leading-snug font-semibold sm:text-3xl">
-          Want this kind of pipeline on your team?
-        </p>
-        <Button asChild size="lg" variant="accent" className="h-14 shrink-0 px-8 text-base">
-          <HashLink href="/#contact">Hire me</HashLink>
-        </Button>
-      </aside>
 
       <nav aria-label="Next case study" className="mt-10 border-t border-border pt-10">
         <p className="text-sm text-muted-foreground">Next case study</p>

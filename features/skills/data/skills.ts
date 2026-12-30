@@ -34,7 +34,7 @@ export const skills: SkillArea[] = [
     tools: prod("Debian / Ubuntu", "Bash", "cron", "systemd"),
   },
   {
-    area: "Where I came from: web development",
+    area: "Web development",
     tools: prod("Next.js", "React", "Node.js", "Express", "Hono", "PostgreSQL", "MongoDB", "Prisma"),
   },
 ];

@@ -7,7 +7,6 @@ export function Footer() {
         <p>
           {site.name}, {site.location}
         </p>
-        <p>Built with Next.js, shipped as a Docker image.</p>
       </div>
     </footer>
   );

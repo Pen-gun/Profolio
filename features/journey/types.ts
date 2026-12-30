@@ -1,18 +1,11 @@
 import type { Layer } from "@/features/story/data/layers";
 
-export type StageStatus = "passed" | "running" | "queued";
-
-export type PipelineStage = {
-  /** CI job name: build, test, package... */
-  job: string;
-  /** The deepest layer of the stack this stage reached */
+export type Job = {
+  /** The layer of the stack this job covers: where a click on it in the hero lands */
   layer: Layer["id"];
-  status: StageStatus;
   title: string;
   org: string;
-  place?: string;
+  place: string;
   dates: string;
   did: string[];
-  /** One sentence: what this stage taught me */
-  lesson: string;
 };

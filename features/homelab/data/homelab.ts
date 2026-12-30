@@ -1,9 +1,12 @@
 export const homelab = {
-  kicker: "Chapter 5 · 2026 to now · a server at home",
-  title: "So I built one, and put it online without opening a single port.",
+  title: "The server at home",
   intro:
-    "It runs two public websites, a database, DNS filtering for the house and a password manager. Here's what happens when someone opens my project management app. Keep scrolling and follow the request in.",
-  consoleTitle: "Now look around for yourself.",
-  consoleIntro:
-    "These are the containers running on it right now. Pick one to see who can reach it, the route a request takes, and why I set it up that way.",
+    "After deploying to other people's servers I wanted one of my own. It runs two public websites, a database, DNS for the house and a password manager. This is what happens when someone opens my project management app.",
+  consoleTitle: "What runs on it",
+  consoleIntro: "Pick a container to see who can reach it, how a request gets there, and why I set it up that way.",
+  upkeep: [
+    "GitHub Actions builds the images, pushes them to GHCR and deploys over SSH through Tailscale.",
+    "A Bash script on cron checks container health every 5 minutes and restarts anything that failed.",
+    "Another script archives logs older than 7 days and records each cleanup.",
+  ],
 };

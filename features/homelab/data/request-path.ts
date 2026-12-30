@@ -22,14 +22,14 @@ export const requestPath: PathStep[] = [
     caption: "The request lands at Cloudflare, not at my house. My home IP isn't published anywhere.",
   },
   {
-    node: "Router · 0 ports forwarded",
+    node: "Router, no ports forwarded",
     kind: "wall",
-    caption: "Then it hits my router, which forwards nothing. There's no open port to find, so this should be a dead end.",
+    caption: "Then it hits my router, which forwards nothing. Nobody can connect to the server from outside.",
   },
   {
     node: "cloudflared",
     kind: "node",
-    caption: "It gets through anyway. cloudflared opened a connection out to Cloudflare first and keeps it open, so the traffic comes back in over that.",
+    caption: "But cloudflared, running on the server, keeps a connection open out to Cloudflare. The request comes in over that.",
   },
   {
     node: "nginx",
@@ -39,7 +39,7 @@ export const requestPath: PathStep[] = [
   {
     node: "project-management :3000",
     kind: "node",
-    caption: "The app answers: Next.js and Prisma, in an image my GitHub Actions pipeline built and pushed to GHCR. The server never builds code. It only runs the version it's handed.",
+    caption: "The app answers: Next.js and Prisma, in an image my GitHub Actions pipeline built and pushed to GHCR. The server only pulls and runs it.",
   },
   {
     kind: "aside",

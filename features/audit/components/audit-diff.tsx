@@ -21,7 +21,7 @@ const PER_CHAR = 0.045;
 const BREATH = 0.5;
 
 /**
- * Chapter 6's terminal: the four holes and their fixes as a diff.
+ * The four holes and their fixes as a diff.
  *
  * Desktop with motion: the terminal pins and scroll plays the audit through. Each old line
  * is struck out and turns the removed colour, then the fix is typed in behind a caret, and
@@ -181,10 +181,10 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
           </span>
         </figcaption>
         <ol aria-label="Findings and fixes" className="divide-y divide-white/10 font-mono text-sm">
-          {findings.map((f, i) => (
-            <li key={f.area} data-finding data-reveal={full ? undefined : ""} className="px-5 py-5">
+          {findings.map((f) => (
+            <li key={f.area} data-finding className="px-5 py-5">
               <p data-meta className="text-xs text-terminal-foreground/60">
-                finding {i + 1} · {f.area}
+                {f.area}
               </p>
               <p data-before className="mt-2 flex gap-3 text-diff-removed">
                 <span aria-hidden>-</span>

@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+/** Set E2E_PORT to test two checkouts side by side without sharing a server. */
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 /** Runs against the production build (`pnpm build` first), the same bundle users get. */
 export default defineConfig({

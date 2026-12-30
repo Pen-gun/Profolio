@@ -28,7 +28,7 @@ export function RequestJourney() {
       <ul aria-label="Kept off the public path" className={cn("mt-8 flex flex-wrap gap-2", pinned && "lg:hidden")}>
         {privateServices.map((s) => (
           <li key={s.name} className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs">
-            {s.name} <span className="text-muted-foreground">· {s.via}</span>
+            {s.name} <span className="text-muted-foreground">{s.via} only</span>
           </li>
         ))}
       </ul>
@@ -75,8 +75,8 @@ function PathList({ moving }: { moving: boolean }) {
             !lit(i) && "max-lg:translate-x-1 max-lg:opacity-35"
           )}
         >
-          <span className={cn("kicker pt-0.5 transition-colors", moving && i === reached && "max-lg:text-accent")}>
-            {String(i + 1).padStart(2, "0")}
+          <span className={cn("pt-0.5 text-sm text-muted-foreground tabular-nums transition-colors", moving && i === reached && "max-lg:text-accent")}>
+            {i + 1}
           </span>
           <div>
             {step.node && (
@@ -117,18 +117,15 @@ function PinnedScene() {
     <div ref={ref} aria-hidden className="relative hidden lg:block" style={{ height: `${STEPS * 48}vh` }}>
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
         <div className="grid w-full grid-cols-[1fr_minmax(0,23rem)_12rem] items-center gap-12">
-          {/* Caption: one hop at a time, in the narrator's voice */}
+          {/* Caption: one hop at a time */}
           <div className="max-w-md">
-            <p className="kicker">
-              hop {String(phase + 1).padStart(2, "0")} / {String(STEPS).padStart(2, "0")}
-            </p>
             {/* Keyed, enter-only: a fast scroll across several hops can never leave it blank */}
             <motion.p
               key={phase}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="narrator mt-4 min-h-[9rem] text-[1.7rem] leading-snug"
+              className="min-h-[9rem] text-2xl leading-snug"
             >
               {step.caption}
             </motion.p>
@@ -139,7 +136,7 @@ function PinnedScene() {
 
           {/* The path, drawn like a metro line */}
           <div className="relative h-[27rem]">
-            <span className="kicker absolute -top-8 right-0">internet</span>
+            <span className="absolute text-sm text-muted-foreground -top-8 right-0">internet</span>
             <span className="absolute top-0 bottom-0 left-[0.6875rem] w-px bg-border" />
             <motion.span
               className="absolute top-0 bottom-0 left-[0.625rem] w-0.5 origin-top bg-accent will-change-transform"
@@ -154,7 +151,7 @@ function PinnedScene() {
                   <div key={hop.node} className="absolute inset-x-0" style={{ top }}>
                     <div className={cn("border-t-2 border-dashed transition-colors duration-300", current ? "border-accent" : "border-border")} />
                     <p className={cn("mt-1.5 pl-9 font-mono text-xs transition-colors duration-300", current ? "text-accent" : "text-muted-foreground")}>{hop.node}</p>
-                    <span className="kicker absolute top-6 right-0">home</span>
+                    <span className="absolute text-sm text-muted-foreground top-6 right-0">home</span>
                   </div>
                 );
               }
@@ -188,7 +185,7 @@ function PinnedScene() {
 
           {/* What stays off the path */}
           <div className={cn("border-l pl-5 transition-[opacity,border-color] duration-500", aside ? "border-accent opacity-100" : "border-border opacity-45")}>
-            <p className="kicker">never on this path</p>
+            <p className="text-sm text-muted-foreground">Not reachable this way</p>
             <ul className="mt-3 space-y-2 font-mono text-sm">
               {privateServices.map((s) => (
                 <li key={s.name}>

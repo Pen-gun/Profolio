@@ -8,15 +8,15 @@ export const categoryLabel: Record<ProjectCategory, string> = {
 export const projects: Project[] = [
   {
     slug: "project-management",
-    title: "Project management app: shipped and run like production",
+    title: "Project management app",
     category: "devops",
     featured: true,
     summary:
-      "A Jira-style tracker (workspaces, projects, tasks, Admin/Member roles) that I build, ship and run myself: multi-stage Docker image, GitHub Actions to GHCR, deploy over Tailscale, live on my homelab.",
+      "A Jira-style tracker (workspaces, projects, tasks, Admin/Member roles) running on my home server. GitHub Actions builds the image and deploys it over Tailscale.",
     outcome: "A push to master reaches production with no manual steps, and the server never sees source code.",
-    runningAt: "Homelab, port 3000",
+    runningAt: "my home server",
     problem:
-      "The app itself (Next.js 16, a Hono API, Prisma and PostgreSQL, 177 commits) was the easy part. The hard part was everything after: deploying by hand meant SSH in, pull, rebuild on the server. That's slow, easy to get wrong, and it leaves source code and build tools on a production box. I wanted every push to master to reach production with no manual steps, and a server I could check on without logging in.",
+      "The app itself (Next.js 16, a Hono API, Prisma and PostgreSQL, 177 commits) was already working, but I deployed it by hand: SSH in, pull, rebuild on the server. That was slow, easy to get wrong, and left source code and build tools on the server. I wanted a push to master to deploy itself, and a way to check on the server without logging in.",
     built: [
       "A GitHub Actions workflow with two jobs: CI builds and pushes the image to GHCR, CD deploys it.",
       "A multi-stage Dockerfile (base, deps, builder, runner) so the final image carries only the standalone Next.js output and the generated Prisma client.",
@@ -81,11 +81,11 @@ COPY --from=builder /app/public ./public`,
   },
   {
     slug: "jl-autopart",
-    title: "JL Autoparts: a real shop, served from my homelab",
+    title: "JL Autoparts website",
     category: "devops",
-    summary: "A static Next.js site for a parts shop in Satdobato, containerised with Nginx and published through Cloudflare Tunnel.",
-    outcome: "A real shop got a fast website customers can find on Google, with no hosting bill and almost nothing to attack.",
-    runningAt: "Homelab, port 5000",
+    summary: "A static site for a helmet and spare-parts shop in Satdobato, Lalitpur, served from my home server.",
+    outcome: "The shop has a website with no hosting bill and no database or server code to maintain.",
+    runningAt: "my home server",
     problem:
       "JL Autoparts, a helmet, glove and spare-parts shop in Satdobato, Lalitpur, needed a website customers could find on Google and contact through WhatsApp, with no hosting bill and nothing for the owner to maintain.",
     built: [
@@ -133,11 +133,11 @@ CMD ["nginx", "-g", "daemon off;"]`,
   },
   {
     slug: "homelab",
-    title: "Homelab: 8+ containers on one Linux server",
+    title: "Homelab",
     category: "devops",
-    summary: "Two production web apps, PostgreSQL, Nginx, Pi-hole, Vaultwarden, Dozzle and Cloudflare Tunnel, with no open inbound ports.",
-    outcome: "Two public apps and four private services on one box, with zero inbound ports open to the internet.",
-    runningAt: "Lalitpur, Nepal",
+    summary: "Eight containers on one Linux server: two public web apps, their database, and the services around them. No inbound ports are open.",
+    outcome: "Two public apps share a server with private services like my password manager, and the router forwards nothing.",
+    runningAt: "one Linux box in Lalitpur",
     problem:
       "I wanted to run real workloads the way a company would (public apps, a database, internal tools) on my own hardware, without exposing my home network to the internet.",
     built: [
@@ -153,7 +153,7 @@ CMD ["nginx", "-g", "daemon off;"]`,
       "PostgreSQL is only reachable on the internal Docker network.",
     ],
     improveNext: [
-      "Move from Docker Compose to Kubernetes (k3s) for rollouts and self-healing.",
+      "Move from Docker Compose to Kubernetes (k3s) for rollouts and restarts.",
       "Add Prometheus and Grafana for metrics and alerting.",
       "Describe the setup in Terraform and Ansible, so the whole server can be rebuilt from a repo.",
     ],
@@ -163,11 +163,11 @@ CMD ["nginx", "-g", "daemon off;"]`,
   },
   {
     slug: "pihole-watchdog",
-    title: "Self-healing watchdog for Docker containers",
+    title: "Container watchdog",
     category: "devops",
     summary: "A Bash script on cron that checks container health every 5 minutes and restarts anything that failed.",
     outcome: "Failed containers come back on their own within 5 minutes, with a log of every restart.",
-    runningAt: "Homelab, every 5 minutes",
+    runningAt: "my home server, every 5 minutes",
     problem:
       "Pi-hole answers DNS for every device in the house. If its container fails, the whole network loses name resolution until someone restarts it.",
     built: [
@@ -201,7 +201,7 @@ CMD ["nginx", "-g", "daemon off;"]`,
   },
   {
     slug: "multi-container-apps",
-    title: "Multi-container apps with health-gated startup",
+    title: "Compose stacks that wait for the database",
     category: "devops",
     summary: "Docker Compose stacks where the API only starts after PostgreSQL reports healthy.",
     outcome: "Services start in the right order every time, with no manual restarts.",
@@ -210,7 +210,7 @@ CMD ["nginx", "-g", "daemon off;"]`,
     built: [
       "Docker Compose configs for Node.js + PostgreSQL (+ React) apps, with a private bridge network and persistent volumes.",
       "Health checks on every service: pg_isready for the database, an HTTP check on /api/health for the API.",
-      "Ordered startup: depends_on with condition service_healthy, so startup order is enforced rather than hoped for.",
+      "Ordered startup: depends_on with condition service_healthy, so the API waits for a healthy database.",
     ],
     security: [
       "Services talk over a private bridge network.",

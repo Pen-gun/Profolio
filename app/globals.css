@@ -74,7 +74,6 @@
   --font-sans: var(--font-plex-sans);
   --font-display: var(--font-bricolage);
   --font-mono: var(--font-plex-mono);
-  --font-serif: var(--font-newsreader);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -137,19 +136,6 @@
 }
 
 /*
- * Three voices (docs/STORY_PLAN.md section 4):
- *   narrator  serif italic  my thinking, lessons, asides
- *   machine   mono          dates, layers, logs, diffs
- *   interface display/sans  everything else
- */
-@utility narrator {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-optical-sizing: auto;
-  letter-spacing: -0.005em;
-}
-
-/*
  * Touch screens: standalone links and controls get a 44px tall target (Apple and Android
  * guidance) without changing how they look with a mouse. Inline links in prose don't need it.
  */
@@ -159,13 +145,6 @@
     display: inline-flex;
     align-items: center;
   }
-}
-
-@utility kicker {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-  color: var(--muted-foreground);
 }
 
 /*
@@ -225,52 +204,6 @@ html[data-scene="live"] [data-scene-standin] {
 /* Over a clickable slab in the hero */
 html[data-slab-hover] #top {
   cursor: url("/cursors/hand.svg") 10 2, pointer;
-}
-
-/*
- * Section openers rise in as they enter the viewport. Pure CSS, linked to scroll:
- * no JavaScript, and browsers without scroll timelines just show the content.
- */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 16px;
-  }
-}
-
-@keyframes drift {
-  from {
-    translate: 0 40%;
-  }
-  to {
-    translate: 0 -40%;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-    /* Big decorative numbers drift against the page as it scrolls past (phones, mostly) */
-    [data-drift] {
-      animation: drift linear both;
-      animation-timeline: view();
-    }
-  }
-  /*
-   * Phones and tablets only: the rows of the later sections (receipts, toolbelt, questions)
-   * rise in one by one as you scroll. Desktop has its pinned scenes and leaves these still.
-   */
-  @media (prefers-reduced-motion: no-preference) and (max-width: 1023.98px) {
-    [data-rise] {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

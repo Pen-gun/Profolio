@@ -8,9 +8,9 @@ export const site = {
   location: "Lalitpur, Nepal",
   url: "https://profolio-neon-nine.vercel.app",
   description:
-    "DevOps and DevSecOps engineer in Lalitpur, Nepal. I build CI/CD pipelines, run a production homelab, and harden the apps I ship.",
+    "DevOps and DevSecOps engineer in Lalitpur, Nepal. I build web apps and run the home server they live on.",
   email: "paraslimbu7115@gmail.com",
-  availability: "Available now for DevOps and DevSecOps roles: remote, or on-site in the Kathmandu Valley.",
+  availability: "Available now for DevOps and DevSecOps roles, remote or on-site in the Kathmandu Valley.",
   /** Put your PDF in /public and set the path, e.g. "/Paras_Limbu_Resume.pdf". Hidden while null. */
   resumeUrl: null as string | null,
   links: {
@@ -23,9 +23,16 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const navItems: NavItem[] = [
-  { label: "Story", href: "/#pipeline" },
+  { label: "Experience", href: "/#pipeline" },
   { label: "Homelab", href: "/#homelab" },
   { label: "Audit", href: "/#audit" },
-  { label: "Work", href: "/#work" },
-  { label: "Stack", href: "/#stack" },
+  { label: "Projects", href: "/#work" },
+  { label: "Tools", href: "/#stack" },
+];
+
+/** The phone menu has room for every section. */
+export const menuItems: NavItem[] = [
+  ...navItems,
+  { label: "Questions", href: "/#questions" },
+  { label: "Contact", href: "/#contact" },
 ];

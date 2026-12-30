@@ -1,8 +1,4 @@
-/**
- * Chapter 6: the self-audit of project-management-inspired-by-jira, Nov 2026.
- * One finding per item in the "harden" stage; a unit test keeps the counts in sync
- * with that stage and with the "4 security flaws" number in the prologue.
- */
+/** My review of project-management-inspired-by-jira, Nov 2026. A unit test keeps the count in `intro` true. */
 export type Finding = {
   area: string;
   before: string;
@@ -10,12 +6,11 @@ export type Finding = {
 };
 
 export const audit = {
-  kicker: "Chapter 6 · Nov 2026 · the turn",
-  title: "Then I went looking for holes in my own app.",
+  title: "Security audit of my own app",
   intro:
-    "Nobody asked me to. My project management app was live and working, and that's when I trust code least. So I read it the way someone trying to break in would.",
-  panelTitle: "self-audit · project-management-inspired-by-jira",
-  caseStudy: { label: "Read the case study", href: "/projects/project-management" },
+    "In November 2026 I read through my project management app looking for ways to break in. It was already live. I found four problems, including passwords stored as plain text, and fixed all of them.",
+  panelTitle: "project-management-inspired-by-jira",
+  caseStudy: { label: "Read about the app", href: "/projects/project-management" },
 };
 
 export const findings: Finding[] = [

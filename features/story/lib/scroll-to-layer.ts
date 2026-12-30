@@ -48,23 +48,8 @@ export function layerTarget(i: number): Stop | null {
   return null;
 }
 
-/**
- * How far below the top of the screen a section lands (negative: past its top). A chapter card
- * lands past its top, at the moment its number turns solid, so no strip of the section before
- * it shows. Anything else lands just under the fixed nav (its real height: scroll-padding-top leaves extra air for anchors, which here
- * would show a band of the previous section).
- */
-function landingOffset(el: HTMLElement) {
-  if (el.hasAttribute("data-chapter-card")) {
-    // Stop when the number turns solid. Pinned (desktop): that far into the pin (ChapterCard
-    // measures it). Phones scroll the card through and its ink is full once the stage's
-    // bottom reaches 75% of the screen (the fill's scroll trigger).
-    const settle = Number(el.dataset.cardSettle);
-    if (Number.isFinite(settle) && el.dataset.cardSettle) return -settle * window.innerHeight;
-    const stage = el.querySelector("[data-card-stage]")?.getBoundingClientRect();
-    if (!stage) return 0;
-    return el.getBoundingClientRect().top - (stage.bottom - window.innerHeight * 0.75);
-  }
+/** Sections land just under the fixed nav. Its real height: scroll-padding-top leaves extra air for anchors. */
+function navHeight() {
   return document.querySelector("header")?.getBoundingClientRect().height ?? 0;
 }
 
@@ -74,7 +59,7 @@ export function scrollToLayer(i: number) {
   if (!stop) return;
   // A section lands at the top of the screen, under the nav. A bare y lands just past the
   // reading line, so the story counts the layer as reached.
-  const top = Math.max(0, stop.el ? stop.y - landingOffset(stop.el) : stop.y - window.innerHeight * READING_LINE + 2);
+  const top = Math.max(0, stop.el ? stop.y - navHeight() : stop.y - window.innerHeight * READING_LINE + 2);
   const lenis = getLenis();
   if (lenis) {
     lenis.scrollTo(top, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4), onComplete: refreshStory });
