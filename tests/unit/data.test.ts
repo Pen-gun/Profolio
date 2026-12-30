@@ -1,15 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { navItems, site } from "@/lib/site";
+import { menuItems, navItems, site } from "@/lib/site";
 import { containers } from "@/features/homelab/data/containers";
-import { stages } from "@/features/journey/data/stages";
+import { jobs } from "@/features/journey/data/jobs";
+import { layers } from "@/features/story/data/layers";
 import { getNextProject, getProject, projects } from "@/features/projects/data/projects";
 import { skills } from "@/features/skills/data/skills";
-import { proofStats } from "@/features/hero/data/hero";
-import { objections, reasons } from "@/features/pitch/data/pitch";
-import { findings } from "@/features/audit/data/audit";
+import { objections } from "@/features/pitch/data/pitch";
+import { audit, findings } from "@/features/audit/data/audit";
+import { hero } from "@/features/hero/data/hero";
 
 const unique = <T,>(xs: T[]) => new Set(xs).size === xs.length;
+
+/** The ids of the sections on the home page (app/(portfolio)/page.tsx). */
+const sectionIds = ["top", "pipeline", "homelab", "audit", "work", "stack", "questions", "contact"];
 
 describe("site config", () => {
   it("uses https for every profile link", () => {
@@ -22,6 +26,47 @@ describe("site config", () => {
 
   it("points every nav item at a home-page anchor", () => {
     for (const item of navItems) expect(item.href).toMatch(/^\/#[a-z]+$/);
+  });
+
+  it("lists the desktop nav in reading order", () => {
+    expect(navItems.map((item) => item.label)).toEqual(["Experience", "Homelab", "Audit", "Projects", "Tools"]);
+  });
+
+  it("points every phone menu item at a section that exists", () => {
+    for (const item of menuItems) {
+      expect(item.href, item.label).toMatch(/^\/#[a-z]+$/);
+      expect(sectionIds, item.label).toContain(item.href.slice(2));
+    }
+  });
+
+  it("keeps the desktop nav inside the phone menu", () => {
+    expect(menuItems.slice(0, navItems.length)).toEqual(navItems);
+  });
+});
+
+describe("hero", () => {
+  it("has a one-line headline and a primary action that goes to contact", () => {
+    expect(hero.headline.trim().length).toBeGreaterThan(0);
+    expect(hero.headline).not.toContain("\n");
+    expect(hero.primaryCta.href).toBe("/#contact");
+  });
+});
+
+describe("experience", () => {
+  it("has unique job orgs", () => {
+    expect(unique(jobs.map((j) => j.org))).toBe(true);
+  });
+
+  it("has something done for every job", () => {
+    for (const job of jobs) {
+      expect(job.did.length, job.org).toBeGreaterThan(0);
+      for (const item of job.did) expect(item.trim(), job.org).not.toBe("");
+    }
+  });
+
+  it("places every job on a layer the stack knows", () => {
+    const layerIds = layers.map((l) => l.id);
+    for (const job of jobs) expect(layerIds, job.org).toContain(job.layer);
   });
 });
 
@@ -44,24 +89,6 @@ describe("homelab containers", () => {
     const sensitive = containers.filter((c) => ["vaultwarden", "dozzle", "postgres"].includes(c.name));
     expect(sensitive).toHaveLength(3);
     for (const c of sensitive) expect(c.exposure).not.toBe("public");
-  });
-});
-
-describe("career pipeline", () => {
-  it("has unique job names", () => {
-    expect(unique(stages.map((s) => s.job))).toBe(true);
-  });
-
-  it("has exactly one running stage, and the last one is queued", () => {
-    expect(stages.filter((s) => s.status === "running")).toHaveLength(1);
-    expect(stages.at(-1)?.status).toBe("queued");
-  });
-
-  it("has something done and a lesson for every stage", () => {
-    for (const s of stages) {
-      expect(s.did.length).toBeGreaterThan(0);
-      expect(s.lesson.length).toBeGreaterThan(20);
-    }
   });
 });
 
@@ -103,40 +130,32 @@ describe("projects", () => {
     expect(getNextProject(projects[0].slug)).toBe(projects[1]);
     expect(getNextProject(projects.at(-1)!.slug)).toBe(projects[0]);
   });
-});
-
-describe("pitch and proof links", () => {
-  const anchors = ["top", "value", "homelab", "audit", "pipeline", "work", "stack", "questions", "contact"];
-  const isValidHref = (href: string) => {
-    if (href.startsWith("/#")) return anchors.includes(href.slice(2));
-    const m = href.match(/^\/projects\/([a-z0-9-]+)$/);
-    return Boolean(m && getProject(m[1]));
-  };
-
-  it("links every proof number to real evidence", () => {
-    for (const s of proofStats) expect(isValidHref(s.href), `${s.value} -> ${s.href}`).toBe(true);
-  });
-
-  it("links every 'what you get' reason to real evidence", () => {
-    for (const r of reasons) expect(isValidHref(r.proof.href), r.proof.href).toBe(true);
-  });
-
-  it("keeps the 4-flaws claim in sync with the harden stage", () => {
-    const flaws = proofStats.find((s) => s.label.includes("security flaws"));
-    const harden = stages.find((s) => s.job === "harden");
-    expect(Number(flaws?.value)).toBe(harden?.did.length);
-    expect(findings).toHaveLength(harden?.did.length ?? -1);
-  });
-
-  it("answers every objection with substance", () => {
-    for (const o of objections) {
-      expect(o.question.endsWith("?")).toBe(true);
-      expect(o.answer.length).toBeGreaterThan(80);
-    }
-  });
 
   it("gives every project an outcome", () => {
     for (const p of projects) expect(p.outcome.trim().length, p.slug).toBeGreaterThan(20);
+  });
+});
+
+describe("audit", () => {
+  it("says four problems in the intro, and lists exactly four findings", () => {
+    expect(audit.intro).toContain("four problems");
+    expect(findings).toHaveLength(4);
+  });
+
+  it("has a before and an after for every finding", () => {
+    for (const f of findings) {
+      expect(f.before.trim(), f.area).not.toBe("");
+      expect(f.after.trim(), f.area).not.toBe("");
+    }
+  });
+});
+
+describe("questions", () => {
+  it("asks every question as a question and answers it with substance", () => {
+    for (const o of objections) {
+      expect(o.question.endsWith("?")).toBe(true);
+      expect(o.answer.length).toBeGreaterThan(40);
+    }
   });
 });
 

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { hero } from "../../features/hero/data/hero";
 import { projects } from "../../features/projects/data/projects";
 
 /** Fails the test on any console error, including CSP violations. */
@@ -11,13 +12,13 @@ function trackConsoleErrors(page: Page) {
 }
 
 test.describe("smoke", () => {
-  test("home page renders every story section without errors", async ({ page }) => {
+  test("home page renders every section without errors", async ({ page }) => {
     const errors = trackConsoleErrors(page);
     const res = await page.goto("/");
     expect(res?.status()).toBe(200);
     await expect(page).toHaveTitle(/Paras Limbu/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/I used to build screens\.\s*Now I run the server they live on\./);
-    for (const id of ["top", "pipeline", "homelab", "audit", "value", "work", "stack", "questions", "contact"]) {
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(hero.headline);
+    for (const id of ["top", "pipeline", "homelab", "audit", "work", "stack", "questions", "contact"]) {
       await expect(page.locator(`section#${id}`)).toBeAttached();
     }
     await page.waitForLoadState("networkidle");
