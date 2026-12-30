@@ -22,6 +22,7 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
+      className="max-lg:size-11"
       onClick={() => setTheme(next)}
       // Same label on server and first client render, then the real one
       aria-label={hydrated ? `Switch to ${next} theme` : "Toggle theme"}

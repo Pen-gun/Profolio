@@ -39,8 +39,8 @@ export function HomelabConsole() {
   const allUp = booted >= containers.length;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_60px_-36px_rgb(22_32_58/0.5)]">
-      <div className="bg-terminal px-4 py-3">
+    <div className="overflow-hidden max-lg:short:grid max-lg:short:grid-cols-2 rounded-xl border border-border bg-surface shadow-[0_24px_60px_-36px_rgb(22_32_58/0.5)]">
+      <div className="bg-terminal px-4 py-3 max-lg:short:col-span-2">
         <p className="font-mono text-xs text-terminal-foreground/75" aria-live="polite">
           {allUp ? `$ docker ps   # ${containers.length} containers up` : "$ docker compose up -d"}
         </p>
@@ -57,7 +57,7 @@ export function HomelabConsole() {
                 aria-pressed={isSelected}
                 onClick={() => setSelected(c.name)}
                 className={cn(
-                  "flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors focus-visible:outline-offset-[-2px]",
+                  "flex w-full items-center gap-3 max-lg:min-h-11 px-4 py-2.5 text-left transition-colors focus-visible:outline-offset-[-2px]",
                   isSelected ? "bg-accent-soft" : "hover:bg-surface-2"
                 )}
               >
@@ -73,7 +73,7 @@ export function HomelabConsole() {
         })}
       </ul>
 
-      <div className="border-t border-border p-4 sm:p-5">
+      <div className="border-t border-border p-4 sm:p-5 max-lg:short:border-t-0 max-lg:short:border-l">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.name}

@@ -4,7 +4,7 @@ import { ProjectList } from "./project-list";
 export function WorkSection() {
   return (
     <section id="work" aria-labelledby="work-title" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20 max-lg:short:py-12 sm:px-6 lg:py-20">
         <SectionHeading
           id="work"
           title="Projects"

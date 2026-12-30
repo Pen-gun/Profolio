@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 
 import { cn } from "@/lib/utils";
@@ -25,10 +25,10 @@ export function RequestJourney() {
     <>
       {pinned && <PinnedScene />}
       <PathList moving={pinned} />
-      <ul aria-label="Kept off the public path" className={cn("mt-8 flex flex-wrap gap-2", pinned && "lg:hidden")}>
+      <ul aria-label="Kept off the public path" className={cn("mt-3 ml-9 max-w-xs divide-y divide-border border-y border-border", pinned && "lg:hidden")}>
         {privateServices.map((s) => (
-          <li key={s.name} className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs">
-            {s.name} <span className="text-muted-foreground">{s.via} only</span>
+          <li key={s.name} className="flex items-baseline justify-between gap-4 py-2 font-mono text-sm">
+            {s.name} <span className="font-sans text-muted-foreground">{s.via} only</span>
           </li>
         ))}
       </ul>
@@ -37,55 +37,65 @@ export function RequestJourney() {
 }
 
 /**
- * The steps as a list. Phones with motion: a rail runs down the step numbers and a packet
- * travels it as you scroll, lighting each step it reaches; the one it is at turns the accent.
+ * The steps as a list, on the same line of stops the desktop scene draws. Phones with motion:
+ * the line fills down to the stop you have scrolled to. The text is never dimmed, only the
+ * line changes. The closing step isn't a hop, so the line ends above it.
  * Desktop with motion keeps this list for screen readers only (the pinned scene is shown).
  */
 function PathList({ moving }: { moving: boolean }) {
   const ref = useRef<HTMLOListElement>(null);
   const [reached, setReached] = useState(-1);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 72%", "end 52%"] });
-  const progress = useSpring(scrollYProgress, SPRING);
-  const railScale = useTransform(progress, [0, 1], [0, 1]);
-  const dotTop = useTransform(progress, (v) => `${v * 100}%`);
-  useMotionValueEvent(progress, "change", (v) => setReached(Math.min(STEPS - 1, Math.floor(v * STEPS + 0.15))));
-  const lit = (i: number) => !moving || i <= reached;
+
+  useEffect(() => {
+    const list = ref.current;
+    if (!moving || !list) return;
+    const steps = Array.from(list.children);
+    const above = new Set<number>();
+    // A step counts once its top is above 60% of the screen, and stays counted after it scrolls off
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const i = steps.indexOf(e.target);
+          if (e.isIntersecting) above.add(i);
+          else above.delete(i);
+        }
+        setReached(Math.max(-1, ...above));
+      },
+      { rootMargin: "100000px 0px -40% 0px" }
+    );
+    steps.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, [moving]);
 
   return (
-    <ol
-      ref={ref}
-      aria-label="How a request reaches my homelab"
-      className={cn("relative space-y-6", moving && "lg:sr-only")}
-    >
-      {moving && (
-        <li aria-hidden className="pointer-events-none absolute top-1 bottom-1 left-[0.55rem] w-px bg-border lg:hidden">
-          <motion.span style={{ scaleY: railScale }} className="absolute inset-0 origin-top bg-accent" />
-          <motion.span
-            style={{ top: dotTop }}
-            className="absolute -left-[3px] size-[7px] -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_22%,transparent)]"
-          />
-        </li>
-      )}
-      {requestPath.map((step, i) => (
-        <li
-          key={step.caption}
-          className={cn(
-            "grid grid-cols-[2.25rem_1fr] gap-x-3 transition-[opacity,translate] duration-500",
-            moving && "max-lg:pl-4",
-            !lit(i) && "max-lg:translate-x-1 max-lg:opacity-35"
-          )}
-        >
-          <span className={cn("pt-0.5 text-sm text-muted-foreground tabular-nums transition-colors", moving && i === reached && "max-lg:text-accent")}>
-            {i + 1}
-          </span>
-          <div>
-            {step.node && (
-              <p className={cn("font-mono text-sm font-medium", step.kind === "wall" && "text-accent")}>{step.node}</p>
+    <ol ref={ref} aria-label="How a request reaches my homelab" className={cn("max-w-2xl", moving && "lg:sr-only")}>
+      {requestPath.map((step, i) => {
+        const at = moving ? Math.min(reached, lastHop) : -1;
+        return (
+          <li key={step.caption} className="relative pb-7 pl-9 last:pb-0">
+            {step.node && i < lastHop && (
+              <span aria-hidden className="absolute top-[0.8rem] -bottom-[0.8rem] left-[0.4375rem] w-0.5 bg-border">
+                <span className={cn("block h-full origin-top bg-accent transition-transform duration-500", i < at ? "scale-y-100" : "scale-y-0")} />
+              </span>
             )}
-            <p className="mt-1 text-muted-foreground">{step.caption}</p>
-          </div>
-        </li>
-      ))}
+            {step.node && (
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute z-10 transition-colors duration-300",
+                  step.kind === "wall"
+                    ? "top-[0.6875rem] -left-0.5 w-5 border-t-4 border-double bg-background"
+                    : "top-[0.3rem] left-0 size-4 rounded-full border-2 bg-background",
+                  i <= at ? "border-accent" : "border-muted-foreground",
+                  i === at && step.kind !== "wall" && "bg-accent"
+                )}
+              />
+            )}
+            {step.node && <p className="font-mono text-[0.9375rem] font-medium">{step.node}</p>}
+            <p className={cn("text-muted-foreground", step.node && "mt-1")}>{step.caption}</p>
+          </li>
+        );
+      })}
     </ol>
   );
 }
