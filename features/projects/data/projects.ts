@@ -81,7 +81,7 @@ COPY --from=builder /app/public ./public`,
   },
   {
     slug: "eartone",
-    title: "Eartone, an audiobook app",
+    title: "Audiobook app (Eartone)",
     category: "devops",
     summary: "A free audiobook site with its own web app and API. GitHub Actions builds the images and deploys them to my home server.",
     outcome: "Every push to main builds three images and updates the running app without me logging in to the server.",
@@ -91,6 +91,7 @@ COPY --from=builder /app/public ./public`,
     built: [
       "A pnpm and Turborepo monorepo with a Next.js web app and a Hono API that share types and validation.",
       "One Dockerfile with separate targets for the web app, the API and the database migrations. The final images hold only built files and run as a non-root user.",
+      "Ordered startup in Docker Compose: the migrations wait for a healthy database, and the API waits for the migrations.",
       "A GitHub Actions workflow that builds the three images side by side, pushes them to GHCR and deploys over SSH through Tailscale.",
       "Audio streaming from S3, with listening progress, bookmarks, reviews and a personal library.",
       "An import job that brings in public-domain books from LibriVox, with their audio and covers.",
@@ -108,10 +109,26 @@ COPY --from=builder /app/public ./public`,
       "Pin the server's SSH host key instead of using StrictHostKeyChecking=no.",
       "Run the tests in CI before the images are built.",
     ],
-    stack: ["GitHub Actions", "Docker", "GHCR", "Tailscale", "AWS S3", "Hono", "Next.js", "Prisma", "PostgreSQL", "Turborepo"],
+    stack: ["GitHub Actions", "Docker", "Docker Compose", "GHCR", "Tailscale", "AWS S3", "Hono", "Next.js", "Prisma", "PostgreSQL", "Turborepo"],
     live: "https://eartone.paraslimbu.com.np",
     repo: "https://github.com/Pen-gun/audiobook",
     evidence: [
+      {
+        filename: "docker-compose.yml (excerpt)",
+        code: `  migrate:
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
+
+  database:
+    image: postgres:15.3-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \${POSTGRES_USER} -d \${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10`,
+      },
       {
         filename: ".github/workflows/docker-image.yml (excerpt)",
         code: `    - uses: docker/build-push-action@v7
@@ -254,45 +271,6 @@ CMD ["nginx", "-g", "daemon off;"]`,
     stack: ["Bash", "tar", "cron", "Linux"],
     repo: "https://github.com/Pen-gun/bashscripting",
     evidence: [],
-  },
-  {
-    slug: "multi-container-apps",
-    title: "Compose stacks that wait for the database",
-    category: "devops",
-    summary: "Docker Compose stacks where migrations wait for PostgreSQL to report healthy, and the API waits for the migrations.",
-    outcome: "Services start in the right order every time, with no manual restarts.",
-    problem:
-      "In a multi-service app the API can start before the database accepts connections, crash, and need a manual restart.",
-    built: [
-      "Docker Compose configs for Node.js + PostgreSQL (+ React) apps, with a private bridge network and persistent volumes.",
-      "Health checks on the database and the API: pg_isready and an HTTP request to /api/ready.",
-      "Ordered startup with depends_on conditions: healthy database, then migrations, then the API.",
-    ],
-    security: [
-      "Services talk over a private bridge network.",
-      "Credentials come from an env file that stays out of git.",
-    ],
-    improveNext: ["Stop publishing PostgreSQL's port on the host. The API reaches it by service name, so nothing else needs to."],
-    stack: ["Docker Compose", "PostgreSQL", "Node.js", "Hono", "Prisma"],
-    repo: "https://github.com/Pen-gun/audiobook",
-    evidence: [
-      {
-        filename: "docker-compose.yml (excerpt, audiobook)",
-        code: `  migrate:
-    depends_on:
-      database:
-        condition: service_healthy
-    restart: "no"
-
-  database:
-    image: postgres:15.3-alpine
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \${POSTGRES_USER} -d \${POSTGRES_DB}"]
-      interval: 5s
-      timeout: 5s
-      retries: 10`,
-      },
-    ],
   },
   {
     slug: "himalayan-pharma-works",

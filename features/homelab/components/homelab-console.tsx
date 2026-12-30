@@ -11,7 +11,7 @@ import { ContainerPath } from "./container-path";
 /** The containers as a list to pick from. Things move only when you click. */
 export function HomelabConsole() {
   const reduceMotion = useReducedMotion();
-  const [selected, setSelected] = useState("project-management-app");
+  const [selected, setSelected] = useState("project-management");
 
   const current = containers.find((c) => c.name === selected) ?? containers[0];
 
@@ -19,11 +19,11 @@ export function HomelabConsole() {
     <div className="overflow-hidden max-lg:short:grid max-lg:short:grid-cols-2 rounded-xl border border-border bg-surface shadow-[0_24px_60px_-36px_rgb(22_32_58/0.5)]">
       <div className="bg-terminal px-4 py-3 max-lg:short:col-span-2">
         <p className="font-mono text-xs text-terminal-foreground/75">
-          $ docker ps
+          $ docker compose ls
         </p>
       </div>
 
-      <ul aria-label="Containers on my homelab server" className="divide-y divide-border font-mono text-sm">
+      <ul aria-label="Services on my homelab server" className="divide-y divide-border font-mono text-sm">
         {containers.map((c) => {
           const isSelected = c.name === selected;
           return (

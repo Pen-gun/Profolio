@@ -15,6 +15,17 @@ import { jobs } from "../../features/journey/data/jobs";
  */
 async function auditRange(page: Page) {
   await page.locator("[data-audit-stage]").waitFor({ state: "attached" });
+  // Sections above change height as they hydrate: measure once the page has stopped growing
+  let last = -1;
+  let same = 0;
+  await expect
+    .poll(async () => {
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      same = height === last ? same + 1 : 0;
+      last = height;
+      return same;
+    }, { intervals: [100] })
+    .toBeGreaterThanOrEqual(4);
   return page.evaluate(() => {
     const stage = document.querySelector<HTMLElement>("[data-audit-stage]")!;
     const figure = stage.querySelector("figure")!;

@@ -86,8 +86,8 @@ describe("homelab containers", () => {
   });
 
   it("keeps sensitive tools off the public tunnel", () => {
-    const sensitive = containers.filter((c) => ["dozzle", "audiobook-database", "project-management-database"].includes(c.name));
-    expect(sensitive).toHaveLength(3);
+    const sensitive = containers.filter((c) => ["dozzle", "pihole"].includes(c.name));
+    expect(sensitive).toHaveLength(2);
     for (const c of sensitive) expect(c.exposure).not.toBe("public");
   });
 });

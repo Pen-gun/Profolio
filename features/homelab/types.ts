@@ -1,8 +1,9 @@
 export type Exposure = "public" | "internal" | "lan";
 
 export type Container = {
-  /** Container name, as `docker ps` shows it */
+  /** The service: one container, or an app and its containers from one Compose file */
   name: string;
+  /** The image, or what the app is made of */
   image: string;
   role: string;
   exposure: Exposure;

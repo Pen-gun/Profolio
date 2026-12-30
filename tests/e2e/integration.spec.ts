@@ -26,10 +26,10 @@ test.describe("hero", () => {
 test.describe("homelab console", () => {
   test("boots all containers, then shows details for the one I pick", async ({ page }) => {
     await page.goto("/#homelab");
-    await expect(page.getByRole("list", { name: "Containers on my homelab server" }).getByRole("button")).toHaveCount(containers.length);
+    await expect(page.getByRole("list", { name: "Services on my homelab server" }).getByRole("button")).toHaveCount(containers.length);
 
     const detail = page.getByTestId("container-detail");
-    await expect(detail.getByRole("heading")).toHaveText("project-management-app");
+    await expect(detail.getByRole("heading")).toHaveText("project-management");
 
     await page.getByRole("button", { name: /dozzle/ }).click();
     await expect(detail.getByRole("heading")).toHaveText("dozzle");
@@ -44,6 +44,12 @@ test.describe("homelab console", () => {
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("container-detail").getByRole("heading")).toHaveText("nginx");
   });
+});
+
+test("the old Compose project link opens the audiobook project", async ({ page }) => {
+  await page.goto("/projects/multi-container-apps");
+  await expect(page).toHaveURL(/\/projects\/eartone$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Audiobook");
 });
 
 test.describe("navigation and content", () => {
