@@ -6,10 +6,10 @@ import { layers } from "../data/layers";
 
 /**
  * The block that covers layer `i`: the first one marked with it (`data-scene-layer`), or with the
- * nearest layer above it when none is (the first job covers the API as well as the screen).
+ * next layer down when none is (the API work was in the same job as the first containers).
  */
 function layerTarget(i: number) {
-  for (let k = i; k >= 0; k--) {
+  for (let k = i; k < layers.length; k++) {
     const el = document.querySelector<HTMLElement>(`[data-scene-layer="${layers[k].id}"]`);
     if (el) return el;
   }

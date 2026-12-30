@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Mobile: touch targets, the toolbelt columns, and the landscape first screen.
+ * Mobile: touch targets, the tools list columns, and the landscape first screen.
  */
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
@@ -29,7 +29,7 @@ test.describe("phone, portrait", () => {
     }
   });
 
-  test("the toolbelt uses two columns", async ({ page }) => {
+  test("the tools list uses two columns", async ({ page }) => {
     await page.goto("/");
     const groups = page.locator("section#stack h3");
     const [a, b] = [await groups.nth(0).boundingBox(), await groups.nth(1).boundingBox()];

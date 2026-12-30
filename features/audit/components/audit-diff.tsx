@@ -28,7 +28,8 @@ const BREATH = 0.5;
  * the counter in the title bar ticks from 0/4 to 4/4. Every step is scrubbed, so scrolling
  * back un-types it.
  *
- * Phones, tablets and reduced motion: the finished diff, nothing hidden. The DOM is the
+ * Phones and tablets scrub the same timeline as the terminal scrolls past, unpinned.
+ * Reduced motion: the finished diff, nothing hidden. The DOM is the
  * finished diff in every mode; the timeline only sets a starting state and plays toward it.
  */
 export function AuditDiff({ title, findings }: { title: string; findings: Finding[] }) {

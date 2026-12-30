@@ -8,7 +8,7 @@ export function WorkSection() {
         <SectionHeading
           id="work"
           title="Projects"
-          intro="Each one has a write-up: the problem, what I built, the security decisions, and what I still want to fix."
+          intro="Each one has a write-up: the problem, what I built and the security decisions behind it."
         />
         <ProjectList />
       </div>

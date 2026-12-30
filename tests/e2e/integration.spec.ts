@@ -158,6 +158,11 @@ test.describe("hero stack jumps", () => {
     await page.getByRole("button", { name: "Go to Screen" }).click();
     await expect(page.getByRole("heading", { level: 3, name: jobs[0].title })).toBeInViewport();
     await page.evaluate(() => window.scrollTo(0, 0));
+    // The API work was in the second job
+    await page.getByRole("button", { name: "Go to API" }).click();
+    const apiJob = page.locator("section#pipeline li[data-scene-layer]").filter({ hasText: jobs[1].org });
+    await expect.poll(async () => (await apiJob.boundingBox())!.y).toBeLessThan(120);
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.getByRole("button", { name: "Go to Cluster" }).click();
     await expect(page.locator("#stack-title")).toBeInViewport();
   });

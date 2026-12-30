@@ -101,6 +101,6 @@ reused.
 | Arrival | `tests/e2e/arrival.spec.ts` | The headline is there on first load and the page scrolls at once; with reduced motion the headline is plain text and there are no hydration errors |
 | Integration | `tests/e2e/integration.spec.ts` | Hero links, container console (mouse and keyboard), nav jumps, questions, project tabs, case study → next, deep link to a visible heading, request path, audit list, hero layer jumps, theme persistence, copy email, phone menu (open, navigate, Escape, close button, focus return, focus trap, link lands on its section) |
 | Experience and audit | `tests/e2e/experience-audit.spec.ts` | Every job is in the DOM with its layer marker; on phones the jobs stack in order; the audit diff counts the fixes as you scroll; with reduced motion every fix is shown at once |
-| Mobile | `tests/e2e/mobile.spec.ts` | Touch targets are at least 44px; the toolbelt uses two columns on a phone; Hire me is on the first screen in landscape |
+| Mobile | `tests/e2e/mobile.spec.ts` | Touch targets are at least 44px; the tools list uses two columns on a phone; Hire me is on the first screen in landscape |
 | Accessibility | `tests/e2e/a11y.spec.ts` | axe WCAG 2.1 AA in light and dark, on the pages and with the phone menu open: no serious or critical violations |
 | Responsive | `tests/e2e/responsive.spec.ts` | 360 / 390 / 768 / 1024 / 1440 px: no horizontal overflow, the right nav for the width, 40px tap targets, full-page screenshots in `test-results/screens` |

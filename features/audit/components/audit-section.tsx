@@ -4,7 +4,6 @@ import { SectionHeading } from "@/components/section-heading";
 import { audit, findings } from "../data/audit";
 import { AuditDiff } from "./audit-diff";
 
-/** On desktop the diff plays out as you scroll (AuditDiff); elsewhere it is the finished diff. */
 export function AuditSection() {
   return (
     <section id="audit" data-scene-layer="security" aria-labelledby="audit-title" className="border-t border-border bg-surface/60">

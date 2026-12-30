@@ -104,7 +104,7 @@ const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 /**
  * True for CPU rasterisers (SwiftShader, llvmpipe, Microsoft Basic Render). Chrome falls
  * back to SwiftShader on blocklisted GPUs without flagging a performance caveat, and
- * a full-screen scene there costs more than it gives.
+ * the scene there costs more than it gives.
  * Chrome and Safari hide the real name behind WEBGL_debug_renderer_info; Firefox reports it
  * in RENDERER and warns when that extension is requested, so the extension is asked only
  * when RENDERER is the generic "WebKit WebGL".
@@ -132,7 +132,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
 
   // Ask for the context ourselves: a failed request returns null quietly, whereas
   // three.js logs an error. Software rendering (a blocklisted GPU) counts as failure:
-  // a full-screen scene on the CPU would cost more than it gives.
+  // the scene on the CPU would cost more than it gives.
   let gl: WebGL2RenderingContext | null = null;
   try {
     gl = canvas.getContext("webgl2", {
@@ -597,6 +597,7 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
   const raycaster = new Raycaster();
   const ndc = new Vector2();
   const hit = new Vector3();
+  const slabFaces = slabs.map((s) => new Box3(new Vector3(-W / 2, s.y - 0.01, -D / 2), new Vector3(W / 2, s.y + 0.01, D / 2)));
   const slabBounds = slabs.map(
     (s) => new Box3(new Vector3(-W / 2, s.y - SPACING / 2, -D / 2), new Vector3(W / 2, s.y + SPACING / 2, D / 2))
   );
@@ -609,17 +610,23 @@ export function createStrataScene(container: HTMLElement, options: StrataSceneOp
       camera.updateMatrixWorld();
       ndc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
       raycaster.setFromCamera(ndc, camera);
-      let best = -1;
-      let bestDist = Infinity;
-      slabBounds.forEach((b, i) => {
-        if (!raycaster.ray.intersectBox(b, hit)) return;
-        const d = hit.distanceToSquared(raycaster.ray.origin);
-        if (d < bestDist) {
-          bestDist = d;
-          best = i;
-        }
-      });
-      return best;
+      const nearest = (boxes: Box3[]) => {
+        let best = -1;
+        let bestDist = Infinity;
+        boxes.forEach((b, i) => {
+          if (!raycaster.ray.intersectBox(b, hit)) return;
+          const d = hit.distanceToSquared(raycaster.ray.origin);
+          if (d < bestDist) {
+            bestDist = d;
+            best = i;
+          }
+        });
+        return best;
+      };
+      // The slab under the pointer first. The padded boxes only catch clicks in the gaps: the
+      // camera looks down, so they would otherwise claim the back of the slab below.
+      const face = nearest(slabFaces);
+      return face >= 0 ? face : nearest(slabBounds);
     },
     setHover(layer) {
       if (layer === hovered) return;

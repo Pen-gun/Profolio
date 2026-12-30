@@ -60,7 +60,7 @@ test.describe("smoke", () => {
   test("unknown routes return the 404 page", async ({ page }) => {
     const res = await page.goto("/projects/not-a-real-project");
     expect(res?.status()).toBe(404);
-    await expect(page.getByRole("heading", { name: "This page isn't deployed." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "This page doesn't exist." })).toBeVisible();
   });
 
   test("security headers are set on pages", async ({ request }) => {

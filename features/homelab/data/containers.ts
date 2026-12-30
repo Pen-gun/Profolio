@@ -22,7 +22,7 @@ export const containers: Container[] = [
     role: "Reverse proxy. Routes each request to the right container by domain and path.",
     exposure: "public",
     path: ["Visitor", "Cloudflare edge", "cloudflared", "nginx"],
-    decision: "One entry point behind the tunnel. Apps never listen on the host directly, so adding an app is a config change, not a new hole.",
+    decision: "One entry point behind the tunnel. Apps never listen on the host directly, so adding an app means editing the Nginx config and opening nothing new.",
   },
   {
     name: "project-management",
@@ -30,7 +30,7 @@ export const containers: Container[] = [
     role: "A Jira-style project management app (Next.js + Prisma), deployed by my GitHub Actions pipeline.",
     exposure: "public",
     path: ["Visitor", "Cloudflare edge", "cloudflared", "nginx", "project-management :3000"],
-    decision: "Built as a multi-stage image in CI and pulled from GHCR. The server never builds code; it only runs versioned images.",
+    decision: "CI builds the image and the server pulls it from GHCR, so the server never builds code or holds the source.",
   },
   {
     name: "jl-autopart",
@@ -43,7 +43,7 @@ export const containers: Container[] = [
   {
     name: "postgres",
     image: "postgres",
-    role: "PostgreSQL database for the apps.",
+    role: "PostgreSQL database for the project management app.",
     exposure: "internal",
     path: ["project-management", "postgres :5432"],
     decision: "Reachable only from containers on the same Docker network. Nothing outside the host can open a connection to it.",

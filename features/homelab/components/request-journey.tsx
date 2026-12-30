@@ -11,7 +11,7 @@ const hops = requestPath.filter((s) => s.node);
 const lastHop = hops.length - 1;
 
 /**
- * The peak of the page. Desktop: the section pins and scrolling walks one request
+ * Desktop: the section pins and scrolling walks one request
  * through the homelab. Phones and reduced motion: the same steps as a plain list.
  * Screen readers always get the list; the pinned scene is decoration over it.
  */
