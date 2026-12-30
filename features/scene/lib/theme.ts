@@ -1,5 +1,5 @@
 /**
- * The scene draws with the page's own colour tokens (app/globals.css), so the shaft
+ * The scene draws with the page's own colour tokens (app/globals.css), so the stack
  * changes with the theme toggle instead of keeping a palette of its own.
  */
 export type ScenePalette = {

@@ -6,11 +6,11 @@ export const LABEL_H = 216;
 
 /**
  * One slab's label, white on transparent, laid out like a band of the 2D strata:
- * `01  Screen ........ React · Tailwind`. White so the material can tint it per state
+ * `Screen ........ React, Tailwind`. White so the material can tint it per state
  * and per theme without redrawing. `compact` drops the tool list for when the stack is
- * small on screen (the prologue on narrow desktops), where it could never be read.
+ * small on screen, where it could never be read.
  */
-export function drawLabel(layer: Layer, index: number, family: string, compact = false): HTMLCanvasElement {
+export function drawLabel(layer: Layer, family: string, compact = false): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = LABEL_W;
   canvas.height = LABEL_H;
@@ -23,16 +23,10 @@ export function drawLabel(layer: Layer, index: number, family: string, compact =
   ctx.fillStyle = "#ffffff";
   ctx.textBaseline = "alphabetic";
 
-  ctx.globalAlpha = 0.6;
-  ctx.font = `400 64px ${family}`;
-  ctx.fillText(String(index + 1).padStart(2, "0"), pad, baseline);
-
-  ctx.globalAlpha = 1;
   // Compact: the whole stack is small on screen, so the name takes the room the tools had
   ctx.font = `500 ${compact ? 168 : 126}px ${family}`;
-  const nameX = pad + 150;
-  ctx.fillText(layer.name, nameX, baseline);
-  let afterName = nameX + ctx.measureText(layer.name).width;
+  ctx.fillText(layer.name, pad, baseline);
+  let afterName = pad + ctx.measureText(layer.name).width;
 
   if (!layer.reached) {
     ctx.globalAlpha = 0.65;

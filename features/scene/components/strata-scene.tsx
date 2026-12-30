@@ -3,29 +3,23 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-import { getStory, useStoryLayer } from "@/features/story/lib/story-store";
 import { scrollToLayer } from "@/features/story/lib/scroll-to-layer";
 import type { StrataSceneHandle } from "../lib/engine";
 
 /**
- * The shaft behind the home page: the seven-layer stack in WebGL, with the camera
- * following the story down through it (docs/IMMERSIVE_PLAN.md, stage 3).
+ * The hero's stack in WebGL. It covers the hero from behind and scrolls away with it.
  *
- * Aria-hidden and never takes pointer events itself. In the prologue its slabs are still
- * clickable: clicks in the hero are hit-tested against the stack (see `pick`), and each
- * slab scrolls the page to its layer. Keyboard and screen-reader users get the same jumps
- * from the hero's 2D strata buttons (`[data-jump-layer]`), which light up the matching slab. three.js is
- * loaded on the client only, after hydration, so it stays out of the server bundle and
- * the first JS chunk. No WebGL means no scene and nothing else changes.
- *
- * Seen through: the hero (`#top`) and any `.scene-window` section. Every other section
- * paints a solid surface over it (see globals.css), so body text never sits on motion.
+ * Aria-hidden and never takes pointer events itself. Its slabs are still clickable: clicks in
+ * the hero are hit-tested against the stack (see `pick`), and each slab scrolls the page to its
+ * layer. Keyboard and screen-reader users get the same jumps from the hero's 2D strata buttons
+ * (`[data-jump-layer]`), which light up the matching slab. three.js is loaded on the client only,
+ * after hydration, so it stays out of the server bundle and the first JS chunk. No WebGL means
+ * no scene, and the 2D list stays.
  */
 export function StrataScene() {
   const home = usePathname() === "/";
   const containerRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<StrataSceneHandle | null>(null);
-  const layer = useStoryLayer();
 
   useEffect(() => {
     const container = containerRef.current;
@@ -59,18 +53,16 @@ export function StrataScene() {
     };
   }, [home]);
 
-  // Layer jumps: the 2D strata buttons always, and the 3D slabs while the stack stands in the hero
+  // Layer jumps: the 2D strata buttons and the 3D slabs
   useEffect(() => {
     if (!home) return;
     const root = document.documentElement;
-    /** Clicks that belong to something else in the hero: its links, buttons, text and the solid band */
-    const IGNORE = "a, button, input, textarea, select, label, [role='button'], .scene-solid, p, h1, h2";
+    /** Clicks that belong to something else in the hero: its links, buttons and text */
+    const IGNORE = "a, button, input, textarea, select, label, [role='button'], p, h1, h2";
 
     const slabAt = (e: MouseEvent) => {
       const engine = engineRef.current;
       if (!engine || root.dataset.scene !== "live") return -1;
-      // Only while the stack stands in the hero, before the camera dives
-      if (getStory().depth > -0.6) return -1;
       const target = e.target as Element | null;
       if (!target?.closest("#top") || target.closest(IGNORE)) return -1;
       return engine.pick(e.clientX, e.clientY);
@@ -113,11 +105,6 @@ export function StrataScene() {
     };
   }, [home]);
 
-  // A still (reduced-motion) scene redraws only when the whole layer changes
-  useEffect(() => {
-    engineRef.current?.setLayer(layer);
-  }, [layer]);
-
   if (!home) return null;
-  return <div ref={containerRef} aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" />;
+  return <div ref={containerRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" />;
 }

@@ -2,11 +2,10 @@
 
 import { ScrollTrigger } from "./gsap";
 import { getLenis } from "./smooth-scroll";
-import { refreshStory } from "@/features/story/lib/story-store";
 
 /**
- * One ScrollTrigger refresh for everything that adds scroll length (pinned chapter
- * cards), batched to the next frame and repeated once the fonts have settled.
+ * One ScrollTrigger refresh for everything that adds scroll length (the audit
+ * pin), batched to the next frame and repeated once the fonts have settled.
  *
  * Pin spacers make the page taller after the browser has already jumped to a
  * `/#hash`, which would leave a deep link short of its section. So each refresh
@@ -43,7 +42,6 @@ function run() {
     else target.scrollIntoView({ block: "start", behavior: "instant" });
   }
   placedAt = window.scrollY;
-  refreshStory();
 }
 
 export function scheduleScrollRefresh() {

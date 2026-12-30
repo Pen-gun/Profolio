@@ -1,34 +1,16 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 
 import { gsap, ScrollTrigger } from "./gsap";
 import { REDUCED_QUERY } from "./tokens";
-import { refreshStory, startStoryTracking } from "@/features/story/lib/story-store";
 
-/** The live instance, kept outside React so non-React code (the scene, GSAP timelines) can reach it. */
+/** The live instance, kept outside React so non-React code (layer jumps, GSAP refreshes) can reach it. */
 let current: Lenis | null = null;
-const listeners = new Set<() => void>();
-function setCurrent(next: Lenis | null) {
-  current = next;
-  listeners.forEach((l) => l());
-}
-
-/** The smooth-scroll instance outside React, or null. */
-export const getLenis = () => current;
 
 /** The smooth-scroll instance, or null (reduced motion, server). */
-export function useLenis() {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    () => current,
-    () => null
-  );
-}
+export const getLenis = () => current;
 
 /**
  * Lenis already honours `scroll-padding-top` from globals.css (room for the sticky nav),
@@ -38,14 +20,13 @@ const NAV_OFFSET = 0;
 
 /**
  * Lenis drives the scroll, GSAP's ticker drives Lenis, and every Lenis scroll updates
- * ScrollTrigger: one clock for smooth scroll, pinned scenes and the 3D camera.
+ * ScrollTrigger: one clock for smooth scroll, and pinned scenes.
  *
  * Reduced motion: no Lenis at all. Native scroll, native anchor jumps.
  * Touch: Lenis leaves touch scrolling native (syncTouch off), so phones keep their momentum.
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    startStoryTracking();
     if (window.matchMedia(REDUCED_QUERY).matches) return;
 
     const instance = new Lenis({
@@ -55,12 +36,11 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       autoRaf: false,
     });
     instance.on("scroll", ScrollTrigger.update);
-    instance.on("scroll", refreshStory);
 
     const raf = (time: number) => instance.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
-    setCurrent(instance);
+    current = instance;
 
     // Same-page anchors ("/#work", "#work") glide instead of jumping
     const onClick = (e: MouseEvent) => {
@@ -99,7 +79,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       window.removeEventListener("popstate", onPop);
       gsap.ticker.remove(raf);
       instance.destroy();
-      setCurrent(null);
+      current = null;
     };
   }, []);
 
