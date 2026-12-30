@@ -72,10 +72,10 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
             trigger: figure,
             pin,
             // The terminal is a grid item; spell out the spacing so its column grows by the pin distance
-            // The stage's bottom padding (135svh, in CSS from the first paint) is the room the
+            // The stage's bottom padding (80svh, in CSS from the first paint) is the room the
             // terminal plays through, so pinning adds no spacing and nothing below it jumps
             pinSpacing: false,
-            start: () => (pin ? `top ${Math.max(96, (window.innerHeight - figure.offsetHeight) / 2)}px` : "top 78%"),
+            start: () => (pin ? `top ${Math.max(112, (window.innerHeight - figure.offsetHeight) / 2)}px` : "top 78%"),
             // Unpinned (phones, tablets): done while the whole terminal, counter included, is
             // still on screen, not as its title bar slides under the nav
             end: () => (pin ? `+=${parseFloat(getComputedStyle(stage).paddingBottom) || 0}` : "bottom 88%"),
@@ -158,7 +158,7 @@ export function AuditDiff({ title, findings }: { title: string; findings: Findin
   }, [full, pin, total]);
 
   return (
-    <div ref={stageRef} data-audit-stage className="min-w-0 self-start lg:motion-safe:pb-[135svh]">
+    <div ref={stageRef} data-audit-stage className="min-w-0 self-start lg:motion-safe:pb-[80svh]">
       <figure
         ref={figureRef}
         className="overflow-hidden rounded-xl bg-terminal text-terminal-foreground shadow-[0_24px_60px_-36px_rgb(22_32_58/0.55)]"

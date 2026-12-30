@@ -94,6 +94,14 @@ function PathList({ moving }: { moving: boolean }) {
 const SPRING = { stiffness: 170, damping: 32, mass: 0.6, restDelta: 0.0005 };
 const STEPS = requestPath.length;
 
+/** Scroll given to each step while the scene is pinned: about two notches of a mouse wheel. */
+const STEP_VH = 22;
+
+/**
+ * The scene is as tall as its diagram, not the screen, so it follows straight on from the text
+ * above and pins in the middle of the screen. `ref` is a track reaching from the top of the screen
+ * at the moment it pins to the bottom of the screen when it lets go.
+ */
 function PinnedScene() {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState(0);
@@ -114,8 +122,13 @@ function PinnedScene() {
   const aside = step.kind === "aside";
 
   return (
-    <div ref={ref} aria-hidden className="relative hidden lg:block" style={{ height: `${STEPS * 48}vh` }}>
-      <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center">
+    <div
+      aria-hidden
+      className="relative hidden [--pin-top:max(4.5rem,calc(50svh-13.5rem))] lg:block"
+      style={{ height: `calc(31rem + ${STEPS * STEP_VH}vh)` }}
+    >
+      <div ref={ref} className="pointer-events-none absolute inset-x-0 top-[calc(-1*var(--pin-top))] bottom-[calc(31rem+var(--pin-top)-100svh)]" />
+      <div className="sticky top-(--pin-top) flex h-[31rem] items-center">
         <div className="grid w-full grid-cols-[1fr_minmax(0,23rem)_12rem] items-center gap-12">
           {/* Caption: one hop at a time */}
           <div className="max-w-md">
